@@ -15,6 +15,16 @@
 
 I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisional CA ANZ Member. I build open source Australian computational accounting tools: browser tax and business calculators, 12 ATO rate tables, 7,430 depreciation effective lives, native Excel LAMBDA functions, month-end review controls and a local MCP server. Not to be confused with the US software product executive of the same name.
 
+## Recent releases
+
+<!-- recent-releases:start -->
+
+- **OzFPA** [v0.8.1](https://github.com/ryanduguid/OzFPA/releases/tag/v0.8.1), 26 November 2026
+- **australian-accounting** [aus-accounting-mcp/v0.13.0](https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.13.0), 25 November 2026
+- **australian-accounting-skills** [v0.8.1](https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.1), 25 November 2026
+
+<!-- recent-releases:end -->
+
 ## Try an accounting task
 
 - **Run Australian calculators:** [business and individual tax calculators](https://duguid.com.au/tools/business-calculators/) in your browser, with WebMCP support and primary sources visible.
@@ -23,20 +33,6 @@ I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisi
 - **Review a month-end close:** [Monthly Close Controls](https://duguid.com.au/tools/monthly-close-controls/#worked-example), part of the [Accounting Review Pipeline](https://github.com/ryanduguid/accounting-review-pipeline).
 
 More tools, including a local MCP server for Australian tax calculations, are on the [tools page](https://duguid.com.au/tools/). I also contribute tax skills and guides upstream to [OpenAccountants](https://github.com/openaccountants/openaccountants). This account holds my professional projects. My personal projects, free tools for coding agents and privacy, are on my other account, [yungSNAT](https://github.com/yungSNAT).
-
-## Recent releases
-
-<!-- recent-releases:start -->
-
-- **OzFPA** [v0.8.1](https://github.com/ryanduguid/OzFPA/releases/tag/v0.8.1), 26 November 2026
-- **australian-accounting** [aus-accounting-mcp/v0.13.0](https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.13.0), 25 November 2026
-- **australian-accounting-skills** [v0.8.1](https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.1), 25 November 2026
-- **PaulGoodman** [v0.9.0](https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.9.0), 25 November 2026
-- **accounting-review-pipeline** [monthly-close-control-plane/v1.2.0](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.2.0), 25 November 2026
-- **DrDebits** [v0.8.0](https://github.com/ryanduguid/DrDebits/releases/tag/v0.8.0), 25 November 2026
-- **Ozzit** [v3.8.0](https://github.com/ryanduguid/Ozzit/releases/tag/v3.8.0), 24 November 2026
-
-<!-- recent-releases:end -->
 
 ## Credentials and certifications
 
