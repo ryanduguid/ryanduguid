@@ -1,8 +1,9 @@
 name: recent-releases
 
-# Rebuilds the README's 'Recent releases' block weekly from the GitHub API with
+# Rebuilds the README's 'Recent releases' block daily from the GitHub API with
 # `readme-check releases`, which fails without writing when a repository cannot
-# be read or nothing is released.
+# be read or nothing is released. A repository's release workflow can also
+# start it at once with a `release-published` repository dispatch.
 #
 # main's protection requires a pull request and checks, even for admins, and
 # Actions may not open pull requests here; a pull request opened with this
@@ -16,8 +17,10 @@ name: recent-releases
 
 on:
   schedule:
-    - cron: "17 21 * * 0"
+    - cron: "17 21 * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [release-published]
 
 permissions: {}
 

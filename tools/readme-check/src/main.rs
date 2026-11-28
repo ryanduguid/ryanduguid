@@ -139,11 +139,12 @@ fn replace_file(path: &Path, contents: &str) -> std::io::Result<()> {
 mod tests {
     use super::{replace_file, run};
     use crate::net::fake::{Fake, status};
-    use crate::releases::{END, REPOS, START};
+    use crate::releases::{END, START};
     use std::fs;
     use std::path::{Path, PathBuf};
 
-    const API: &str = "https://api.github.com/repos/ryanduguid/";
+    const LIST: &str =
+        "https://api.github.com/users/ryanduguid/repos?type=owner&per_page=100&page=1";
 
     /// A fresh folder under the crate's ignored target folder, not a shared
     /// temporary one.
@@ -164,16 +165,18 @@ mod tests {
         (code, text(out), text(err))
     }
 
-    /// Every release repository unarchived with one stable release.
+    /// One public repository, Ozzit, with one stable release.
     fn released() -> Fake {
-        let mut net = Fake::default();
-        for repo in REPOS {
-            let latest = r#"{"tag_name": "v1.0.0", "published_at": "2026-11-01T01:00:00Z", "draft": false, "prerelease": false}"#;
-            net = net
-                .ok(&format!("{API}{repo}"), r#"{"archived": false}"#)
-                .ok(&format!("{API}{repo}/releases/latest"), latest);
-        }
-        net
+        let latest = r#"{"tag_name": "v1.0.0", "published_at": "2026-11-01T01:00:00Z", "draft": false, "prerelease": false}"#;
+        Fake::default()
+            .ok(
+                LIST,
+                r#"[{"name": "Ozzit", "fork": false, "archived": false, "private": false}]"#,
+            )
+            .ok(
+                "https://api.github.com/repos/ryanduguid/Ozzit/releases/latest",
+                latest,
+            )
     }
 
     #[test]
@@ -250,7 +253,7 @@ mod tests {
         );
 
         // An API failure leaves README.md as it was.
-        let mut down = released().script(&format!("{API}Ozzit"), vec![status(404, "")]);
+        let mut down = released().script(LIST, vec![status(404, "")]);
         let (code, out, err) = outcome(Some("releases"), &dir, &mut down);
         assert_eq!((code, out.as_str()), (1, ""));
         assert!(err.starts_with("readme-check releases: ") && err.contains("HTTP 404"));

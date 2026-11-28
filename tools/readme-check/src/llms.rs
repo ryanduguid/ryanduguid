@@ -313,7 +313,7 @@ pub fn check_sync(readme_links: &[String], llms_text: &str, llms_links: &[String
 
 fn check_repos_sync(readme_links: &[String], llms_shown: &str, drift: &mut Vec<String>) {
     let (_, sections) = parse_sections(llms_shown);
-    let llms_entries: Vec<&str> = sections
+    let repo_urls: HashSet<&str> = sections
         .iter()
         .find(|s| s.heading == "Repositories")
         .map(|s| {
@@ -323,9 +323,14 @@ fn check_repos_sync(readme_links: &[String], llms_shown: &str, drift: &mut Vec<S
                 .collect()
         })
         .unwrap_or_default();
-    let repo_urls: HashSet<&str> = llms_entries.iter().copied().collect();
     let mut readme_repos = HashSet::new();
-    for link in readme_links {
+    // The generated 'Recent releases' block links only release tags and
+    // changes daily, so only the README's own repository links are synced.
+    // llms.txt may index more repositories than the short README links.
+    for link in readme_links
+        .iter()
+        .filter(|l| !l.contains("/releases/tag/"))
+    {
         let Some(rest) = link.strip_prefix(OWN_REPO_PREFIX) else {
             continue;
         };
@@ -337,23 +342,6 @@ fn check_repos_sync(readme_links: &[String], llms_shown: &str, drift: &mut Vec<S
         if !repo_urls.contains(expected.as_str()) {
             drift.push(format!(
                 "llms.txt: missing repository '{repo}' linked in README.md"
-            ));
-        }
-    }
-    // Check reverse sync for top-level ryanduguid/<repo> entries whilst keeping
-    // non-repo index entries such as package raw README URLs untouched.
-    for entry in llms_entries {
-        let Some(rest) = entry.strip_prefix(OWN_REPO_PREFIX) else {
-            continue;
-        };
-        let repo = rest.trim_end_matches('/');
-        if !repo.is_empty()
-            && !repo.contains(['/', '#'])
-            && repo != "ryanduguid"
-            && !readme_repos.contains(repo)
-        {
-            drift.push(format!(
-                "llms.txt: repository '{repo}' is no longer linked in README.md"
             ));
         }
     }

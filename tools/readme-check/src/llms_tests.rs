@@ -205,17 +205,23 @@ fn fact_sync_tolerates_punctuation_and_rejects_mismatched_tokens() {
 }
 
 #[test]
-fn repo_sync_catches_stale_llms_repo_whilst_keeping_package_entries() {
+fn repo_sync_ignores_release_tag_links_and_extra_llms_entries() {
     let doc = fixture_llms().replace(
         "- [Ozzit](https://github.com/ryanduguid/Ozzit): Excel functions.\n",
         "- [Ozzit](https://github.com/ryanduguid/Ozzit): Excel functions.\n\
-- [OldRepo](https://github.com/ryanduguid/OldRepo): archived.\n\
+- [OldRepo](https://github.com/ryanduguid/OldRepo): not in the README.\n\
 - [aus-accounting-mcp](https://raw.githubusercontent.com/ryanduguid/australian-accounting/main/apps/aus-accounting-mcp/README.md): package.\n",
     );
-    let findings = check_sync(&fixture_readme_links(), &doc, &links(&doc));
+    let mut rlinks = fixture_readme_links();
+    rlinks.push("https://github.com/ryanduguid/NewRepo/releases/tag/v1.0.0".into());
     assert_eq!(
-        findings,
-        ["llms.txt: repository 'OldRepo' is no longer linked in README.md"]
+        check_sync(&rlinks, &doc, &links(&doc)),
+        Vec::<String>::new()
+    );
+    rlinks.push("https://github.com/ryanduguid/NewRepo".into());
+    assert_eq!(
+        check_sync(&rlinks, &doc, &links(&doc)),
+        ["llms.txt: missing repository 'NewRepo' linked in README.md"]
     );
 }
 
