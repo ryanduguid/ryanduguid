@@ -146,7 +146,7 @@ On 29 November 2026, 14 issues opened from this account were open on other owner
 
 | Repository | Issue | Opened | Title |
 | --- | --- | --- | --- |
-| [AryaaSk/ratemygithub](https://github.com/AryaaSk/ratemygithub) | [#2](https://github.com/AryaaSk/ratemygithub/issues/2) | 15 November 2026 | Rating fails for every user: "GitHub returned 401" (HTTP 502) |
+| [AryaaSk/ratemygithub](https://github.com/AryaaSk/ratemygithub) | [#2](https://github.com/AryaaSk/ratemygithub/issues/2) | 15 November 2026 | Rating fails for every user: `GitHub returned 401` (HTTP 502) |
 | [firecrawl/pdf-inspector](https://github.com/firecrawl/pdf-inspector) | [#624](https://github.com/firecrawl/pdf-inspector/issues/624) | 7 October 2026 | OCR Markdown joins every line on a page into one paragraph |
 | [firecrawl/pdf-inspector](https://github.com/firecrawl/pdf-inspector) | [#622](https://github.com/firecrawl/pdf-inspector/issues/622) | 7 October 2026 | Sideways and upside-down pages return garbled OCR text without a hosted recommendation |
 | [firecrawl/pdf-inspector](https://github.com/firecrawl/pdf-inspector) | [#623](https://github.com/firecrawl/pdf-inspector/issues/623) | 7 October 2026 | OCR at the default 150 dpi drops rows of small print while page confidence stays at 0.99 |
