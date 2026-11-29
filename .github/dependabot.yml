@@ -34,3 +34,9 @@ updates:
         update-types:
           - minor
           - patch
+  - package-ecosystem: rust-toolchain
+    directory: /tools/readme-check
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
