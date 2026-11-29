@@ -1,6 +1,6 @@
 # Contribution forks
 
-Reviewed 28 November 2026 from the GitHub API (fork list and pull requests by author). These are contribution forks, not original Australian accounting products. File product issues upstream. Each section states whether its forks still hold an open upstream contribution.
+Reviewed 28 November 2026 from the GitHub API (fork list and pull requests by author); open issues read on 29 November 2026. These are contribution forks, not original Australian accounting products. File product issues upstream. Each section states whether its forks still hold an open upstream contribution.
 
 Open, merged and closed are different states. The Open contributions column lists only pull requests open at the review date; a merged or closed one moves to Recent contributions and keeps its link, because the upstream record is what shows the work.
 
@@ -139,6 +139,27 @@ Pull requests merged or closed since 13 September 2026:
 - XlsxWriter: [#1226](https://github.com/jmcnamara/XlsxWriter/pull/1226) closed 15 November 2026.
 - yfinance: [#3028](https://github.com/ranaroussi/yfinance/pull/3028) merged 1 November 2026.
 - zip2: [#1221](https://github.com/zip-rs/zip2/pull/1221) merged 31 October 2026.
+
+## Open issues on other owners' repositories
+
+On 29 November 2026, 14 issues opened from this account were open on other owners' repositories. None has a reply from a maintainer, a fix or a closing note upstream. Four carry comments: this account's own on 3, another contributor's on 1 and an automated duplicate notice on 1. The upstream issue is the record, so a closed one moves out of this list.
+
+| Repository | Issue | Opened | Title |
+| --- | --- | --- | --- |
+| [AryaaSk/ratemygithub](https://github.com/AryaaSk/ratemygithub) | [#2](https://github.com/AryaaSk/ratemygithub/issues/2) | 15 November 2026 | Rating fails for every user: "GitHub returned 401" (HTTP 502) |
+| [firecrawl/pdf-inspector](https://github.com/firecrawl/pdf-inspector) | [#624](https://github.com/firecrawl/pdf-inspector/issues/624) | 7 October 2026 | OCR Markdown joins every line on a page into one paragraph |
+| [firecrawl/pdf-inspector](https://github.com/firecrawl/pdf-inspector) | [#622](https://github.com/firecrawl/pdf-inspector/issues/622) | 7 October 2026 | Sideways and upside-down pages return garbled OCR text without a hosted recommendation |
+| [firecrawl/pdf-inspector](https://github.com/firecrawl/pdf-inspector) | [#623](https://github.com/firecrawl/pdf-inspector/issues/623) | 7 October 2026 | OCR at the default 150 dpi drops rows of small print while page confidence stays at 0.99 |
+| [frappe/frappe](https://github.com/frappe/frappe) | [#44269](https://github.com/frappe/frappe/issues/44269) | 11 October 2026 | Report execution provenance for snapshot reports that fall back to live data |
+| [frictionlessdata/frictionless-py](https://github.com/frictionlessdata/frictionless-py) | [#1829](https://github.com/frictionlessdata/frictionless-py/issues/1829) | 6 October 2026 | Explicit pytest marker expressions fail before test execution |
+| [JeffBrines/openfpa](https://github.com/JeffBrines/openfpa) | [#16](https://github.com/JeffBrines/openfpa/issues/16) | 24 August 2026 | Complexity pass, part 1: split _build_model |
+| [JeffBrines/openfpa](https://github.com/JeffBrines/openfpa) | [#14](https://github.com/JeffBrines/openfpa/issues/14) | 19 August 2026 | Australian localisation pack: AU calendar, payroll, GST/BAS |
+| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | [#2572](https://github.com/hesreallyhim/awesome-claude-code/issues/2572) | 19 August 2026 | Recommendation: australian-accounting-skills |
+| [lodgeit-labs/clawdog-kit](https://github.com/lodgeit-labs/clawdog-kit) | [#2](https://github.com/lodgeit-labs/clawdog-kit/issues/2) | 27 September 2026 | FY2026 FBT year has 365 days, not 366: README and worked example overstate owned-car values |
+| [openai/codex](https://github.com/openai/codex) | [#47283](https://github.com/openai/codex/issues/47283) | 22 September 2026 | Desktop app /hooks lists an untrusted hook as enabled and offers no way to trust it; only the terminal TUI writes trusted_hash |
+| [anthropics/skills](https://github.com/anthropics/skills) | [#1731](https://github.com/anthropics/skills/issues/1731) | 6 September 2026 | Domain skill contributions: is there a path for accountant-authored skills? |
+| [trailhq/Trail-Code](https://github.com/trailhq/Trail-Code) | [#465](https://github.com/trailhq/Trail-Code/issues/465) | 25 September 2026 | Python callers misses aliased imports, module aliases and class-method calls |
+| [XeroAPI/Xero-OpenAPI](https://github.com/XeroAPI/Xero-OpenAPI) | [#839](https://github.com/XeroAPI/Xero-OpenAPI/issues/839) | 14 August 2026 | Broken Jira callers remain after reusable workflows were removed |
 
 ## Forks with no open contribution
 
