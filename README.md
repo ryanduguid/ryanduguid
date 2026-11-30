@@ -19,8 +19,8 @@ I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisi
 
 <!-- recent-releases:start -->
 
+- **australian-accounting** [aus-accounting-mcp/v0.14.0](https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.0), 30 November 2026
 - **OzFPA** [v0.8.1](https://github.com/ryanduguid/OzFPA/releases/tag/v0.8.1), 26 November 2026
-- **australian-accounting** [aus-accounting-mcp/v0.13.0](https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.13.0), 25 November 2026
 - **australian-accounting-skills** [v0.8.1](https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.1), 25 November 2026
 
 <!-- recent-releases:end -->
