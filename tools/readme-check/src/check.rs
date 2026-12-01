@@ -1,5 +1,6 @@
 //! The checks themselves, collecting findings into one report.
 
+use crate::demos;
 use crate::facts::{
     CALCULATORS_PAGE, FACTS, Fact, OZZIT_LATEST_RELEASE, csv_counts, ozzit_functions_csv,
 };
@@ -74,6 +75,7 @@ pub fn run(
     for fact in FACTS {
         checker.fact(&shown, &links, fact);
     }
+    checker.demos(markdown);
     checker.llms(&links, llms_text, root, today_days);
     checker.report
 }
@@ -297,6 +299,24 @@ functions.csv at {tag} has {want_functions} plus {want_help}"
             }
         }
         self.report.checked.push(fact.name.to_owned());
+    }
+
+    fn demos(&mut self, markdown: &str) {
+        match demos::check(markdown, self.transport) {
+            Ok((count, date)) => {
+                self.report
+                    .checked
+                    .push(format!("demo repositories ({count}, {date})"));
+            }
+            Err(issue) => {
+                let severity = if issue.transient {
+                    Severity::Inconclusive
+                } else {
+                    Severity::Drift
+                };
+                self.report.findings.push((severity, issue.message));
+            }
+        }
     }
 }
 

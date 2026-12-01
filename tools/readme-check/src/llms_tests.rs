@@ -211,9 +211,13 @@ fn repo_sync_ignores_release_tag_links_and_extra_llms_entries() {
         "- [Ozzit](https://github.com/ryanduguid/Ozzit): Excel functions.\n\
 - [OldRepo](https://github.com/ryanduguid/OldRepo): not in the README.\n\
 - [aus-accounting-mcp](https://raw.githubusercontent.com/ryanduguid/australian-accounting/main/apps/aus-accounting-mcp/README.md): package.\n",
+    ).replace(
+        "- [Contribution forks]",
+        "- [demo-fork](https://github.com/ryanduguid/demo-fork): contribution fork.\n- [Contribution forks]",
     );
     let mut rlinks = fixture_readme_links();
     rlinks.push("https://github.com/ryanduguid/NewRepo/releases/tag/v1.0.0".into());
+    rlinks.push("https://github.com/ryanduguid/demo-fork".into());
     assert_eq!(
         check_sync(&rlinks, &doc, &links(&doc)),
         Vec::<String>::new()

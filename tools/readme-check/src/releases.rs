@@ -11,7 +11,7 @@
 use crate::net::{Outcome, Transport, fetch};
 use serde_json::Value;
 
-const OWNER: &str = "ryanduguid";
+pub(crate) const OWNER: &str = "ryanduguid";
 
 /// How many releases the block lists.
 pub const LIMIT: usize = 3;
@@ -113,11 +113,11 @@ fn repositories(transport: &mut dyn Transport) -> Result<Vec<String>, String> {
     Ok(names)
 }
 
-fn safe_name(c: char) -> bool {
+pub(crate) fn safe_name(c: char) -> bool {
     c.is_ascii_alphanumeric() || "._-".contains(c)
 }
 
-fn parse(outcome: Outcome, url: &str) -> Result<Value, String> {
+pub(crate) fn parse(outcome: Outcome, url: &str) -> Result<Value, String> {
     match outcome {
         Outcome::Ok(body) => serde_json::from_str(&body).map_err(|e| format!("{url}: {e}")),
         Outcome::Dead(why) | Outcome::Transient(why) | Outcome::Refused(why) => {
@@ -171,16 +171,27 @@ fn replace(markdown: &str, lines: &[String]) -> Result<String, String> {
     ))
 }
 
+/// The text before `start`, between `start` and `end`, and after `end`.
+pub(crate) fn split_markers<'a>(
+    markdown: &'a str,
+    start: &str,
+    end: &str,
+    missing: &str,
+) -> Result<(&'a str, &'a str, &'a str), String> {
+    if markdown.matches(start).count() != 1 || markdown.matches(end).count() != 1 {
+        return Err(missing.to_owned());
+    }
+    let (before, rest) = markdown.split_once(start).unwrap_or_default();
+    let (inner, after) = rest
+        .split_once(end)
+        .ok_or_else(|| format!("{end} comes before {start}"))?;
+    Ok((before, inner, after))
+}
+
 /// The text before the start marker, between the markers and after the end one.
 fn split(markdown: &str) -> Result<(&str, &str, &str), String> {
-    if markdown.matches(START).count() != 1 || markdown.matches(END).count() != 1 {
-        return Err(format!("README.md must hold {START} and {END} once each"));
-    }
-    let (before, rest) = markdown.split_once(START).unwrap_or_default();
-    let (inner, after) = rest
-        .split_once(END)
-        .ok_or_else(|| format!("{END} comes before {START}"))?;
-    Ok((before, inner, after))
+    let missing = format!("README.md must hold {START} and {END} once each");
+    split_markers(markdown, START, END, &missing)
 }
 
 /// Checks the block as committed: each line in the generated format, each
@@ -221,7 +232,7 @@ fn parse_line(line: &str) -> Option<(&str, &str, &str)> {
 }
 
 /// 'D Month YYYY' as days since 1970, when it names a real date.
-fn parse_date(date: &str) -> Option<i64> {
+pub(crate) fn parse_date(date: &str) -> Option<i64> {
     let mut parts = date.split(' ');
     let (d, month, y) = (parts.next()?, parts.next()?, parts.next()?);
     let m = MONTHS.iter().position(|name| *name == month)?;
@@ -232,11 +243,19 @@ fn parse_date(date: &str) -> Option<i64> {
 }
 
 /// The calendar date in Sydney of a UTC time 'YYYY-MM-DDTHH:MM:SSZ', as
+/// `(days_since_1970, 'D Month YYYY')`.
+pub(crate) fn sydney_days(utc: &str) -> Option<(i64, String)> {
+    let days = sydney_seconds(utc)?.div_euclid(86_400);
+    let (y, m, d) = civil_from_days(days);
+    let month = MONTHS[usize::try_from(m - 1).ok()?];
+    Some((days, format!("{d} {month} {y}")))
+}
+
+/// The calendar date in Sydney of a UTC time 'YYYY-MM-DDTHH:MM:SSZ', as
 /// 'D Month YYYY'. NSW daylight saving runs from 2 am standard time on the
 /// first Sunday in October to 2 am standard time on the first Sunday in April.
 pub fn sydney_date(utc: &str) -> Option<String> {
-    let (y, m, d) = civil_from_days(sydney_seconds(utc)?.div_euclid(86_400));
-    Some(format!("{d} {} {y}", MONTHS[usize::try_from(m - 1).ok()?]))
+    sydney_days(utc).map(|(_, date)| date)
 }
 
 /// Sydney wall-clock time of a UTC time 'YYYY-MM-DDTHH:MM:SSZ', as seconds
@@ -270,6 +289,11 @@ fn days_from_civil(y: i64, m: i64, d: i64) -> i64 {
     let yoe = y - era * 400;
     let doy = (153 * ((m + 9) % 12) + 2) / 5 + d - 1;
     era * 146_097 + yoe * 365 + yoe / 4 - yoe / 100 + doy - 719_468
+}
+
+#[cfg(test)]
+pub(crate) fn civil_ymd(days: i64) -> (i64, i64, i64) {
+    civil_from_days(days)
 }
 
 fn civil_from_days(days: i64) -> (i64, i64, i64) {
