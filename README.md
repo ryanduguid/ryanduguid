@@ -31,7 +31,7 @@ I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisi
 - **Review a month-end close:** [Monthly Close Controls](https://duguid.com.au/tools/monthly-close-controls/#worked-example), part of the [Accounting Review Pipeline](https://github.com/ryanduguid/accounting-review-pipeline).
 - **Run Australian calculators:** [business and individual tax calculators](https://duguid.com.au/tools/business-calculators/) in your browser, with WebMCP support and primary sources visible.
 - **Explain profit and cash differences:** a [fictional Newcastle cash-flow case](https://duguid.com.au/examples/profit-vs-cash-flow/), with its source in [OzFPA](https://github.com/ryanduguid/OzFPA).
-- **Calculate in Excel:** [Ozzit](https://github.com/ryanduguid/Ozzit) has 165 native Excel LAMBDA functions plus 5 help tables, with a [worked GST example](https://duguid.com.au/tools/ozzit/#worked-example).
+- **Calculate in Excel:** [Ozzit](https://github.com/ryanduguid/Ozzit) has 179 native Excel LAMBDA functions plus 6 help tables, with a [worked GST example](https://duguid.com.au/tools/ozzit/#worked-example).
 
 More tools, including a local MCP server for Australian tax calculations, are on the [tools page](https://duguid.com.au/tools/). I also contribute tax skills and guides upstream to [OpenAccountants](https://github.com/openaccountants/openaccountants). This account holds my professional projects. My personal projects, free tools for coding agents and privacy, are on my other account, [yungSNAT](https://github.com/yungSNAT).
 
