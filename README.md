@@ -33,6 +33,14 @@ I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisi
 - **Explain profit and cash differences:** a [fictional Newcastle cash-flow case](https://duguid.com.au/examples/profit-vs-cash-flow/), with its source in [OzFPA](https://github.com/ryanduguid/OzFPA).
 - **Calculate in Excel:** [Ozzit](https://github.com/ryanduguid/Ozzit) has 179 native Excel LAMBDA functions plus 6 help tables, with a [worked GST example](https://duguid.com.au/tools/ozzit/#worked-example).
 
+Upstream integration demos (contribution forks): [beancount-tax-demo](https://github.com/ryanduguid/beancount-tax-demo), [crypto-tax-demo](https://github.com/ryanduguid/crypto-tax-demo), [deel-contractor-demo](https://github.com/ryanduguid/deel-contractor-demo), [finch-payroll-demo](https://github.com/ryanduguid/finch-payroll-demo), [medusa-tax-demo](https://github.com/ryanduguid/medusa-tax-demo), [mindee-vat-demo](https://github.com/ryanduguid/mindee-vat-demo), [quickbooks-tax-demo](https://github.com/ryanduguid/quickbooks-tax-demo), [ramp-expense-demo](https://github.com/ryanduguid/ramp-expense-demo), [shopify-salestax-demo](https://github.com/ryanduguid/shopify-salestax-demo), [stripe-vat-demo](https://github.com/ryanduguid/stripe-vat-demo), [langchain-example](https://github.com/ryanduguid/langchain-example) and [daily-intelligence](https://github.com/ryanduguid/daily-intelligence); upstream status is tracked in [contribution forks](https://github.com/ryanduguid/ryanduguid/blob/main/FORKS.md).
+
+<!-- demo-verified:start -->
+
+Demo repositories verified against live default branches (12 repositories, latest commit 30 November 2026).
+
+<!-- demo-verified:end -->
+
 More tools, including a local MCP server for Australian tax calculations, are on the [tools page](https://duguid.com.au/tools/). I also contribute tax skills and guides upstream to [OpenAccountants](https://github.com/openaccountants/openaccountants). This account holds my professional projects. My personal projects, free tools for coding agents and privacy, are on my other account, [yungSNAT](https://github.com/yungSNAT).
 
 ## Credentials and certifications

@@ -10,9 +10,12 @@
 //!
 //! `readme-check releases` instead rebuilds the README's 'Recent releases'
 //! block from the GitHub API (see `releases.rs`): exit 0 whether or not the
-//! block changed, 1 with README.md untouched on any failure.
+//! block changed, 1 with README.md untouched on any failure. `readme-check
+//! demos` likewise rebuilds the demo verification date block under 'Try an
+//! accounting task' (see `demos.rs`).
 
 mod check;
+mod demos;
 mod facts;
 mod html;
 mod llms;
@@ -57,9 +60,36 @@ fn run(
             return 2;
         }
     };
-    if mode == Some("releases") {
-        return update_releases(&path, &markdown, transport, out, err);
+    match mode {
+        Some("releases") => update_block(
+            &path,
+            &markdown,
+            "releases",
+            "the release list",
+            |md| releases::update(md, transport),
+            out,
+            err,
+        ),
+        Some("demos") => update_block(
+            &path,
+            &markdown,
+            "demos",
+            "the demo verification line",
+            |md| demos::update(md, transport),
+            out,
+            err,
+        ),
+        _ => run_checks(&markdown, root, transport, out, err),
     }
+}
+
+fn run_checks(
+    markdown: &str,
+    root: &Path,
+    transport: &mut dyn Transport,
+    out: &mut dyn Write,
+    err: &mut dyn Write,
+) -> i32 {
     let llms_text = match read_llms(root) {
         Ok(text) => text,
         Err(why) => {
@@ -68,7 +98,7 @@ fn run(
         }
     };
     let report = check::run(
-        &markdown,
+        markdown,
         &llms_text,
         root,
         llms::today_utc_days(),
@@ -85,19 +115,21 @@ fn run(
     report.exit_code()
 }
 
-fn update_releases(
+fn update_block(
     path: &Path,
     markdown: &str,
-    transport: &mut dyn Transport,
+    mode: &str,
+    label: &str,
+    build: impl FnOnce(&str) -> Result<String, String>,
     out: &mut dyn Write,
     err: &mut dyn Write,
 ) -> i32 {
-    let result = releases::update(markdown, transport).and_then(|new| {
+    let result = build(markdown).and_then(|new| {
         if new == markdown {
-            return Ok("the release list is current");
+            return Ok(format!("{label} is current"));
         }
         replace_file(path, &new).map_err(|e| e.to_string())?;
-        Ok("the release list was updated")
+        Ok(format!("{label} was updated"))
     });
     match result {
         Ok(message) => {
@@ -105,7 +137,7 @@ fn update_releases(
             0
         }
         Err(why) => {
-            let _ = writeln!(err, "readme-check releases: {why}");
+            let _ = writeln!(err, "readme-check {mode}: {why}");
             1
         }
     }
@@ -266,6 +298,44 @@ mod tests {
         assert_eq!(code, 1);
         assert!(err.starts_with("readme-check releases: "));
         assert!(fs::read_to_string(&readme).unwrap().contains("old"));
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn the_demos_mode_updates_reports_current_and_fails_whole() {
+        use crate::demos::{END as DEMO_END, START as DEMO_START};
+        let dir = scratch("run-demos");
+        let readme = dir.join("README.md");
+        let content = format!(
+            "# Me\n\n## Try an accounting task\n\n[a](https://github.com/ryanduguid/demo-a) [f](FORKS.md)\n\n{DEMO_START}\nold\n{DEMO_END}\n"
+        );
+        fs::write(&readme, &content).unwrap();
+        let mut net = Fake::default()
+            .ok(
+                "https://api.github.com/repos/ryanduguid/demo-a",
+                r#"{"private": false, "archived": false, "default_branch": "main"}"#,
+            )
+            .ok(
+                "https://api.github.com/repos/ryanduguid/demo-a/commits/main",
+                r#"{"commit": {"committer": {"date": "2026-11-30T03:00:00Z"}}}"#,
+            );
+        let (code, out, err) = outcome(Some("demos"), &dir, &mut net);
+        assert_eq!(
+            (code, out.as_str(), err.as_str()),
+            (0, "README.md: the demo verification line was updated\n", "")
+        );
+        let (code, out, _) = outcome(Some("demos"), &dir, &mut net);
+        assert_eq!(
+            (code, out.as_str()),
+            (0, "README.md: the demo verification line is current\n")
+        );
+        let mut down = Fake::default().script(
+            "https://api.github.com/repos/ryanduguid/demo-a",
+            vec![status(404, "")],
+        );
+        let (code, out, err) = outcome(Some("demos"), &dir, &mut down);
+        assert_eq!((code, out.as_str()), (1, ""));
+        assert!(err.starts_with("readme-check demos: "));
         fs::remove_dir_all(&dir).unwrap();
     }
 }

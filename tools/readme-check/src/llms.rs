@@ -315,14 +315,13 @@ fn check_repos_sync(readme_links: &[String], llms_shown: &str, drift: &mut Vec<S
     let (_, sections) = parse_sections(llms_shown);
     let repo_urls: HashSet<&str> = sections
         .iter()
-        .find(|s| s.heading == "Repositories")
-        .map(|s| {
+        .filter(|s| s.heading == "Repositories" || s.heading == "Optional")
+        .flat_map(|s| {
             s.lines
                 .iter()
                 .filter_map(|l| l.trim().strip_prefix("- ").and_then(parse_entry_link))
-                .collect()
         })
-        .unwrap_or_default();
+        .collect();
     let mut readme_repos = HashSet::new();
     // The generated 'Recent releases' block links only release tags and
     // changes daily, so only the README's own repository links are synced.

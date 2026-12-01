@@ -1,7 +1,12 @@
 use super::{OWN_BLOB, OWN_RAW, run};
+use crate::demos::{
+    END as DEMO_END, START as DEMO_START, check_block as check_demo_block, line as demo_line,
+    linked_repos as linked_demo_repos,
+};
 use crate::facts::{CALCULATORS_PAGE, FACTS, Fact, OZZIT_LATEST_RELEASE, ozzit_functions_csv};
 use crate::llms;
 use crate::net::fake::{Fake, status};
+use crate::releases::{civil_ymd, parse_date};
 use crate::{html, readme};
 use std::collections::HashMap;
 use std::fmt::Write as _;
@@ -43,6 +48,7 @@ fn world_linked_from(functions: u32, help: u32, markdown: &str, llms_text: &str)
         .ok(OZZIT_LATEST_RELEASE, r#"{"tag_name": "v9.9.9"}"#)
         .ok(&ozzit_functions_csv("v9.9.9"), &csv(functions, help))
         .ok(CALCULATORS_PAGE, "<body>Calculators</body>");
+    net = seed_demo_repos(net, markdown);
     let mut pages: HashMap<String, String> = HashMap::new();
     for fact in FACTS {
         let section = fact_section(fact, &fact.page.join(" and "));
@@ -71,6 +77,38 @@ fn world_linked_from(functions: u32, help: u32, markdown: &str, llms_text: &str)
     net
 }
 
+fn seed_demo_repos(mut net: Fake, markdown: &str) -> Fake {
+    let iso = if let Ok((_, date)) = check_demo_block(markdown) {
+        let days = parse_date(&date).unwrap_or_else(today);
+        let (y, m, d) = civil_ymd(days);
+        format!("{y:04}-{m:02}-{d:02}T01:00:00Z")
+    } else {
+        "2026-11-24T01:00:00Z".into()
+    };
+    let mut seeded = false;
+    if let Ok(repos) = linked_demo_repos(markdown) {
+        for repo in repos {
+            net = mock_demo_repo(net, &repo, &iso);
+            seeded = true;
+        }
+    }
+    if !seeded {
+        net = mock_demo_repo(net, "demo-repo", &iso);
+    }
+    net
+}
+
+fn mock_demo_repo(net: Fake, repo: &str, iso: &str) -> Fake {
+    net.ok(
+        &format!("https://api.github.com/repos/ryanduguid/{repo}"),
+        r#"{"private": false, "archived": false, "default_branch": "main"}"#,
+    )
+    .ok(
+        &format!("https://api.github.com/repos/ryanduguid/{repo}/commits/main"),
+        &format!(r#"{{"commit": {{"committer": {{"date": "{iso}"}}}}}}"#),
+    )
+}
+
 fn fact_section(fact: &Fact, text: &str) -> String {
     format!("<section id=\"{}\"><p>{text}</p></section>", fact.section)
 }
@@ -88,8 +126,12 @@ fn fixture_readme(extra: &str) -> String {
     format!(
         "[Ozzit](https://github.com/ryanduguid/Ozzit): 150 native Excel LAMBDA functions plus 5 help tables.\n\
 Run [browser tax and business calculators]({CALCULATORS_PAGE}).\n\
-[badge]({BADGE}) [notes]({OWN_BLOB}AGENTS.md#reusing-this-code) [llms]({OWN_BLOB}llms.txt)\n{}\n{extra}\n",
-        facts.join(". ")
+[badge]({BADGE}) [notes]({OWN_BLOB}AGENTS.md#reusing-this-code) [llms]({OWN_BLOB}llms.txt)\n{}\n\
+## Try an accounting task\n\n\
+Demos: [demo-repo](https://github.com/ryanduguid/demo-repo); see [FORKS.md]({OWN_BLOB}FORKS.md).\n\n\
+{DEMO_START}\n\n{}\n\n{DEMO_END}\n{extra}\n",
+        facts.join(". "),
+        demo_line(1, "24 November 2026")
     )
 }
 
@@ -110,6 +152,7 @@ fn fixture_llms(extra_optional: &str) -> String {
 ## Reuse\n\n\
 - [Reusing this material]({OWN_BLOB}AGENTS.md#reusing-this-code): CC BY 4.0.\n\n\
 ## Optional\n\n\
+- [demo-repo](https://github.com/ryanduguid/demo-repo): contribution fork.\n\
 - [Contribution forks]({OWN_RAW}FORKS.md): forks.\n\
 {extra_optional}",
         facts.join("; ")
@@ -490,4 +533,23 @@ fn a_fact_page_that_fails_or_lost_its_section_is_a_finding() {
     let (code, messages) = drift(&mut moved, &fixture_readme(""));
     assert_eq!(code, 1);
     assert!(messages.contains(&format!("{}: {} not found", fact.name, fact_link(fact))));
+}
+
+#[test]
+fn demo_verification_failures_classify_transient_and_drift() {
+    let mut transient = world(150, 5).script(
+        "https://api.github.com/repos/ryanduguid/demo-repo",
+        vec![status(503, "")],
+    );
+    let (code, messages) = drift(&mut transient, &fixture_readme(""));
+    assert_eq!(code, 2);
+    assert!(messages.contains("Demo repository check:"));
+
+    let mut moved = world(150, 5).ok(
+        "https://api.github.com/repos/ryanduguid/demo-repo/commits/main",
+        r#"{"commit": {"committer": {"date": "2026-12-01T01:00:00Z"}}}"#,
+    );
+    let (code, messages) = drift(&mut moved, &fixture_readme(""));
+    assert_eq!(code, 1);
+    assert!(messages.contains("Demo verification: README.md says"));
 }
