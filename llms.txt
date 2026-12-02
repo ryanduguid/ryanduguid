@@ -13,6 +13,7 @@ This file indexes the GitHub repositories; links to package folders point to the
 - [Tools on the website](https://duguid.com.au/tools/): browser tools and fictional worked examples, with nothing to install.
 - [Browser tax and business calculators](https://duguid.com.au/tools/business-calculators/): business, individual tax and standalone Australian calculators, all with WebMCP support. The current counts are on that page and in https://duguid.com.au/llms.txt.
 - [Profit and cash worked example](https://duguid.com.au/examples/profit-vs-cash-flow/): a fictional Newcastle business where delaying one $44,000 receipt by 45 days leaves quarterly profit at $35,957.55 whilst daily cash falls to minus $25,160 on 6 November 2026.
+- [Workpaper Review Gate worked example](https://duguid.com.au/tools/workpaper-review-gate/#worked-example): an incomplete fictional BAS pack is NOT_READY with 3 findings and the corrected pack is READY with none, though 3 controls had no file to check. READY means ready for a reviewer, who still signs off. Reproduce both runs at release v1.1.0: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate#quick-demo.
 - [Monthly Close Controls worked example](https://duguid.com.au/tools/monthly-close-controls/#worked-example): 8 exceptions in a fictional July close, including a $250 creditors difference.
 - [Evaluations](https://duguid.com.au/evaluate/): reproducible synthetic evaluations.
 - [Evidence](https://duguid.com.au/evidence/): credentials, releases and accepted upstream work.
@@ -51,5 +52,17 @@ This file indexes the GitHub repositories; links to package folders point to the
 - [accounting-excel-toolkit](https://raw.githubusercontent.com/ryanduguid/accounting-review-pipeline/main/adapters/accounting-excel-toolkit/README.md): Power Query (M) and VBA automation for Australian month-end reporting.
 - [Australian Accounting Power BI](https://raw.githubusercontent.com/ryanduguid/accounting-review-pipeline/main/apps/australian-accounting-power-bi/README.md): source-controlled Power BI project for accounting analytics, consolidation, ATO benchmarks and Payday Super review.
 - [aasb-corpus](https://raw.githubusercontent.com/ryanduguid/aasb-corpus/main/README.md): offline Rust CLI and SQLite FTS5 index for local Australian Accounting Standards (AASB) PDFs, with source hashes and paragraph lookup. It is a finding aid, not an applicability review.
+- [beancount-tax-demo](https://github.com/ryanduguid/beancount-tax-demo): contribution fork of a Beancount FIFO capital-gains example.
+- [crypto-tax-demo](https://github.com/ryanduguid/crypto-tax-demo): contribution fork of an event-based crypto gains calculation example.
+- [deel-contractor-demo](https://github.com/ryanduguid/deel-contractor-demo): contribution fork of a contractor payment and relationship screening example.
+- [finch-payroll-demo](https://github.com/ryanduguid/finch-payroll-demo): contribution fork of a payroll withholding demo.
+- [medusa-tax-demo](https://github.com/ryanduguid/medusa-tax-demo): contribution fork of a regional tax-rate comparison example.
+- [mindee-vat-demo](https://github.com/ryanduguid/mindee-vat-demo): contribution fork of an invoice VAT check demo.
+- [quickbooks-tax-demo](https://github.com/ryanduguid/quickbooks-tax-demo): contribution fork of a bookkeeping tax-coding review demo.
+- [ramp-expense-demo](https://github.com/ryanduguid/ramp-expense-demo): contribution fork of an expense deductibility demo.
+- [shopify-salestax-demo](https://github.com/ryanduguid/shopify-salestax-demo): contribution fork of a sales-tax threshold comparison example.
+- [stripe-vat-demo](https://github.com/ryanduguid/stripe-vat-demo): contribution fork of a VAT place-of-supply demo.
+- [langchain-example](https://github.com/ryanduguid/langchain-example): contribution fork of LangChain integration examples.
+- [daily-intelligence](https://github.com/ryanduguid/daily-intelligence): contribution fork of an accounting updates digest.
 - [Related resources](https://duguid.com.au/tools/#related-resources): third-party libraries, ATO guidance and legislation sources, kept on the website.
 - [Contribution forks](https://raw.githubusercontent.com/ryanduguid/ryanduguid/main/FORKS.md): forks kept for upstream contributions, with their open, merged and closed upstream pull requests.

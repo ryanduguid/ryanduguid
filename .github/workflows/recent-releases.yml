@@ -54,10 +54,12 @@ jobs:
       - name: Build the generator
         working-directory: tools/readme-check
         run: cargo build --locked --release
-      - name: Rebuild the release list
+      - name: Rebuild the release list and demo verification line
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: tools/readme-check/target/release/readme-check releases
+        run: |
+          tools/readme-check/target/release/readme-check releases
+          tools/readme-check/target/release/readme-check demos
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: recent-releases-readme
@@ -148,7 +150,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "docs(readme): refresh the recent releases list" -- README.md
+          git commit -q -m "docs(readme): refresh generated README blocks" -- README.md
           # Push only when the branch does not already hold this change on main's
           # tip, and only over the commit read above (or none, if it was absent).
           if [ -n "$remote" ] &&
@@ -164,7 +166,7 @@ jobs:
               echo
               echo "$COMPARE_URL"
               echo
-              echo "The branch changes only the lines between the recent-releases markers. A later run closes this issue once main lists the latest releases."
+              echo "The branch changes only the generated blocks in README.md. A later run closes this issue once main is current."
               echo
               echo "Found by $RUN_URL"
             } > "$RUNNER_TEMP/body.md"
