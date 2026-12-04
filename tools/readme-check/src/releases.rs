@@ -5,13 +5,17 @@
 //! `readme-check releases` rebuilds the block from the GitHub REST API and
 //! rewrites only the lines between its markers. Any failure, including an
 //! unreadable repository or no releases at all, leaves README.md untouched
-//! rather than writing a wrong list. Forks, archived repositories, those with
-//! no release and drafts or prereleases are left out.
+//! rather than writing a wrong list. Forks, archived repositories, the Homebrew
+//! tap (its releases hold bottles), those with no release and drafts or
+//! prereleases are left out.
 
 use crate::net::{Outcome, Transport, fetch};
 use serde_json::Value;
 
 pub(crate) const OWNER: &str = "ryanduguid";
+
+/// Its releases hold the bottles for the other tools' releases, not a tool.
+pub(crate) const BOTTLES: &str = "homebrew-tap";
 
 /// How many releases the block lists.
 pub const LIMIT: usize = 3;
@@ -80,8 +84,8 @@ pub fn latest(transport: &mut dyn Transport) -> Result<Vec<Release>, String> {
     Ok(found)
 }
 
-/// The owner's public repositories that are neither forks nor archived, read
-/// page by page until a page is short.
+/// The owner's public repositories that are neither forks nor archived nor the
+/// bottle repository, read page by page until a page is short.
 fn repositories(transport: &mut dyn Transport) -> Result<Vec<String>, String> {
     let mut names = Vec::new();
     for page in 1.. {
@@ -102,7 +106,7 @@ fn repositories(transport: &mut dyn Transport) -> Result<Vec<String>, String> {
                 .as_str()
                 .filter(|n| !n.is_empty() && n.chars().all(safe_name))
                 .ok_or_else(|| format!("{url}: unexpected repository name {}", repo["name"]))?;
-            if !(flag("fork")? || flag("archived")? || flag("private")?) {
+            if !(flag("fork")? || flag("archived")? || flag("private")? || name == BOTTLES) {
                 names.push(name.to_owned());
             }
         }
@@ -311,8 +315,8 @@ fn civil_from_days(days: i64) -> (i64, i64, i64) {
 #[cfg(test)]
 mod tests {
     use super::{
-        END, LIMIT, START, check_block, days_from_civil, latest, sydney_date, sydney_seconds,
-        update,
+        BOTTLES, END, LIMIT, START, check_block, days_from_civil, latest, sydney_date,
+        sydney_seconds, update,
     };
     use crate::net::fake::{Fake, status};
 
@@ -404,6 +408,22 @@ mod tests {
                 "{skipped}"
             );
         }
+    }
+
+    #[test]
+    fn the_bottle_repository_is_left_out_however_new_its_release() {
+        let mut page: Vec<String> = REPOS.iter().map(|r| listed(r, false, false)).collect();
+        page.push(listed(BOTTLES, false, false));
+        let mut net = world()
+            .ok(&format!("{LIST}1"), &format!("[{}]", page.join(",")))
+            .ok(
+                &format!("{API}{BOTTLES}/releases/latest"),
+                &release("bottles-ozzit-3.11.0", "2026-12-05T01:00:00Z"),
+            );
+        let found = latest(&mut net).unwrap();
+        assert!(found.iter().all(|r| r.repo != BOTTLES), "{found:?}");
+        assert_eq!(found[0].repo, "PaulGoodman");
+        assert!(!net.calls.iter().any(|url| url.contains(BOTTLES)));
     }
 
     #[test]
