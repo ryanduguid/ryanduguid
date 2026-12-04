@@ -41,7 +41,7 @@ Demo repositories verified against live default branches (12 repositories, lates
 
 <!-- demo-verified:end -->
 
-More tools, including a local MCP server for Australian tax calculations, are on the [tools page](https://duguid.com.au/tools/). I also contribute tax skills and guides upstream to [OpenAccountants](https://github.com/openaccountants/openaccountants). This account holds my professional projects. My personal projects, free tools for coding agents and privacy, are on my other account, [yungSNAT](https://github.com/yungSNAT).
+More tools, including a local MCP server for Australian tax calculations, are on the [tools page](https://duguid.com.au/tools/). I also contribute tax skills and guides upstream to [OpenAccountants](https://github.com/openaccountants/openaccountants). This account holds my professional projects. My personal projects, free tools for coding agents and privacy, are on my other account, [yungSNAT](https://github.com/yungSNAT). They include [Reformed Agent](https://github.com/yungSNAT/reformed-agent), a Rust port of Hermes Agent that runs without Python or Node.js.
 
 ## Credentials and certifications
 
