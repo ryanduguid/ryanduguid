@@ -19,9 +19,9 @@ I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisi
 
 <!-- recent-releases:start -->
 
-- **release-policy** [v0.7.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.7.0), 1 December 2026
-- **Ozzit** [v3.9.0](https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0), 1 December 2026
-- **au-accounting-hotkeys** [v1.3.0](https://github.com/ryanduguid/au-accounting-hotkeys/releases/tag/v1.3.0), 1 December 2026
+- **Ozzit** [v3.10.0](https://github.com/ryanduguid/Ozzit/releases/tag/v3.10.0), 4 December 2026
+- **PaulGoodman** [v0.11.0](https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.11.0), 4 December 2026
+- **release-policy** [v0.8.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.8.0), 4 December 2026
 
 <!-- recent-releases:end -->
 
