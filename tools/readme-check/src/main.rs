@@ -12,12 +12,14 @@
 //! block from the GitHub API (see `releases.rs`): exit 0 whether or not the
 //! block changed, 1 with README.md untouched on any failure. `readme-check
 //! demos` likewise rebuilds the demo verification date block under 'Try an
-//! accounting task' (see `demos.rs`).
+//! accounting task' (see `demos.rs`). `readme-check issue` prints the body of
+//! the tracking issue for drift found on main (see `issue.rs`).
 
 mod check;
 mod demos;
 mod facts;
 mod html;
+mod issue;
 mod llms;
 mod net;
 mod readme;
@@ -30,16 +32,22 @@ use std::path::Path;
 
 fn main() {
     let token = std::env::var("GITHUB_TOKEN").ok().filter(|t| !t.is_empty());
-    // The argument only picks the mode; it grants nothing.
+    // The arguments pick the mode and, for `issue`, the reports to read; they
+    // grant nothing.
     // nosemgrep: rust.lang.security.args.args
-    let mode = std::env::args().nth(1);
-    let code = run(
-        mode.as_deref(),
-        Path::new(""),
-        &mut net::Network::new(token),
-        &mut std::io::stdout(),
-        &mut std::io::stderr(),
-    );
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let code = match args.split_first() {
+        Some((mode, rest)) if mode == "issue" => {
+            issue::run(rest, &mut std::io::stdout(), &mut std::io::stderr())
+        }
+        _ => run(
+            args.first().map(String::as_str),
+            Path::new(""),
+            &mut net::Network::new(token),
+            &mut std::io::stdout(),
+            &mut std::io::stderr(),
+        ),
+    };
     std::process::exit(code);
 }
 
