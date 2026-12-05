@@ -116,22 +116,29 @@ jobs:
           RUN_ID: ${{ github.run_id }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          set -euo pipefail
           # The reports of the 2 runs on main before this one, for the sources
           # inconclusive in all 3. A report that cannot be downloaded breaks the run.
-          earlier=$(gh run list --workflow readme-check.yml --branch main --status completed --limit 20 \
-            --json databaseId,event --jq "map(select(.event != \"pull_request\" and .databaseId != $RUN_ID)) | .[0:2] | .[].databaseId")
+          # A clean run closes the issue and needs none of them.
           reports=()
-          for id in $earlier; do
-            if gh run download "$id" -n readme-check-report -D "$RUNNER_TEMP/run-$id"; then
-              reports+=("$RUNNER_TEMP/run-$id/report.txt")
-            else
-              reports=()
-              break
-            fi
-          done
+          if [ "$STATUS" != 0 ]; then
+            earlier=$(gh run list --workflow readme-check.yml --branch main --status completed --limit 20 \
+              --json databaseId,event --jq "map(select(.event != \"pull_request\" and .databaseId != $RUN_ID)) | .[0:2] | .[].databaseId")
+            for id in $earlier; do
+              if gh run download "$id" -n readme-check-report -D "$RUNNER_TEMP/run-$id"; then
+                reports+=("$RUNNER_TEMP/run-$id/report.txt")
+              else
+                reports=()
+                break
+              fi
+            done
+          fi
+          # Written aside and moved, so a failed build leaves no body to upload
+          # and the issue job fails instead of reading an empty body as 'unchanged'.
           mkdir -p "$RUNNER_TEMP/issue"
           tools/readme-check/target/release/readme-check issue "$STATUS" "$RUN_URL" \
-            "$RUNNER_TEMP/report.txt" "${reports[@]}" > "$RUNNER_TEMP/issue/body.md"
+            "$RUNNER_TEMP/report.txt" "${reports[@]}" > "$RUNNER_TEMP/body.tmp"
+          mv "$RUNNER_TEMP/body.tmp" "$RUNNER_TEMP/issue/body.md"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.check.outputs.status != '' }}
         with:
