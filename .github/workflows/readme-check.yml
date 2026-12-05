@@ -14,7 +14,9 @@ name: readme-check
 # on the first drift, rewritten while drift remains and closed by the first
 # clean run. A source that is inconclusive in this run and the 2 runs on main
 # before it counts as drift too, since a warning on a green run reaches nobody
-# either. Only the issue job can write, and it runs no repository code.
+# either. The check job writes the issue's body with `readme-check issue`;
+# only the issue job can write to the repository, and it runs no repository
+# code.
 
 on:
   schedule:
@@ -39,6 +41,9 @@ jobs:
   check:
     timeout-minutes: 15
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read # Read the reports of the 2 runs on main before this one.
     outputs:
       status: ${{ steps.check.outputs.status }}
     defaults:
@@ -101,6 +106,47 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 7
+      - name: Write the tracking issue's body
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.check.outputs.status != '' }}
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          STATUS: ${{ steps.check.outputs.status }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          # The reports of the 2 runs on main before this one, for the sources
+          # inconclusive in all 3. A report that cannot be downloaded breaks the run.
+          # A clean run closes the issue and needs none of them.
+          reports=()
+          if [ "$STATUS" != 0 ]; then
+            earlier=$(gh run list --workflow readme-check.yml --branch main --status completed --limit 20 \
+              --json databaseId,event --jq "map(select(.event != \"pull_request\" and .databaseId != $RUN_ID)) | .[0:2] | .[].databaseId")
+            for id in $earlier; do
+              if gh run download "$id" -n readme-check-report -D "$RUNNER_TEMP/run-$id"; then
+                reports+=("$RUNNER_TEMP/run-$id/report.txt")
+              else
+                reports=()
+                break
+              fi
+            done
+          fi
+          # Written aside and moved, so a failed build leaves no body to upload
+          # and the issue job fails instead of reading an empty body as 'unchanged'.
+          mkdir -p "$RUNNER_TEMP/issue"
+          tools/readme-check/target/release/readme-check issue "$STATUS" "$RUN_URL" \
+            "$RUNNER_TEMP/report.txt" "${reports[@]}" > "$RUNNER_TEMP/body.tmp"
+          mv "$RUNNER_TEMP/body.tmp" "$RUNNER_TEMP/issue/body.md"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.check.outputs.status != '' }}
+        with:
+          name: readme-check-issue
+          path: ${{ runner.temp }}/issue/body.md
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
 
   issue:
     needs: check
@@ -108,25 +154,23 @@ jobs:
     timeout-minutes: 5
     runs-on: ubuntu-24.04
     permissions:
-      actions: read
       issues: write
     env:
       TITLE: README.md has drifted from its sources
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          name: readme-check-report
-          path: ${{ runner.temp }}/report
+          name: readme-check-issue
+          path: ${{ runner.temp }}/issue
       - name: Open, update or close the tracking issue
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           STATUS: ${{ needs.check.outputs.status }}
-          RUN_ID: ${{ github.run_id }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          report="$RUNNER_TEMP/report/report.txt"
+          body="$RUNNER_TEMP/issue/body.md"
           number=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title \
             --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
           if [ "$STATUS" = 0 ]; then
@@ -135,47 +179,18 @@ jobs:
             fi
             exit 0
           fi
-          # Sources inconclusive in this run and in each of the 2 earlier runs on
-          # main, keyed on the check and URL. A missing earlier report breaks the run.
-          sources() { sed -nE 's/^INCONCLUSIVE: (.+ [^ ]+): .*$/\1/p' "$1" | sort -u; }
-          sources "$report" > "$RUNNER_TEMP/streak.txt"
-          earlier=$(gh run list --workflow readme-check.yml --branch main --status completed --limit 20 \
-            --json databaseId,event --jq "map(select(.event != \"pull_request\" and .databaseId != $RUN_ID)) | .[0:2] | .[].databaseId")
-          [ "$(echo "$earlier" | grep -c .)" = 2 ] || : > "$RUNNER_TEMP/streak.txt"
-          for id in $earlier; do
-            [ -s "$RUNNER_TEMP/streak.txt" ] || break
-            if gh run download "$id" -n readme-check-report -D "$RUNNER_TEMP/run-$id"; then
-              sources "$RUNNER_TEMP/run-$id/report.txt" | comm -12 "$RUNNER_TEMP/streak.txt" - > "$RUNNER_TEMP/both.txt"
-              mv "$RUNNER_TEMP/both.txt" "$RUNNER_TEMP/streak.txt"
-            else
-              : > "$RUNNER_TEMP/streak.txt"
-            fi
-          done
-          if [ "$STATUS" = 2 ] && [ ! -s "$RUNNER_TEMP/streak.txt" ]; then
+          if [ ! -s "$body" ]; then
             echo "Inconclusive, and no source failed 3 runs in a row; the issue is unchanged."
             exit 0
           fi
-          {
-            echo "The README check found statements that no longer match their sources."
-            echo "Fix README.md, llms.txt, the source or tools/readme-check/src/facts.rs, then dispatch readme-check.yml on main; a clean run closes this issue."
-            echo
-            grep -E '^(DRIFT|INCONCLUSIVE): ' "$report" | sed 's/^/- /'
-            if [ -s "$RUNNER_TEMP/streak.txt" ]; then
-              echo
-              echo "Unreadable in this run and the 2 runs before it, so treated as drift:"
-              sed 's/^/- /' "$RUNNER_TEMP/streak.txt"
-            fi
-            echo
-            echo "Last checked: $RUN_URL"
-          } > "$RUNNER_TEMP/body.md"
           if [ -n "$number" ]; then
             # A body edit notifies nobody, so a changed drift list also gets a comment.
             old=$(gh issue view "$number" --json body --jq .body | tr -d '\r' | grep -v '^Last checked: ')
-            new=$(grep -v '^Last checked: ' "$RUNNER_TEMP/body.md")
-            gh issue edit "$number" --body-file "$RUNNER_TEMP/body.md"
+            new=$(grep -v '^Last checked: ' "$body")
+            gh issue edit "$number" --body-file "$body"
             if [ "$old" != "$new" ]; then
               gh issue comment "$number" --body "The drift list changed in $RUN_URL."
             fi
           else
-            gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+            gh issue create --title "$TITLE" --body-file "$body"
           fi
