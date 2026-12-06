@@ -1,12 +1,12 @@
 # Contribution forks
 
-Reviewed 28 November 2026 from the GitHub API (fork list and pull requests by author); open issues read on 29 November 2026. These are contribution forks, not original Australian accounting products. File product issues upstream. Each section states whether its forks still hold an open upstream contribution.
+Reviewed 7 December 2026 from the GitHub API (fork list and upstream pull requests); open issues read on 29 November 2026. These are contribution forks, not original Australian accounting products. File product issues upstream. Each section states whether its forks still hold an open upstream contribution.
 
 Open, merged and closed are different states. The Open contributions column lists only pull requests open at the review date; a merged or closed one moves to Recent contributions and keeps its link, because the upstream record is what shows the work.
 
 ## Active forks
 
-On 28 November 2026, 23 of the 24 forks held at least one open upstream pull request. Git history records earlier entries and exits. The `yfinance` fork, one of the 23, has since gone. Its last open pull request, [#3044](https://github.com/ranaroussi/yfinance/pull/3044), merged upstream on 1 December 2026. The fork no longer exists on 6 December 2026.
+On 7 December 2026, 22 of the 24 forks held at least one open upstream pull request. The other 2, `openaccountants` and `tax-doc-classifier-au` (archived), are under Forks with no open contribution. Git history records earlier entries and exits. The `yfinance` fork has gone: its last open pull request, [#3044](https://github.com/ranaroussi/yfinance/pull/3044), merged upstream on 1 December 2026, and the fork no longer exists on 6 December 2026.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
@@ -25,8 +25,8 @@ On 28 November 2026, 23 of the 24 forks held at least one open upstream pull req
 | [marketplace](https://github.com/ryanduguid/marketplace) | [openaccountants/marketplace](https://github.com/openaccountants/marketplace) | [#1](https://github.com/openaccountants/marketplace/pull/1) |
 | [medusa-tax-demo](https://github.com/ryanduguid/medusa-tax-demo) | [openaccountants/medusa-tax-demo](https://github.com/openaccountants/medusa-tax-demo) | [#3](https://github.com/openaccountants/medusa-tax-demo/pull/3) |
 | [mindee-vat-demo](https://github.com/ryanduguid/mindee-vat-demo) | [openaccountants/mindee-vat-demo](https://github.com/openaccountants/mindee-vat-demo) | [#2](https://github.com/openaccountants/mindee-vat-demo/pull/2) |
+| [moneymanagerex](https://github.com/ryanduguid/moneymanagerex) | [moneymanagerex/moneymanagerex](https://github.com/moneymanagerex/moneymanagerex) | [#8642](https://github.com/moneymanagerex/moneymanagerex/pull/8642) |
 | [odoo](https://github.com/ryanduguid/odoo) | [odoo/odoo](https://github.com/odoo/odoo) | [#302783](https://github.com/odoo/odoo/pull/302783) |
-| [openaccountants](https://github.com/ryanduguid/openaccountants) | [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#2205](https://github.com/openaccountants/openaccountants/pull/2205) |
 | [quickbooks-tax-demo](https://github.com/ryanduguid/quickbooks-tax-demo) | [openaccountants/quickbooks-tax-demo](https://github.com/openaccountants/quickbooks-tax-demo) | [#2](https://github.com/openaccountants/quickbooks-tax-demo/pull/2) |
 | [ramp-expense-demo](https://github.com/ryanduguid/ramp-expense-demo) | [openaccountants/ramp-expense-demo](https://github.com/openaccountants/ramp-expense-demo) | [#2](https://github.com/openaccountants/ramp-expense-demo/pull/2) |
 | [shopify-salestax-demo](https://github.com/ryanduguid/shopify-salestax-demo) | [openaccountants/shopify-salestax-demo](https://github.com/openaccountants/shopify-salestax-demo) | [#3](https://github.com/openaccountants/shopify-salestax-demo/pull/3) |
@@ -164,7 +164,7 @@ On 29 November 2026, 14 issues opened from this account were open on other owner
 
 A fork here is due for review under the retention rule below because it holds no open upstream pull request. Listing one is a record of that state, not a decision to delete it.
 
-On 28 November 2026, only `tax-doc-classifier-au` had no open upstream pull request; it is kept as an Australian pilot after its 2 pull requests closed on 2 November 2026. The deleted `invoice2data` and `pyexcel` forks closed their remaining upstream pull requests (`#781` and `#317`) on 26 November 2026. Before their forks were deleted by 16 November 2026, `ledger` held 3 unsent code fixes (`cbb342e`, `fcc907d`, `1d0efc4`), `moneymanagerex` held 1 (`fcb6479`) and `Xero-OpenAPI` held 7 contract and tooling fixes (`0fe895f`, `0b480d6`, `7d45286`, `491bc08`, `4bf3b35`, `162000d`, `229269c`).
+On 7 December 2026, 2 forks had no open upstream pull request. `tax-doc-classifier-au` (archived) is kept as an Australian pilot after its 2 pull requests closed on 2 November 2026. `openaccountants` lost its last open pull request, [#2205](https://github.com/openaccountants/openaccountants/pull/2205), when it merged upstream on 2 December 2026. The deleted `invoice2data` and `pyexcel` forks closed their remaining upstream pull requests (`#781` and `#317`) on 26 November 2026. Before their forks were deleted by 16 November 2026, `ledger` held 3 unsent code fixes (`cbb342e`, `fcc907d`, `1d0efc4`), the earlier `moneymanagerex` fork held 1 (`fcb6479`; the account has since forked it again) and `Xero-OpenAPI` held 7 contract and tooling fixes (`0fe895f`, `0b480d6`, `7d45286`, `491bc08`, `4bf3b35`, `162000d`, `229269c`).
 
 ## Pruned forks
 
