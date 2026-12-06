@@ -6,7 +6,7 @@ Open, merged and closed are different states. The Open contributions column list
 
 ## Active forks
 
-On 7 December 2026, 22 of the 24 forks held at least one open upstream pull request. The other 2, `openaccountants` and `tax-doc-classifier-au` (archived), are under Forks with no open contribution. Git history records earlier entries and exits. The `yfinance` fork has gone: its last open pull request, [#3044](https://github.com/ranaroussi/yfinance/pull/3044), merged upstream on 1 December 2026, and the fork no longer exists on 6 December 2026.
+On 7 December 2026, 22 of the 24 forks held at least one open upstream pull request. The other 2, `openaccountants` and `tax-doc-classifier-au` (archived), are under Forks with no open contribution. Git history records earlier entries and exits. The `yfinance` fork has gone: its last open pull request, [#3044](https://github.com/ranaroussi/yfinance/pull/3044), merged upstream on 1 December 2026. The fork no longer exists on 6 December 2026.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
