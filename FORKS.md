@@ -6,7 +6,7 @@ Open, merged and closed are different states. The Open contributions column list
 
 ## Active forks
 
-On 28 November 2026, 23 of the 24 forks held at least one open upstream pull request. Git history records earlier entries and exits.
+On 28 November 2026, 23 of the 24 forks held at least one open upstream pull request. Git history records earlier entries and exits. The `yfinance` fork, one of the 23, has since gone. Its last open pull request, [#3044](https://github.com/ranaroussi/yfinance/pull/3044), merged upstream on 1 December 2026. The fork no longer exists on 6 December 2026.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
@@ -32,7 +32,6 @@ On 28 November 2026, 23 of the 24 forks held at least one open upstream pull req
 | [shopify-salestax-demo](https://github.com/ryanduguid/shopify-salestax-demo) | [openaccountants/shopify-salestax-demo](https://github.com/openaccountants/shopify-salestax-demo) | [#3](https://github.com/openaccountants/shopify-salestax-demo/pull/3) |
 | [stripe-vat-demo](https://github.com/ryanduguid/stripe-vat-demo) | [openaccountants/stripe-vat-demo](https://github.com/openaccountants/stripe-vat-demo) | [#2](https://github.com/openaccountants/stripe-vat-demo/pull/2) |
 | [windsurf](https://github.com/ryanduguid/windsurf) | [openaccountants/windsurf](https://github.com/openaccountants/windsurf) | [#1](https://github.com/openaccountants/windsurf/pull/1) |
-| [yfinance](https://github.com/ryanduguid/yfinance) | [ranaroussi/yfinance](https://github.com/ranaroussi/yfinance) | [#3044](https://github.com/ranaroussi/yfinance/pull/3044) |
 
 ## Recent contributions no longer open
 
@@ -137,7 +136,7 @@ Pull requests merged or closed since 13 September 2026:
 - Xero-OpenAPI: [#846](https://github.com/XeroAPI/Xero-OpenAPI/pull/846) closed 22 October 2026.
 - xero-python: [#245](https://github.com/XeroAPI/xero-python/pull/245) closed 6 November 2026; [#243](https://github.com/XeroAPI/xero-python/pull/243) closed 22 October 2026.
 - XlsxWriter: [#1226](https://github.com/jmcnamara/XlsxWriter/pull/1226) closed 15 November 2026.
-- yfinance: [#3028](https://github.com/ranaroussi/yfinance/pull/3028) merged 1 November 2026.
+- yfinance: [#3044](https://github.com/ranaroussi/yfinance/pull/3044) merged upstream 1 December 2026; [#3028](https://github.com/ranaroussi/yfinance/pull/3028) merged 1 November 2026.
 - zip2: [#1221](https://github.com/zip-rs/zip2/pull/1221) merged 31 October 2026.
 
 ## Open issues on other owners' repositories
