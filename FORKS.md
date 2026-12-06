@@ -6,7 +6,7 @@ Open, merged and closed are different states. The Open contributions column list
 
 ## Active forks
 
-On 28 November 2026, 23 of the 24 forks held at least one open upstream pull request. Git history records earlier entries and exits. The `yfinance` fork, one of the 23, has since gone: its last open pull request, [#3044](https://github.com/ranaroussi/yfinance/pull/3044), merged upstream on 1 December 2026, and the fork no longer exists on 6 December 2026.
+On 28 November 2026, 23 of the 24 forks held at least one open upstream pull request. Git history records earlier entries and exits. The `yfinance` fork, one of the 23, has since gone. Its last open pull request, [#3044](https://github.com/ranaroussi/yfinance/pull/3044), merged upstream on 1 December 2026. The fork no longer exists on 6 December 2026.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
