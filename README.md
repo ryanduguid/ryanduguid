@@ -13,7 +13,17 @@
 
 </div>
 
-I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisional CA ANZ Member. I build open source Australian computational accounting tools: browser tax and business calculators, 12 ATO rate tables, 7,430 depreciation effective lives, native Excel LAMBDA functions, month-end review controls and a local MCP server. Not to be confused with the US software product executive of the same name.
+I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisional Member of Chartered Accountants Australia and New Zealand. I build open source Australian computational accounting tools: browser tax and business calculators, 12 ATO rate tables, 7,430 depreciation effective lives, native Excel LAMBDA functions, month-end review controls and a local MCP server. Not to be confused with the US software product executive of the same name.
+
+## Flagship tools by domain
+
+| Domain | Canonical repository | Evidence and worked example |
+| --- | --- | --- |
+| Australian tax, BAS, Division 7A and Payday Super | [australian-accounting](https://github.com/ryanduguid/australian-accounting), [australian-accounting-skills](https://github.com/ryanduguid/australian-accounting-skills) | [Browser tax and business calculators](https://duguid.com.au/tools/business-calculators/) |
+| Excel LAMBDA financial modelling and GST | [Ozzit](https://github.com/ryanduguid/Ozzit) | [Worked GST example](https://duguid.com.au/tools/ozzit/#worked-example) |
+| Xero month-end close and BAS controls | [accounting-review-pipeline](https://github.com/ryanduguid/accounting-review-pipeline) | [Workpaper Review Gate](https://duguid.com.au/tools/workpaper-review-gate/#worked-example), [Monthly Close Controls](https://duguid.com.au/tools/monthly-close-controls/#worked-example) |
+| AI accounting governance (APES 110 and TPB Code) | [DrDebits](https://github.com/ryanduguid/DrDebits) | [Reproducible evaluations](https://duguid.com.au/evaluate/) |
+| Commonwealth tax legislation and AASB retrieval | [PaulGoodman](https://github.com/ryanduguid/PaulGoodman), [aasb-corpus](https://github.com/ryanduguid/aasb-corpus) | [Credentials and evidence](https://duguid.com.au/evidence/) |
 
 ## Recent releases
 
@@ -46,7 +56,7 @@ More tools, including a local MCP server for Australian tax calculations, are on
 ## Credentials and certifications
 
 - Bachelor of Commerce (Accounting), University of Newcastle
-- Provisional member of Chartered Accountants ANZ
+- Provisional Member of Chartered Accountants Australia and New Zealand
 - SAP S/4HANA certified in Financial Accounting and Management Accounting
 - [Xero Certified Specialist, Level 3](https://duguid.com.au/evidence/#xero-certification), valid until 1 July 2027
 

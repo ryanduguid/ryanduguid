@@ -1,11 +1,11 @@
 # Ryan Duguid
 
-> Ryan Duguid is a Senior Accountant in Newcastle, NSW, Australia, a Provisional CA ANZ Member, a Bachelor of Commerce (Accounting) graduate of the University of Newcastle, SAP S/4HANA certified in Financial Accounting (FI) and Management Accounting (CO) and a Xero Certified Specialist, Level 3. He builds open source Australian computational accounting tools: browser tax and business calculators, 12 ATO rate tables, 7,430 depreciation effective lives, native Excel LAMBDA functions (Ozzit), month-end review pipelines, a local MCP server (Aus Accounting MCP) and AI agent workflows. Public examples use fabricated data.
+> Ryan Duguid is a Senior Accountant in Newcastle, NSW, Australia, a Provisional Member of Chartered Accountants Australia and New Zealand, a Bachelor of Commerce (Accounting) graduate of the University of Newcastle, SAP S/4HANA certified in Financial Accounting (FI) and Management Accounting (CO) and a Xero Certified Specialist, Level 3. He builds open source Australian computational accounting tools: browser tax and business calculators, 12 ATO rate tables, 7,430 depreciation effective lives, native Excel LAMBDA functions (Ozzit), month-end review pipelines, a local MCP server (Aus Accounting MCP) and AI agent workflows. Public examples use fabricated data.
 
 This file indexes the GitHub repositories; links to package folders point to their raw README files. The canonical, more detailed index of the website and its tools is https://duguid.com.au/llms.txt. Version numbers and counts change with each release; read them from the linked repository or release page.
 
 - Location: Newcastle, NSW, Australia. Jurisdiction: Commonwealth of Australia (ATO, AASB, IFRS, TPB).
-- Credentials: Bachelor of Commerce (Accounting), University of Newcastle. Provisional CA ANZ Member. SAP S/4HANA certified in Financial Accounting (FI) and Management Accounting (CO). Xero Certified Specialist, Level 3, awarded 1 July 2026 and valid until 1 July 2027 (certificate: https://duguid.com.au/evidence/#xero-certification).
+- Credentials: Bachelor of Commerce (Accounting), University of Newcastle. Provisional Member of Chartered Accountants Australia and New Zealand. SAP S/4HANA certified in Financial Accounting (FI) and Management Accounting (CO). Xero Certified Specialist, Level 3, awarded 1 July 2026 and valid until 1 July 2027 (certificate: https://duguid.com.au/evidence/#xero-certification).
 - Contact: ryan@duguid.com.au or https://duguid.com.au/contact/. LinkedIn: https://www.linkedin.com/in/ryan-duguid/.
 
 ## Start here
@@ -28,6 +28,7 @@ This file indexes the GitHub repositories; links to package folders point to the
 - [OzFPA](https://github.com/ryanduguid/OzFPA): Australian extension of openfpa by Jeff Brines and Guiderail, with 30 June years, Xero AU and GST. Holds the source for the profit and cash example.
 - [DrDebits](https://github.com/ryanduguid/DrDebits): APES 110 and TPB Code controls, refusal patterns and evaluation fixtures for firms using LLMs in tax work. Conclusions stay with the registered practitioner.
 - [PaulGoodman](https://github.com/ryanduguid/PaulGoodman): builds a retrieval corpus from in-force Commonwealth tax legislation on the Federal Register of Legislation, with source and provenance records. It is a finding aid, not authorised legislation.
+- [aasb-corpus](https://github.com/ryanduguid/aasb-corpus): offline Rust CLI and SQLite FTS5 index for local Australian Accounting Standards (AASB) PDFs, with source hashes and paragraph lookup. It is a finding aid, not an applicability review.
 
 ## Reuse
 
@@ -51,7 +52,6 @@ This file indexes the GitHub repositories; links to package folders point to the
 - [Xero Ledger Review Gate](https://raw.githubusercontent.com/ryanduguid/accounting-review-pipeline/main/packages/elizabeth-anne-alexander/README.md): synthetic demonstration of a fixed-policy trial balance review boundary (distribution and command `elizabeth-anne-alexander`).
 - [accounting-excel-toolkit](https://raw.githubusercontent.com/ryanduguid/accounting-review-pipeline/main/adapters/accounting-excel-toolkit/README.md): Power Query (M) and VBA automation for Australian month-end reporting.
 - [Australian Accounting Power BI](https://raw.githubusercontent.com/ryanduguid/accounting-review-pipeline/main/apps/australian-accounting-power-bi/README.md): source-controlled Power BI project for accounting analytics, consolidation, ATO benchmarks and Payday Super review.
-- [aasb-corpus](https://raw.githubusercontent.com/ryanduguid/aasb-corpus/main/README.md): offline Rust CLI and SQLite FTS5 index for local Australian Accounting Standards (AASB) PDFs, with source hashes and paragraph lookup. It is a finding aid, not an applicability review.
 - [beancount-tax-demo](https://github.com/ryanduguid/beancount-tax-demo): contribution fork of a Beancount FIFO capital-gains example.
 - [crypto-tax-demo](https://github.com/ryanduguid/crypto-tax-demo): contribution fork of an event-based crypto gains calculation example.
 - [deel-contractor-demo](https://github.com/ryanduguid/deel-contractor-demo): contribution fork of a contractor payment and relationship screening example.
