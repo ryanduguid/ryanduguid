@@ -7,30 +7,15 @@
 
 use crate::facts::FACTS;
 use crate::readme;
+use crate::releases::{MONTHS, civil_from_days, days_from_civil};
 use std::collections::HashSet;
 
 const REQUIRED_SECTIONS: &[&str] = &["Start here", "Repositories", "Reuse", "Optional"];
-const LINK_SECTIONS: &[&str] = &["Start here", "Repositories", "Reuse", "Optional"];
 const OWN_REPO_PREFIX: &str = "https://github.com/ryanduguid/";
 const SITE_PREFIX: &str = "https://duguid.com.au/";
 const REUSE_LINK: &str =
     "https://github.com/ryanduguid/ryanduguid/blob/main/AGENTS.md#reusing-this-code";
 const LLMS_BLOB: &str = "https://github.com/ryanduguid/ryanduguid/blob/main/llms.txt";
-
-const MONTHS: [&str; 12] = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-];
 
 struct Section<'a> {
     heading: &'a str,
@@ -79,12 +64,10 @@ fn bare_urls(line: &str) -> Vec<String> {
 }
 
 fn find_scheme(text: &str) -> Option<usize> {
-    match (text.find("https://"), text.find("http://")) {
-        (Some(a), Some(b)) => Some(a.min(b)),
-        (Some(a), None) => Some(a),
-        (None, Some(b)) => Some(b),
-        (None, None) => None,
-    }
+    [text.find("https://"), text.find("http://")]
+        .into_iter()
+        .flatten()
+        .min()
 }
 
 /// Checks `llms.txt` structure: H1 heading, blockquote summary, required
@@ -166,7 +149,7 @@ fn check_sections(sections: &[Section<'_>], drift: &mut Vec<String>) {
                 section.heading
             ));
         }
-        if LINK_SECTIONS.contains(&section.heading) {
+        if REQUIRED_SECTIONS.contains(&section.heading) {
             check_link_section(section, &mut seen_entries, drift);
         }
     }
@@ -402,27 +385,6 @@ fn contains_words(haystack: &[String], needle: &[String]) -> bool {
         && haystack
             .windows(needle.len())
             .any(|window| window == needle)
-}
-
-/// Days since 1970-01-01 of a proleptic Gregorian date (Howard Hinnant).
-pub fn days_from_civil(y: i64, m: i64, d: i64) -> i64 {
-    let y = if m <= 2 { y - 1 } else { y };
-    let era = y.div_euclid(400);
-    let yoe = y - era * 400;
-    let doy = (153 * ((m + 9) % 12) + 2) / 5 + d - 1;
-    era * 146_097 + yoe * 365 + yoe / 4 - yoe / 100 + doy - 719_468
-}
-
-fn civil_from_days(days: i64) -> (i64, i64, i64) {
-    let z = days + 719_468;
-    let era = z.div_euclid(146_097);
-    let doe = z - era * 146_097;
-    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
-    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-    let mp = (5 * doy + 2) / 153;
-    let d = doy - (153 * mp + 2) / 5 + 1;
-    let m = if mp < 10 { mp + 3 } else { mp - 9 };
-    (yoe + era * 400 + i64::from(m <= 2), m, d)
 }
 
 #[cfg(test)]

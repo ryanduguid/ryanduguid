@@ -96,7 +96,6 @@ fn source(finding: &str) -> Option<&str> {
 #[cfg(test)]
 mod tests {
     use super::{body, run, source};
-    use std::path::Path;
 
     const URL: &str = "https://github.com/o/r/actions/runs/1";
     const SLOW: &str = "INCONCLUSIVE: Dead link: https://slow.example: HTTP 503";
@@ -188,11 +187,7 @@ mod tests {
 
     #[test]
     fn run_reads_the_reports_it_is_given() {
-        let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("target")
-            .join(format!("issue-test-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&dir);
-        std::fs::create_dir_all(&dir).unwrap();
+        let dir = crate::tests::scratch("issue-test");
         let report = dir.join("report.txt");
         std::fs::write(&report, format!("{DRIFT}\n")).unwrap();
         let report = report.to_str().unwrap();

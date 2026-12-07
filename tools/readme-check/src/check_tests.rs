@@ -1,12 +1,12 @@
 use super::{OWN_BLOB, OWN_RAW, run};
 use crate::demos::{
     END as DEMO_END, START as DEMO_START, check_block as check_demo_block, line as demo_line,
-    linked_repos as linked_demo_repos,
+    linked_repos as linked_demo_repos, tests::mock_repo,
 };
 use crate::facts::{CALCULATORS_PAGE, FACTS, Fact, OZZIT_LATEST_RELEASE, ozzit_functions_csv};
 use crate::llms;
 use crate::net::fake::{Fake, status};
-use crate::releases::{civil_ymd, parse_date};
+use crate::releases::{civil_from_days, days_from_civil, parse_date};
 use crate::{html, readme};
 use std::collections::HashMap;
 use std::fmt::Write as _;
@@ -20,7 +20,7 @@ fn root() -> PathBuf {
 }
 
 fn today() -> i64 {
-    llms::days_from_civil(2026, 11, 24)
+    days_from_civil(2026, 11, 24)
 }
 
 fn csv(functions: u32, help: u32) -> String {
@@ -80,7 +80,7 @@ fn world_linked_from(functions: u32, help: u32, markdown: &str, llms_text: &str)
 fn seed_demo_repos(mut net: Fake, markdown: &str) -> Fake {
     let iso = if let Ok((_, date)) = check_demo_block(markdown) {
         let days = parse_date(&date).unwrap_or_else(today);
-        let (y, m, d) = civil_ymd(days);
+        let (y, m, d) = civil_from_days(days);
         format!("{y:04}-{m:02}-{d:02}T01:00:00Z")
     } else {
         "2026-11-24T01:00:00Z".into()
@@ -88,25 +88,14 @@ fn seed_demo_repos(mut net: Fake, markdown: &str) -> Fake {
     let mut seeded = false;
     if let Ok(repos) = linked_demo_repos(markdown) {
         for repo in repos {
-            net = mock_demo_repo(net, &repo, &iso);
+            net = mock_repo(net, &repo, &iso);
             seeded = true;
         }
     }
     if !seeded {
-        net = mock_demo_repo(net, "demo-repo", &iso);
+        net = mock_repo(net, "demo-repo", &iso);
     }
     net
-}
-
-fn mock_demo_repo(net: Fake, repo: &str, iso: &str) -> Fake {
-    net.ok(
-        &format!("https://api.github.com/repos/ryanduguid/{repo}"),
-        r#"{"private": false, "archived": false, "default_branch": "main"}"#,
-    )
-    .ok(
-        &format!("https://api.github.com/repos/ryanduguid/{repo}/commits/main"),
-        &format!(r#"{{"commit": {{"committer": {{"date": "{iso}"}}}}}}"#),
-    )
 }
 
 fn fact_section(fact: &Fact, text: &str) -> String {
@@ -375,7 +364,7 @@ fn llms_txt_dead_link_missing_local_file_and_stale_date_are_drift() {
         &mut net,
         &fixture_readme(""),
         &llms_doc,
-        llms::days_from_civil(2027, 7, 2),
+        days_from_civil(2027, 7, 2),
     );
     assert_eq!(code, 1);
     assert!(messages.contains(&format!("Dead link: {LOST}: HTTP 404")));

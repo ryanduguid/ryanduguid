@@ -176,7 +176,7 @@ fn replace_file(path: &Path, contents: &str) -> std::io::Result<()> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::{replace_file, run};
     use crate::net::fake::{Fake, status};
     use crate::releases::{END, START};
@@ -188,7 +188,7 @@ mod tests {
 
     /// A fresh folder under the crate's ignored target folder, not a shared
     /// temporary one.
-    fn scratch(name: &str) -> PathBuf {
+    pub(crate) fn scratch(name: &str) -> PathBuf {
         let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("target")
             .join(format!("{name}-{}", std::process::id()));
@@ -311,22 +311,14 @@ mod tests {
 
     #[test]
     fn the_demos_mode_updates_reports_current_and_fails_whole() {
-        use crate::demos::{END as DEMO_END, START as DEMO_START};
+        use crate::demos::{END as DEMO_END, START as DEMO_START, tests::mock_repo};
         let dir = scratch("run-demos");
         let readme = dir.join("README.md");
         let content = format!(
             "# Me\n\n## Try an accounting task\n\n[a](https://github.com/ryanduguid/demo-a) [f](FORKS.md)\n\n{DEMO_START}\nold\n{DEMO_END}\n"
         );
         fs::write(&readme, &content).unwrap();
-        let mut net = Fake::default()
-            .ok(
-                "https://api.github.com/repos/ryanduguid/demo-a",
-                r#"{"private": false, "archived": false, "default_branch": "main"}"#,
-            )
-            .ok(
-                "https://api.github.com/repos/ryanduguid/demo-a/commits/main",
-                r#"{"commit": {"committer": {"date": "2026-11-30T03:00:00Z"}}}"#,
-            );
+        let mut net = mock_repo(Fake::default(), "demo-a", "2026-11-30T03:00:00Z");
         let (code, out, err) = outcome(Some("demos"), &dir, &mut net);
         assert_eq!(
             (code, out.as_str(), err.as_str()),
