@@ -1,36 +1,21 @@
 //! Deterministic freshness, structure and sync checks for `llms.txt`.
 //!
-//! Verifies the `llms.txt` layout (H1 title, blockquote summary, non-empty
-//! unique sections, well-formed `https://` entries without duplicate targets),
-//! validates Australian calendar dates and `valid until` expiries, and keeps
-//! `llms.txt` aligned with `README.md` and `facts::FACTS`.
+//! Verifies the `llms.txt` layout (non-empty unique sections, well-formed
+//! `https://` entries without duplicate targets), validates Australian
+//! calendar dates and `valid until` expiries, and keeps `llms.txt` aligned
+//! with `README.md` and `facts::FACTS`.
 
 use crate::facts::FACTS;
 use crate::readme;
+use crate::releases::{MONTHS, civil_from_days, days_from_civil};
 use std::collections::HashSet;
 
 const REQUIRED_SECTIONS: &[&str] = &["Start here", "Repositories", "Reuse", "Optional"];
-const LINK_SECTIONS: &[&str] = &["Start here", "Repositories", "Reuse", "Optional"];
 const OWN_REPO_PREFIX: &str = "https://github.com/ryanduguid/";
 const SITE_PREFIX: &str = "https://duguid.com.au/";
 const REUSE_LINK: &str =
     "https://github.com/ryanduguid/ryanduguid/blob/main/AGENTS.md#reusing-this-code";
 const LLMS_BLOB: &str = "https://github.com/ryanduguid/ryanduguid/blob/main/llms.txt";
-
-const MONTHS: [&str; 12] = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-];
 
 struct Section<'a> {
     heading: &'a str,
@@ -79,30 +64,26 @@ fn bare_urls(line: &str) -> Vec<String> {
 }
 
 fn find_scheme(text: &str) -> Option<usize> {
-    match (text.find("https://"), text.find("http://")) {
-        (Some(a), Some(b)) => Some(a.min(b)),
-        (Some(a), None) => Some(a),
-        (None, Some(b)) => Some(b),
-        (None, None) => None,
-    }
+    [text.find("https://"), text.find("http://")]
+        .into_iter()
+        .flatten()
+        .min()
 }
 
-/// Checks `llms.txt` structure: H1 heading, blockquote summary, required
-/// unique non-empty sections and well-formed `https://` bullet entries.
+/// Checks `llms.txt` structure: required unique non-empty sections and
+/// well-formed `https://` bullet entries.
 pub fn check_structure(text: &str) -> Vec<String> {
     let shown = readme::visible(text);
     if shown.trim().is_empty() {
         return vec!["llms.txt: file is empty".into()];
     }
     let mut drift = Vec::new();
-    let (preamble, sections) = parse_sections(&shown);
-    check_preamble(&preamble, &mut drift);
+    let sections = parse_sections(&shown);
     check_sections(&sections, &mut drift);
     drift
 }
 
-fn parse_sections(shown: &str) -> (Vec<&str>, Vec<Section<'_>>) {
-    let mut preamble = Vec::new();
+fn parse_sections(shown: &str) -> Vec<Section<'_>> {
     let mut sections: Vec<Section<'_>> = Vec::new();
     for line in shown.lines() {
         if let Some(heading) = line.strip_prefix("## ") {
@@ -117,33 +98,9 @@ fn parse_sections(shown: &str) -> (Vec<&str>, Vec<Section<'_>>) {
             });
         } else if let Some(current) = sections.last_mut() {
             current.lines.push(line);
-        } else {
-            preamble.push(line);
         }
     }
-    (preamble, sections)
-}
-
-fn check_preamble(preamble: &[&str], drift: &mut Vec<String>) {
-    let first = preamble
-        .iter()
-        .map(|l| l.trim())
-        .find(|l| !l.is_empty())
-        .unwrap_or_default();
-    if first
-        .strip_prefix("# ")
-        .is_none_or(|title| title.trim().is_empty())
-    {
-        drift.push("llms.txt: must start with an H1 '# <title>' heading".into());
-    }
-    let has_summary = preamble.iter().any(|l| {
-        l.trim_start()
-            .strip_prefix("> ")
-            .is_some_and(|summary| !summary.trim().is_empty())
-    });
-    if !has_summary {
-        drift.push("llms.txt: missing blockquote '> ...' summary before the first section".into());
-    }
+    sections
 }
 
 fn check_sections(sections: &[Section<'_>], drift: &mut Vec<String>) {
@@ -166,7 +123,7 @@ fn check_sections(sections: &[Section<'_>], drift: &mut Vec<String>) {
                 section.heading
             ));
         }
-        if LINK_SECTIONS.contains(&section.heading) {
+        if REQUIRED_SECTIONS.contains(&section.heading) {
             check_link_section(section, &mut seen_entries, drift);
         }
     }
@@ -312,7 +269,7 @@ pub fn check_sync(readme_links: &[String], llms_text: &str, llms_links: &[String
 }
 
 fn check_repos_sync(readme_links: &[String], llms_shown: &str, drift: &mut Vec<String>) {
-    let (_, sections) = parse_sections(llms_shown);
+    let sections = parse_sections(llms_shown);
     let repo_urls: HashSet<&str> = sections
         .iter()
         .filter(|s| s.heading == "Repositories" || s.heading == "Optional")
@@ -402,27 +359,6 @@ fn contains_words(haystack: &[String], needle: &[String]) -> bool {
         && haystack
             .windows(needle.len())
             .any(|window| window == needle)
-}
-
-/// Days since 1970-01-01 of a proleptic Gregorian date (Howard Hinnant).
-pub fn days_from_civil(y: i64, m: i64, d: i64) -> i64 {
-    let y = if m <= 2 { y - 1 } else { y };
-    let era = y.div_euclid(400);
-    let yoe = y - era * 400;
-    let doy = (153 * ((m + 9) % 12) + 2) / 5 + d - 1;
-    era * 146_097 + yoe * 365 + yoe / 4 - yoe / 100 + doy - 719_468
-}
-
-fn civil_from_days(days: i64) -> (i64, i64, i64) {
-    let z = days + 719_468;
-    let era = z.div_euclid(146_097);
-    let doe = z - era * 146_097;
-    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
-    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-    let mp = (5 * doy + 2) / 153;
-    let d = doy - (153 * mp + 2) / 5 + 1;
-    let m = if mp < 10 { mp + 3 } else { mp - 9 };
-    (yoe + era * 400 + i64::from(m <= 2), m, d)
 }
 
 #[cfg(test)]

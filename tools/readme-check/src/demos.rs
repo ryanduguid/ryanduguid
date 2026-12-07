@@ -24,6 +24,15 @@ pub struct FetchIssue {
     pub message: String,
 }
 
+impl From<String> for FetchIssue {
+    fn from(message: String) -> Self {
+        Self {
+            transient: false,
+            message,
+        }
+    }
+}
+
 /// Formats the generated verification summary line inside `START..END`.
 pub fn line(count: usize, date: &str) -> String {
     let noun = if count == 1 {
@@ -109,14 +118,9 @@ fn parse_line(text: &str) -> Option<(usize, &str)> {
     let rest = text.strip_prefix("Demo repositories verified against live default branches (")?;
     let (count_part, date_part) = rest.split_once(", latest commit ")?;
     let date = date_part.strip_suffix(").")?;
-    let (num, noun) = count_part.split_once(' ')?;
+    let (num, _) = count_part.split_once(' ')?;
     let count: usize = num.parse().ok()?;
-    let expected = if count == 1 {
-        "repository"
-    } else {
-        "repositories"
-    };
-    (noun == expected && parse_date(date).is_some()).then_some((count, date))
+    (line(count, date) == text && parse_date(date).is_some()).then_some((count, date))
 }
 
 /// Checks the committed block structure, linked demo count and valid date
@@ -163,49 +167,32 @@ fn repo_commit_date(
     repo: &str,
     transport: &mut dyn Transport,
 ) -> Result<(i64, String), FetchIssue> {
-    let err = |message: String| FetchIssue {
-        transient: false,
-        message,
-    };
     let meta = fetch_json(
         transport,
         &format!("https://api.github.com/repos/{OWNER}/{repo}"),
     )?;
     let (Some(private), Some(archived)) = (meta["private"].as_bool(), meta["archived"].as_bool())
     else {
-        return Err(err(format!(
-            "demo verification: {repo}: metadata missing private or archived"
-        )));
+        return Err(
+            format!("demo verification: {repo}: metadata missing private or archived").into(),
+        );
     };
     if private || archived {
-        return Err(err(format!(
-            "demo verification: {repo} is private or archived"
-        )));
+        return Err(format!("demo verification: {repo} is private or archived").into());
     }
     let branch = meta["default_branch"]
         .as_str()
         .filter(|b| !b.is_empty() && !b.chars().any(char::is_whitespace) && !b.contains(['?', '#']))
-        .ok_or_else(|| {
-            err(format!(
-                "demo verification: {repo}: missing or invalid default_branch"
-            ))
-        })?;
+        .ok_or_else(|| format!("demo verification: {repo}: missing or invalid default_branch"))?;
     let commit = fetch_json(
         transport,
         &format!("https://api.github.com/repos/{OWNER}/{repo}/commits/{branch}"),
     )?;
     let iso = commit["commit"]["committer"]["date"]
         .as_str()
-        .ok_or_else(|| {
-            err(format!(
-                "demo verification: {repo}: commit missing committer date"
-            ))
-        })?;
-    sydney_days(iso).ok_or_else(|| {
-        err(format!(
-            "demo verification: {repo}: unexpected commit date '{iso}'"
-        ))
-    })
+        .ok_or_else(|| format!("demo verification: {repo}: commit missing committer date"))?;
+    Ok(sydney_days(iso)
+        .ok_or_else(|| format!("demo verification: {repo}: unexpected commit date '{iso}'"))?)
 }
 
 /// Verifies every demo repository via GitHub REST API and returns
@@ -215,10 +202,9 @@ pub fn latest(
     transport: &mut dyn Transport,
 ) -> Result<(usize, String), FetchIssue> {
     let Some((first, rest)) = repos.split_first() else {
-        return Err(FetchIssue {
-            transient: false,
-            message: "demo verification: no demo repositories to check".into(),
-        });
+        return Err("demo verification: no demo repositories to check"
+            .to_owned()
+            .into());
     };
     let mut best = repo_commit_date(first, transport)?;
     for repo in rest {
@@ -246,23 +232,20 @@ pub fn update(markdown: &str, transport: &mut dyn Transport) -> Result<String, S
 
 /// Checks `markdown`'s committed block against live GitHub API state.
 pub fn check(markdown: &str, transport: &mut dyn Transport) -> Result<(usize, String), FetchIssue> {
-    let err = |message: String| FetchIssue {
-        transient: false,
-        message,
-    };
-    let (count, committed_date) = check_block(markdown).map_err(err)?;
-    let repos = linked_repos(markdown).map_err(err)?;
+    let (count, committed_date) = check_block(markdown)?;
+    let repos = linked_repos(markdown)?;
     let (live_count, live_date) = latest(&repos, transport)?;
     if (count, committed_date.as_str()) != (live_count, live_date.as_str()) {
-        return Err(err(format!(
+        return Err(format!(
             "Demo verification: README.md says '{count}' and '{committed_date}'; live repositories have '{live_count}' and '{live_date}'"
-        )));
+        )
+        .into());
     }
     Ok((live_count, live_date))
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::{END, START, check, check_block, latest, line, linked_repos, update};
     use crate::net::fake::{Fake, status};
 
@@ -278,7 +261,7 @@ mod tests {
         "Demos: [a](https://github.com/ryanduguid/demo-a), [b](https://github.com/ryanduguid/demo-b); see [forks](FORKS.md)."
     }
 
-    fn mock_repo(net: Fake, name: &str, date: &str) -> Fake {
+    pub(crate) fn mock_repo(net: Fake, name: &str, date: &str) -> Fake {
         net.ok(
             &format!("{API}{name}"),
             r#"{"private": false, "archived": false, "default_branch": "main"}"#,

@@ -6,7 +6,7 @@ Open, merged and closed are different states. The Open contributions column list
 
 ## Active forks
 
-On 7 December 2026, 22 of the 24 forks held at least one open upstream pull request. The other 2, `openaccountants` and `tax-doc-classifier-au` (archived), are under Forks with no open contribution. Git history records earlier entries and exits. The `yfinance` fork has gone: its last open pull request, [#3044](https://github.com/ranaroussi/yfinance/pull/3044), merged upstream on 1 December 2026. The fork no longer exists on 6 December 2026.
+On 7 December 2026, 22 of the 24 forks held at least one open upstream pull request. The other 2, `openaccountants` and `tax-doc-classifier-au` (archived), are under Forks with no open contribution. Git history records earlier entries and exits.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
@@ -164,7 +164,7 @@ On 29 November 2026, 14 issues opened from this account were open on other owner
 
 A fork here is due for review under the retention rule below because it holds no open upstream pull request. Listing one is a record of that state, not a decision to delete it.
 
-On 7 December 2026, 2 forks had no open upstream pull request. `tax-doc-classifier-au` (archived) is kept as an Australian pilot after its 2 pull requests closed on 2 November 2026. `openaccountants` lost its last open pull request, [#2205](https://github.com/openaccountants/openaccountants/pull/2205), when it merged upstream on 2 December 2026. The deleted `invoice2data` and `pyexcel` forks closed their remaining upstream pull requests (`#781` and `#317`) on 26 November 2026. Before their forks were deleted by 16 November 2026, `ledger` held 3 unsent code fixes (`cbb342e`, `fcc907d`, `1d0efc4`), the earlier `moneymanagerex` fork held 1 (`fcb6479`; the account has since forked it again) and `Xero-OpenAPI` held 7 contract and tooling fixes (`0fe895f`, `0b480d6`, `7d45286`, `491bc08`, `4bf3b35`, `162000d`, `229269c`).
+On 7 December 2026, 2 forks had no open upstream pull request. `tax-doc-classifier-au` (archived) is kept as an Australian pilot after its 2 pull requests closed on 2 November 2026. `openaccountants` lost its last open pull request, [#2205](https://github.com/openaccountants/openaccountants/pull/2205), when it merged upstream on 2 December 2026. Before their forks were deleted by 16 November 2026, `ledger` held 3 unsent code fixes (`cbb342e`, `fcc907d`, `1d0efc4`), the earlier `moneymanagerex` fork held 1 (`fcb6479`; the account has since forked it again) and `Xero-OpenAPI` held 7 contract and tooling fixes (`0fe895f`, `0b480d6`, `7d45286`, `491bc08`, `4bf3b35`, `162000d`, `229269c`).
 
 ## Pruned forks
 
