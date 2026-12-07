@@ -310,8 +310,8 @@ pub(crate) fn civil_from_days(days: i64) -> (i64, i64, i64) {
 #[cfg(test)]
 mod tests {
     use super::{
-        BOTTLES, END, LIMIT, START, check_block, days_from_civil, latest, sydney_date,
-        sydney_seconds, update,
+        BOTTLES, END, LIMIT, START, check_block, civil_from_days, days_from_civil, latest,
+        sydney_date, sydney_seconds, update,
     };
     use crate::net::fake::{Fake, status};
 
@@ -578,6 +578,28 @@ mod tests {
         ] {
             assert_eq!(sydney_date(bad), None, "{bad}");
         }
+    }
+
+    #[test]
+    fn civil_date_round_trip_covers_leap_and_year_boundaries() {
+        for date in [
+            (2024, 2, 29),
+            (2025, 2, 28),
+            (2025, 3, 1),
+            (2025, 12, 31),
+            (2026, 1, 1),
+        ] {
+            let days = days_from_civil(date.0, date.1, date.2);
+            assert_eq!(civil_from_days(days), date, "{date:?}");
+        }
+        assert_eq!(
+            days_from_civil(2025, 2, 28) + 1,
+            days_from_civil(2025, 3, 1)
+        );
+        assert_eq!(
+            days_from_civil(2025, 12, 31) + 1,
+            days_from_civil(2026, 1, 1)
+        );
     }
 
     #[test]

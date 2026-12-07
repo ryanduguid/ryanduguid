@@ -267,7 +267,7 @@ pub(crate) mod tests {
         fs::write(dir.join("llms.txt"), "# Me\n").unwrap();
         let (_, out, _) = outcome(None, &dir, &mut Fake::default());
         assert!(!out.contains("llms.txt: file is empty"));
-        assert!(out.contains("DRIFT: llms.txt: missing required section"));
+        assert!(out.contains("DRIFT: llms.txt: missing blockquote"));
         fs::remove_dir_all(&dir).unwrap();
     }
 

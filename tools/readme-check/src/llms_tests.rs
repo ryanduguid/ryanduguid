@@ -123,6 +123,8 @@ fn structure_catches_missing_parts_duplicates_and_bad_entries() {
     let bad = "## Start here\n\n- plain bullet\n\n## Repositories\n\n## Repositories\n\n\
 - [A](https://example.test/a)\n- [B](https://example.test/a)\n";
     let findings = check_structure(bad);
+    assert!(findings.iter().any(|f| f.contains("must start with an H1")));
+    assert!(findings.iter().any(|f| f.contains("missing blockquote")));
     assert!(findings.iter().any(|f| f.contains("malformed link entry")));
     assert!(findings.iter().any(|f| f.contains("duplicate section")));
     assert!(

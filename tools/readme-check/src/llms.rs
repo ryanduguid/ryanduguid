@@ -1,9 +1,9 @@
 //! Deterministic freshness, structure and sync checks for `llms.txt`.
 //!
-//! Verifies the `llms.txt` layout (non-empty unique sections, well-formed
-//! `https://` entries without duplicate targets), validates Australian
-//! calendar dates and `valid until` expiries, and keeps `llms.txt` aligned
-//! with `README.md` and `facts::FACTS`.
+//! Verifies the `llms.txt` layout (H1 title, blockquote summary, non-empty
+//! unique sections, well-formed `https://` entries without duplicate targets),
+//! validates Australian calendar dates and `valid until` expiries, and keeps
+//! `llms.txt` aligned with `README.md` and `facts::FACTS`.
 
 use crate::facts::FACTS;
 use crate::readme;
@@ -70,20 +70,22 @@ fn find_scheme(text: &str) -> Option<usize> {
         .min()
 }
 
-/// Checks `llms.txt` structure: required unique non-empty sections and
-/// well-formed `https://` bullet entries.
+/// Checks `llms.txt` structure: H1 heading, blockquote summary, required
+/// unique non-empty sections and well-formed `https://` bullet entries.
 pub fn check_structure(text: &str) -> Vec<String> {
     let shown = readme::visible(text);
     if shown.trim().is_empty() {
         return vec!["llms.txt: file is empty".into()];
     }
     let mut drift = Vec::new();
-    let sections = parse_sections(&shown);
+    let (preamble, sections) = parse_sections(&shown);
+    check_preamble(&preamble, &mut drift);
     check_sections(&sections, &mut drift);
     drift
 }
 
-fn parse_sections(shown: &str) -> Vec<Section<'_>> {
+fn parse_sections(shown: &str) -> (Vec<&str>, Vec<Section<'_>>) {
+    let mut preamble = Vec::new();
     let mut sections: Vec<Section<'_>> = Vec::new();
     for line in shown.lines() {
         if let Some(heading) = line.strip_prefix("## ") {
@@ -98,9 +100,33 @@ fn parse_sections(shown: &str) -> Vec<Section<'_>> {
             });
         } else if let Some(current) = sections.last_mut() {
             current.lines.push(line);
+        } else {
+            preamble.push(line);
         }
     }
-    sections
+    (preamble, sections)
+}
+
+fn check_preamble(preamble: &[&str], drift: &mut Vec<String>) {
+    let first = preamble
+        .iter()
+        .map(|l| l.trim())
+        .find(|l| !l.is_empty())
+        .unwrap_or_default();
+    if first
+        .strip_prefix("# ")
+        .is_none_or(|title| title.trim().is_empty())
+    {
+        drift.push("llms.txt: must start with an H1 '# <title>' heading".into());
+    }
+    let has_summary = preamble.iter().any(|l| {
+        l.trim_start()
+            .strip_prefix("> ")
+            .is_some_and(|summary| !summary.trim().is_empty())
+    });
+    if !has_summary {
+        drift.push("llms.txt: missing blockquote '> ...' summary before the first section".into());
+    }
 }
 
 fn check_sections(sections: &[Section<'_>], drift: &mut Vec<String>) {
@@ -269,7 +295,7 @@ pub fn check_sync(readme_links: &[String], llms_text: &str, llms_links: &[String
 }
 
 fn check_repos_sync(readme_links: &[String], llms_shown: &str, drift: &mut Vec<String>) {
-    let sections = parse_sections(llms_shown);
+    let (_, sections) = parse_sections(llms_shown);
     let repo_urls: HashSet<&str> = sections
         .iter()
         .filter(|s| s.heading == "Repositories" || s.heading == "Optional")
