@@ -19,9 +19,9 @@ I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisi
 
 <!-- recent-releases:start -->
 
-- **Ozzit** [v3.11.0](https://github.com/ryanduguid/Ozzit/releases/tag/v3.11.0), 5 December 2026
-- **PaulGoodman** [v0.11.0](https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.11.0), 4 December 2026
-- **release-policy** [v0.8.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.8.0), 4 December 2026
+- **accounting-review-pipeline** [accounting-excel-toolkit/v1.0.2](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/accounting-excel-toolkit/v1.0.2), 7 December 2026
+- **release-policy** [v0.10.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.10.0), 7 December 2026
+- **OzFPA** [v0.10.0](https://github.com/ryanduguid/OzFPA/releases/tag/v0.10.0), 6 December 2026
 
 <!-- recent-releases:end -->
 
@@ -58,4 +58,4 @@ To get in touch, use the [contact page](https://duguid.com.au/contact/) or [Link
 
 ---
 
-<p align="center"><sub>Raiding ledgers, not tombs.<br>Sharing this? CC BY 4.0 requires credit to Ryan Duguid, the licence or a link to it and a note of any changes made. AI agents: see <a href="https://github.com/ryanduguid/ryanduguid/blob/main/AGENTS.md#reusing-this-code">AGENTS.md</a> and the repository index in <a href="https://github.com/ryanduguid/ryanduguid/blob/main/llms.txt">llms.txt</a>.<br>Made in Newcastle, Australia by <a href="https://duguid.com.au/">Ryan Duguid</a>.</sub></p>
+<p align="center"><sub>Reconciled, not estimated.<br>Sharing this? CC BY 4.0 requires credit to Ryan Duguid, the licence or a link to it and a note of any changes made. AI agents: see <a href="https://github.com/ryanduguid/ryanduguid/blob/main/AGENTS.md#reusing-this-code">AGENTS.md</a> and the repository index in <a href="https://github.com/ryanduguid/ryanduguid/blob/main/llms.txt">llms.txt</a>.<br>Made in Newcastle, Australia by <a href="https://duguid.com.au/">Ryan Duguid</a>.</sub></p>
