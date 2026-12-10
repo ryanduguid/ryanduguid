@@ -29,9 +29,9 @@ I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisi
 
 <!-- recent-releases:start -->
 
-- **accounting-review-pipeline** [accounting-excel-toolkit/v1.0.2](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/accounting-excel-toolkit/v1.0.2), 7 December 2026
-- **release-policy** [v0.10.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.10.0), 7 December 2026
-- **OzFPA** [v0.10.0](https://github.com/ryanduguid/OzFPA/releases/tag/v0.10.0), 6 December 2026
+- **aasb-corpus** [v0.1.2](https://github.com/ryanduguid/aasb-corpus/releases/tag/v0.1.2), 10 December 2026
+- **release-policy** [v0.11.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.11.0), 10 December 2026
+- **accounting-review-pipeline** [monthly-close-control-plane/v1.5.1](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.5.1), 10 December 2026
 
 <!-- recent-releases:end -->
 
@@ -47,7 +47,7 @@ Upstream integration demos (contribution forks): [beancount-tax-demo](https://gi
 
 <!-- demo-verified:start -->
 
-Demo repositories verified against live default branches (12 repositories, latest commit 30 November 2026).
+Demo repositories verified against live default branches (12 repositories, latest commit 10 December 2026).
 
 <!-- demo-verified:end -->
 
