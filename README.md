@@ -66,7 +66,7 @@ Upstream integration demos (contribution forks): [beancount-tax-demo](https://gi
 
 <!-- demo-verified:start -->
 
-Demo repositories verified against live default branches (12 repositories, latest commit 30 November 2026).
+Demo repositories verified against live default branches (12 repositories, latest commit 10 December 2026).
 
 <!-- demo-verified:end -->
 
