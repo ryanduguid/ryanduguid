@@ -44,9 +44,9 @@ Skills are instructions an agent follows. MCP runs the calculations and review c
 
 <!-- recent-releases:start -->
 
-- **aasb-corpus** [v0.1.2](https://github.com/ryanduguid/aasb-corpus/releases/tag/v0.1.2), 10 December 2026
-- **release-policy** [v0.11.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.11.0), 10 December 2026
-- **accounting-review-pipeline** [monthly-close-control-plane/v1.5.1](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.5.1), 10 December 2026
+- **australian-accounting** [aus-accounting-mcp/v0.15.0](https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.0), 12 December 2026
+- **accounting-review-pipeline** [monthly-close-control-plane/v1.6.1](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.6.1), 12 December 2026
+- **Ozzit** [v3.13.0](https://github.com/ryanduguid/Ozzit/releases/tag/v3.13.0), 12 December 2026
 
 <!-- recent-releases:end -->
 
