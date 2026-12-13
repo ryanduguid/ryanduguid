@@ -11,6 +11,8 @@
 
 [Website](https://duguid.com.au/) · [Tools](https://duguid.com.au/tools/) · [Credentials and evidence](https://duguid.com.au/evidence/) · [LinkedIn](https://www.linkedin.com/in/ryan-duguid/)
 
+[![Mutation score (README parsing)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fryanduguid%2Fryanduguid%2Fmain%2F.github%2Fmutation-score%2Fbadge.json)](.github/mutation-score/report.md)
+
 </div>
 
 I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisional Member of Chartered Accountants Australia and New Zealand. I build open source Australian tax calculators, Xero workpaper checks and Excel tools that show their workings: browser calculators, 12 ATO rate tables, 7,430 depreciation effective lives, 185 native Excel LAMBDA functions, 125 behaviour-tested accounting skills, month-end review controls and a local MCP server. The public examples use fictional data.
