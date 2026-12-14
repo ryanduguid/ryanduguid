@@ -8,10 +8,11 @@ use crate::html;
 use crate::llms;
 use crate::net::{Outcome, Transport, fetch};
 use crate::readme;
+use crate::verified;
 use std::collections::{HashMap, HashSet};
 use std::path::{Component, Path, PathBuf};
 
-const OWN_BLOB: &str = "https://github.com/ryanduguid/ryanduguid/blob/main/";
+pub(crate) const OWN_BLOB: &str = "https://github.com/ryanduguid/ryanduguid/blob/main/";
 const OWN_RAW: &str = "https://raw.githubusercontent.com/ryanduguid/ryanduguid/main/";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -76,6 +77,7 @@ pub fn run(
         checker.fact(&shown, &links, fact);
     }
     checker.demos(markdown);
+    checker.verified_tests(markdown, root);
     checker.llms(&links, llms_text, root, today_days);
     checker.report
 }
@@ -316,6 +318,20 @@ functions.csv at {tag} has {want_functions} plus {want_help}"
                 };
                 self.report.findings.push((severity, issue.message));
             }
+        }
+    }
+
+    fn verified_tests(&mut self, markdown: &str, root: &Path) {
+        match verified::check(markdown, root) {
+            Ok(summary) => {
+                self.report.checked.push(format!(
+                    "verified tests ({} across {}, {})",
+                    verified::format_count(summary.total),
+                    summary.repositories.len(),
+                    summary.verified_date
+                ));
+            }
+            Err(message) => self.report.drift(message),
         }
     }
 }

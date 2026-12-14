@@ -1,0 +1,47 @@
+{
+  "verified_date": "14 December 2026",
+  "repositories": [
+    {
+      "name": "australian-accounting",
+      "tests": 7022,
+      "commit": "db228197",
+      "workflow_run": "https://github.com/ryanduguid/australian-accounting/actions/runs/49278041066"
+    },
+    {
+      "name": "australian-accounting-skills",
+      "tests": 1162,
+      "commit": "7c16676a",
+      "workflow_run": "https://github.com/ryanduguid/australian-accounting-skills/actions/runs/49223369809"
+    },
+    {
+      "name": "Ozzit",
+      "tests": 1210,
+      "commit": "8667b175",
+      "workflow_run": "https://github.com/ryanduguid/Ozzit/actions/runs/49255024633"
+    },
+    {
+      "name": "accounting-review-pipeline",
+      "tests": 2646,
+      "commit": "9c014ce8",
+      "workflow_run": "https://github.com/ryanduguid/accounting-review-pipeline/actions/runs/49224131316"
+    },
+    {
+      "name": "DrDebits",
+      "tests": 723,
+      "commit": "f0c7ed1b",
+      "workflow_run": "https://github.com/ryanduguid/DrDebits/actions/runs/49287683891"
+    },
+    {
+      "name": "PaulGoodman",
+      "tests": 1499,
+      "commit": "b9e638dc",
+      "workflow_run": "https://github.com/ryanduguid/PaulGoodman/actions/runs/49119382367"
+    },
+    {
+      "name": "aasb-corpus",
+      "tests": 142,
+      "commit": "aedfac31",
+      "workflow_run": "https://github.com/ryanduguid/aasb-corpus/actions/runs/49093327765"
+    }
+  ]
+}

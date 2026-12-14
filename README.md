@@ -42,13 +42,19 @@ Skills are instructions an agent follows. MCP runs the calculations and review c
 | AI accounting governance (APES 110 and TPB Code) | [DrDebits](https://github.com/ryanduguid/DrDebits) | [Reproducible evaluations](https://duguid.com.au/evaluate/) |
 | Commonwealth tax legislation and AASB retrieval | [PaulGoodman](https://github.com/ryanduguid/PaulGoodman), [aasb-corpus](https://github.com/ryanduguid/aasb-corpus) | [Credentials and evidence](https://duguid.com.au/evidence/) |
 
+<!-- verified-tests:start -->
+
+Verified automated tests: 14,404 passing across all 7 flagship repositories (verified 14 December 2026 against their latest `main` CI runs; [source counts](https://github.com/ryanduguid/ryanduguid/blob/main/tools/readme-check/verified-tests.json)).
+
+<!-- verified-tests:end -->
+
 ## Recent releases
 
 <!-- recent-releases:start -->
 
-- **australian-accounting** [aus-accounting-mcp/v0.15.0](https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.0), 12 December 2026
-- **accounting-review-pipeline** [monthly-close-control-plane/v1.6.1](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.6.1), 12 December 2026
-- **Ozzit** [v3.13.0](https://github.com/ryanduguid/Ozzit/releases/tag/v3.13.0), 12 December 2026
+- **australian-accounting-skills** [v0.13.0](https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.13.0), 14 December 2026
+- **accounting-review-pipeline** [accounting-excel-toolkit/v1.0.3](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/accounting-excel-toolkit/v1.0.3), 14 December 2026
+- **release-policy** [v0.13.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.13.0), 14 December 2026
 
 <!-- recent-releases:end -->
 
