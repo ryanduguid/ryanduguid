@@ -7,6 +7,10 @@ use crate::facts::{CALCULATORS_PAGE, FACTS, Fact, OZZIT_LATEST_RELEASE, ozzit_fu
 use crate::llms;
 use crate::net::fake::{Fake, status};
 use crate::releases::{civil_from_days, days_from_civil, parse_date};
+use crate::verified::{
+    DATA_PATH as VT_DATA_PATH, END as VT_END, START as VT_START, line as vt_line,
+    read_summary as read_vt_summary,
+};
 use crate::{html, readme};
 use std::collections::HashMap;
 use std::fmt::Write as _;
@@ -112,14 +116,25 @@ fn fixture_readme(extra: &str) -> String {
         .iter()
         .map(|f| format!("[{}]({}) {}", f.name, fact_link(f), f.readme.join(", ")))
         .collect();
+    let vt = read_vt_summary(&root()).expect("verified-tests.json");
+    let flagships: Vec<String> = vt
+        .repositories
+        .iter()
+        .map(|r| format!("[{r}](https://github.com/ryanduguid/{r})"))
+        .collect();
     format!(
         "[Ozzit](https://github.com/ryanduguid/Ozzit): 150 native Excel LAMBDA functions plus 5 help tables.\n\
 Run [browser tax and business calculators]({CALCULATORS_PAGE}).\n\
 [badge]({BADGE}) [notes]({OWN_BLOB}AGENTS.md#reusing-this-code) [llms]({OWN_BLOB}llms.txt)\n{}\n\
+## Flagship tools by domain\n\n\
+{}\n\n\
+{VT_START}\n\n{}\n\n{VT_END}\n\n\
 ## Try an accounting task\n\n\
 Demos: [demo-repo](https://github.com/ryanduguid/demo-repo); see [FORKS.md]({OWN_BLOB}FORKS.md).\n\n\
 {DEMO_START}\n\n{}\n\n{DEMO_END}\n{extra}\n",
         facts.join(". "),
+        flagships.join(", "),
+        vt_line(vt.total, vt.repositories.len(), &vt.verified_date),
         demo_line(1, "24 November 2026")
     )
 }
@@ -129,6 +144,12 @@ fn fixture_llms(extra_optional: &str) -> String {
         .iter()
         .map(|f| format!("{} ({})", f.readme.join(", "), fact_link(f)))
         .collect();
+    let vt = read_vt_summary(&root()).expect("verified-tests.json");
+    let repos: Vec<String> = vt
+        .repositories
+        .iter()
+        .map(|r| format!("- [{r}](https://github.com/ryanduguid/{r}): flagship."))
+        .collect();
     format!(
         "# Ryan Duguid\n\n\
 > Summary with browser tax and business calculators.\n\n\
@@ -137,14 +158,15 @@ fn fixture_llms(extra_optional: &str) -> String {
 - [Browser tax and business calculators]({CALCULATORS_PAGE}): business, individual tax and standalone Australian calculators.\n\
 - [Evidence](https://duguid.com.au/evidence/): evidence.\n\n\
 ## Repositories\n\n\
-- [Ozzit](https://github.com/ryanduguid/Ozzit): Excel functions.\n\n\
+{}\n\n\
 ## Reuse\n\n\
 - [Reusing this material]({OWN_BLOB}AGENTS.md#reusing-this-code): CC BY 4.0.\n\n\
 ## Optional\n\n\
 - [demo-repo](https://github.com/ryanduguid/demo-repo): contribution fork.\n\
 - [Contribution forks]({OWN_RAW}FORKS.md): forks.\n\
 {extra_optional}",
-        facts.join("; ")
+        facts.join("; "),
+        repos.join("\n")
     )
 }
 
@@ -168,6 +190,9 @@ fn temp_repo(name: &str) -> (PathBuf, PathBuf) {
     std::fs::write(repo.join("AGENTS.md"), "## Reusing this code\n").unwrap();
     std::fs::write(repo.join("llms.txt"), "placeholder\n").unwrap();
     std::fs::write(repo.join("FORKS.md"), "forks\n").unwrap();
+    let vt_dest = repo.join(VT_DATA_PATH);
+    std::fs::create_dir_all(vt_dest.parent().unwrap()).unwrap();
+    std::fs::copy(root().join(VT_DATA_PATH), vt_dest).unwrap();
     (outer, repo)
 }
 
@@ -541,4 +566,12 @@ fn demo_verification_failures_classify_transient_and_drift() {
     let (code, messages) = drift(&mut moved, &fixture_readme(""));
     assert_eq!(code, 1);
     assert!(messages.contains("Demo verification: README.md says"));
+}
+
+#[test]
+fn verified_tests_drift_is_reported() {
+    let stale = fixture_readme("").replace("passing across", "failing across");
+    let (code, messages) = drift(&mut world(150, 5), &stale);
+    assert_eq!(code, 1);
+    assert!(messages.contains("verified tests: README.md says"));
 }

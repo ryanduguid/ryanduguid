@@ -24,6 +24,7 @@ mod llms;
 mod net;
 mod readme;
 mod releases;
+mod verified;
 
 use check::Severity;
 use net::Transport;
@@ -84,6 +85,15 @@ fn run(
             "demos",
             "the demo verification line",
             |md| demos::update(md, transport),
+            out,
+            err,
+        ),
+        Some("verified-tests") => update_block(
+            &path,
+            &markdown,
+            "verified-tests",
+            "the verified tests line",
+            |md| verified::update(md, root),
             out,
             err,
         ),
@@ -336,6 +346,39 @@ pub(crate) mod tests {
         let (code, out, err) = outcome(Some("demos"), &dir, &mut down);
         assert_eq!((code, out.as_str()), (1, ""));
         assert!(err.starts_with("readme-check demos: "));
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn the_verified_tests_mode_updates_reports_current_and_fails_whole() {
+        use crate::verified::{DATA_PATH, END as VT_END, START as VT_START};
+        let dir = scratch("run-verified-tests");
+        let readme = dir.join("README.md");
+        let data_path = dir.join(DATA_PATH);
+        fs::create_dir_all(data_path.parent().unwrap()).unwrap();
+        fs::write(
+            &data_path,
+            r#"{"verified_date":"14 December 2026","repositories":[{"name":"Ozzit","tests":1210,"commit":"8667b175","workflow_run":"https://github.com/ryanduguid/Ozzit/actions/runs/49255024633"}]}"#,
+        )
+        .unwrap();
+        let content = format!(
+            "# Me\n\n## Flagship tools by domain\n\n[Ozzit](https://github.com/ryanduguid/Ozzit)\n\n{VT_START}\nold\n{VT_END}\n"
+        );
+        fs::write(&readme, &content).unwrap();
+        let (code, out, err) = outcome(Some("verified-tests"), &dir, &mut Fake::default());
+        assert_eq!(
+            (code, out.as_str(), err.as_str()),
+            (0, "README.md: the verified tests line was updated\n", "")
+        );
+        let (code, out, _) = outcome(Some("verified-tests"), &dir, &mut Fake::default());
+        assert_eq!(
+            (code, out.as_str()),
+            (0, "README.md: the verified tests line is current\n")
+        );
+        fs::remove_file(&data_path).unwrap();
+        let (code, out, err) = outcome(Some("verified-tests"), &dir, &mut Fake::default());
+        assert_eq!((code, out.as_str()), (1, ""));
+        assert!(err.starts_with("readme-check verified-tests: "));
         fs::remove_dir_all(&dir).unwrap();
     }
 }
