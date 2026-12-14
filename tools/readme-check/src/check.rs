@@ -12,7 +12,7 @@ use crate::verified;
 use std::collections::{HashMap, HashSet};
 use std::path::{Component, Path, PathBuf};
 
-const OWN_BLOB: &str = "https://github.com/ryanduguid/ryanduguid/blob/main/";
+pub(crate) const OWN_BLOB: &str = "https://github.com/ryanduguid/ryanduguid/blob/main/";
 const OWN_RAW: &str = "https://raw.githubusercontent.com/ryanduguid/ryanduguid/main/";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

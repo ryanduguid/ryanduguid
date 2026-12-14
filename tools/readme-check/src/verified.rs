@@ -6,6 +6,7 @@
 //! `## Flagship tools by domain`, and rewrites only the lines between `START`
 //! and `END`. Any failure leaves `README.md` untouched.
 
+use crate::check::OWN_BLOB;
 use crate::readme;
 use crate::releases::{OWNER, parse_date, safe_name, split_markers};
 use serde_json::Value;
@@ -40,13 +41,19 @@ pub fn format_count(n: u64) -> String {
 
 /// Formats the generated verified-tests summary line inside `START..END`.
 pub fn line(total: u64, repo_count: usize, date: &str) -> String {
-    let scope = if repo_count == 1 {
-        "1 flagship repository".to_owned()
+    let (scope, run_phrase) = if repo_count == 1 {
+        (
+            "1 flagship repository".to_owned(),
+            "its latest `main` CI run",
+        )
     } else {
-        format!("all {repo_count} flagship repositories")
+        (
+            format!("all {repo_count} flagship repositories"),
+            "their latest `main` CI runs",
+        )
     };
     format!(
-        "Verified automated tests: {} passing across {scope} (verified {date} against their latest `main` CI runs; [source counts]({DATA_PATH})).",
+        "Verified automated tests: {} passing across {scope} (verified {date} against {run_phrase}; [source counts]({OWN_BLOB}{DATA_PATH})).",
         format_count(total)
     )
 }
@@ -101,11 +108,14 @@ fn parse_entry(entry: &Value) -> Result<(String, u64), String> {
         .as_u64()
         .filter(|&n| n > 0)
         .ok_or_else(|| format!("verified tests: {name}: tests must be a positive integer"))?;
-    let commit = entry["commit"]
+    if entry["commit"]
         .as_str()
-        .filter(|c| (7..=40).contains(&c.len()) && c.bytes().all(|b| b.is_ascii_hexdigit()))
-        .ok_or_else(|| format!("verified tests: {name}: commit must be a 7-40 hex SHA"))?;
-    let _ = commit;
+        .is_none_or(|c| !(7..=40).contains(&c.len()) || !c.bytes().all(|b| b.is_ascii_hexdigit()))
+    {
+        return Err(format!(
+            "verified tests: {name}: commit must be a 7-40 hex SHA"
+        ));
+    }
     let prefix = format!("https://github.com/{OWNER}/{name}/actions/runs/");
     let run = entry["workflow_run"]
         .as_str()
@@ -178,8 +188,15 @@ fn check_repo_match(flagships: &[String], data_repos: &[String]) -> Result<(), S
     Ok(())
 }
 
-/// Rebuilds the `START..END` block in `markdown` from `verified-tests.json`.
-pub fn update(markdown: &str, root: &Path) -> Result<String, String> {
+struct Prepared<'a> {
+    summary: Summary,
+    before: &'a str,
+    inner: &'a str,
+    after: &'a str,
+    expected: String,
+}
+
+fn prepare<'a>(markdown: &'a str, root: &Path) -> Result<Prepared<'a>, String> {
     let summary = read_summary(root)?;
     let flagships = linked_flagships(markdown)?;
     check_repo_match(&flagships, &summary.repositories)?;
@@ -187,27 +204,36 @@ pub fn update(markdown: &str, root: &Path) -> Result<String, String> {
     let missing =
         format!("verified tests: '{FLAGSHIP_HEADING}' must hold {START} and {END} once each");
     split_markers(section, START, END, &missing)?;
-    let (before, _, after) = split_markers(markdown, START, END, &missing)?;
-    let rendered = line(
+    let (before, inner, after) = split_markers(markdown, START, END, &missing)?;
+    let expected = line(
         summary.total,
         summary.repositories.len(),
         &summary.verified_date,
     );
-    Ok(format!("{before}{START}\n\n{rendered}\n\n{END}{after}"))
+    Ok(Prepared {
+        summary,
+        before,
+        inner,
+        after,
+        expected,
+    })
+}
+
+/// Rebuilds the `START..END` block in `markdown` from `verified-tests.json`.
+pub fn update(markdown: &str, root: &Path) -> Result<String, String> {
+    let p = prepare(markdown, root)?;
+    Ok(format!(
+        "{}{START}\n\n{}\n\n{END}{}",
+        p.before, p.expected, p.after
+    ))
 }
 
 /// Verifies that `README.md`'s committed verified-tests block matches
 /// `tools/readme-check/verified-tests.json` and `## Flagship tools by domain`.
 pub fn check(markdown: &str, root: &Path) -> Result<Summary, String> {
-    let summary = read_summary(root)?;
-    let flagships = linked_flagships(markdown)?;
-    check_repo_match(&flagships, &summary.repositories)?;
-    let section = flagship_section(markdown)?;
-    let missing =
-        format!("verified tests: '{FLAGSHIP_HEADING}' must hold {START} and {END} once each");
-    split_markers(markdown, START, END, &missing)?;
-    let (_, inner, _) = split_markers(section, START, END, &missing)?;
-    let lines: Vec<&str> = inner
+    let p = prepare(markdown, root)?;
+    let lines: Vec<&str> = p
+        .inner
         .lines()
         .map(str::trim)
         .filter(|l| !l.is_empty())
@@ -215,17 +241,13 @@ pub fn check(markdown: &str, root: &Path) -> Result<Summary, String> {
     let [only] = lines.as_slice() else {
         return Err("verified tests: block must contain exactly one line".into());
     };
-    let expected = line(
-        summary.total,
-        summary.repositories.len(),
-        &summary.verified_date,
-    );
-    if *only != expected {
+    if *only != p.expected {
         return Err(format!(
-            "verified tests: README.md says '{only}'; {DATA_PATH} produces '{expected}'"
+            "verified tests: README.md says '{only}'; {DATA_PATH} produces '{}'",
+            p.expected
         ));
     }
-    Ok(summary)
+    Ok(p.summary)
 }
 
 #[cfg(test)]
@@ -297,7 +319,9 @@ mod tests {
         write_data(&dir, &sample_json("14 December 2026", &[("Ozzit", 1210)]));
         let one = sample_readme(&["Ozzit"], "old");
         let one_updated = update(&one, &dir).unwrap();
-        assert!(one_updated.contains("1,210 passing across 1 flagship repository"));
+        assert!(one_updated.contains(
+            "1,210 passing across 1 flagship repository (verified 14 December 2026 against its latest `main` CI run"
+        ));
         assert_eq!(check(&one_updated, &dir).unwrap().total, 1210);
         fs::remove_dir_all(&dir).unwrap();
     }
