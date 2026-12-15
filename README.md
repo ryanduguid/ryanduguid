@@ -52,9 +52,9 @@ Verified automated tests: 14,404 passing across all 7 flagship repositories (ver
 
 <!-- recent-releases:start -->
 
+- **release-policy** [v0.15.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.15.0), 16 December 2026
 - **australian-accounting-skills** [v0.13.0](https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.13.0), 14 December 2026
 - **accounting-review-pipeline** [accounting-excel-toolkit/v1.0.3](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/accounting-excel-toolkit/v1.0.3), 14 December 2026
-- **release-policy** [v0.13.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.13.0), 14 December 2026
 
 <!-- recent-releases:end -->
 
@@ -70,11 +70,11 @@ More tools are on the [tools page](https://duguid.com.au/tools/).
 <details>
 <summary>Upstream integration demos</summary>
 
-Upstream integration demos (contribution forks): [beancount-tax-demo](https://github.com/ryanduguid/beancount-tax-demo), [crypto-tax-demo](https://github.com/ryanduguid/crypto-tax-demo), [deel-contractor-demo](https://github.com/ryanduguid/deel-contractor-demo), [finch-payroll-demo](https://github.com/ryanduguid/finch-payroll-demo), [medusa-tax-demo](https://github.com/ryanduguid/medusa-tax-demo), [mindee-vat-demo](https://github.com/ryanduguid/mindee-vat-demo), [quickbooks-tax-demo](https://github.com/ryanduguid/quickbooks-tax-demo), [ramp-expense-demo](https://github.com/ryanduguid/ramp-expense-demo), [shopify-salestax-demo](https://github.com/ryanduguid/shopify-salestax-demo), [stripe-vat-demo](https://github.com/ryanduguid/stripe-vat-demo), [langchain-example](https://github.com/ryanduguid/langchain-example) and [daily-intelligence](https://github.com/ryanduguid/daily-intelligence); upstream status is tracked in [contribution forks](https://github.com/ryanduguid/ryanduguid/blob/main/FORKS.md).
+See the [contribution history](https://github.com/ryanduguid/ryanduguid/blob/main/FORKS.md) for these 10 integration demos. The forks are [deel-contractor-demo](https://github.com/ryanduguid/deel-contractor-demo), [finch-payroll-demo](https://github.com/ryanduguid/finch-payroll-demo), [medusa-tax-demo](https://github.com/ryanduguid/medusa-tax-demo), [mindee-vat-demo](https://github.com/ryanduguid/mindee-vat-demo), [quickbooks-tax-demo](https://github.com/ryanduguid/quickbooks-tax-demo), [ramp-expense-demo](https://github.com/ryanduguid/ramp-expense-demo), [shopify-salestax-demo](https://github.com/ryanduguid/shopify-salestax-demo), [stripe-vat-demo](https://github.com/ryanduguid/stripe-vat-demo), [langchain-example](https://github.com/ryanduguid/langchain-example) and [daily-intelligence](https://github.com/ryanduguid/daily-intelligence).
 
 <!-- demo-verified:start -->
 
-Demo repositories verified against live default branches (12 repositories, latest commit 10 December 2026).
+Demo repositories verified against live default branches (10 repositories, latest commit 10 December 2026).
 
 <!-- demo-verified:end -->
 
