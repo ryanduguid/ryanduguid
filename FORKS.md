@@ -1,12 +1,12 @@
 # Contribution forks
 
-Reviewed 15 December 2026 from the GitHub API (public fork list and upstream pull requests by source repository); open issues read on 29 November 2026. These are contribution forks, not original Australian accounting products. File product issues upstream. Each section states whether its forks still hold an open upstream contribution.
+This account had 21 public contribution forks and 17 open upstream pull requests on 16 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
 
-Open, merged and closed are different states. The Open contributions column lists only pull requests open at the review date; a merged or closed one moves to Recent contributions and keeps its link, because the upstream record is what shows the work.
+The open tables show where each contribution started. [Recent contributions no longer open](#recent-contributions-no-longer-open) records the outcome and links to the upstream pull request.
 
 ## Active forks
 
-On 15 December 2026, 7 of the 26 public forks held 8 open upstream pull requests opened from fork branches. The other 19 public forks are under Forks with no open contribution. Git history records earlier entries and exits.
+Six forks held 7 open upstream pull requests. The [other 15 forks](#forks-with-no-open-contribution) had none.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
@@ -16,11 +16,10 @@ On 15 December 2026, 7 of the 26 public forks held 8 open upstream pull requests
 | [bank-statement-import](https://github.com/ryanduguid/bank-statement-import) | [OCA/bank-statement-import](https://github.com/OCA/bank-statement-import) | [#1073](https://github.com/OCA/bank-statement-import/pull/1073); [#1022](https://github.com/OCA/bank-statement-import/pull/1022) |
 | [marketplace](https://github.com/ryanduguid/marketplace) | [openaccountants/marketplace](https://github.com/openaccountants/marketplace) | [#1](https://github.com/openaccountants/marketplace/pull/1) |
 | [moneymanagerex](https://github.com/ryanduguid/moneymanagerex) | [moneymanagerex/moneymanagerex](https://github.com/moneymanagerex/moneymanagerex) | [#8642](https://github.com/moneymanagerex/moneymanagerex/pull/8642) |
-| [odoo](https://github.com/ryanduguid/odoo) | [odoo/odoo](https://github.com/odoo/odoo) | [#302783](https://github.com/odoo/odoo/pull/302783) |
 
 ## Open pull requests from upstream branches
 
-On 15 December 2026, another 10 open upstream pull requests came from branches inside the upstream repository rather than from a fork, giving 18 open upstream pull requests in total.
+The other 10 open pull requests came from branches in the upstream repository.
 
 | Upstream | Open contributions |
 | --- | --- |
@@ -93,6 +92,7 @@ Pull requests merged or closed since 13 September 2026:
 - money: [#419](https://github.com/Dintero/money/pull/419) merged 30 October 2026; [#417](https://github.com/Dintero/money/pull/417) merged 17 October 2026; [#411](https://github.com/Dintero/money/pull/411) merged 2 October 2026.
 - moneymanagerex: [#8557](https://github.com/moneymanagerex/moneymanagerex/pull/8557) merged 2 October 2026; [#8556](https://github.com/moneymanagerex/moneymanagerex/pull/8556) merged 2 October 2026; [#8547](https://github.com/moneymanagerex/moneymanagerex/pull/8547) merged 24 September 2026.
 - Netryx-Astra-V2-Geolocation-Tool: [#23](https://github.com/sparkyniner/Netryx-Astra-V2-Geolocation-Tool/pull/23) closed 29 October 2026.
+- odoo: [#302783](https://github.com/odoo/odoo/pull/302783) closed 15 December 2026.
 - ofxtools: [#207](https://github.com/csingley/ofxtools/pull/207) merged 5 October 2026.
 - openaccountants: [238 merged pull requests](https://github.com/openaccountants/openaccountants/pulls?q=is%3Apr+is%3Amerged+author%3Aryanduguid+merged%3A%3E%3D2026-09-13) and [61 closed pull requests](https://github.com/openaccountants/openaccountants/pulls?q=is%3Apr+is%3Aunmerged+is%3Aclosed+author%3Aryanduguid+closed%3A%3E%3D2026-09-13) since 13 September 2026.
 - OpenBB: [#7807](https://github.com/openbq-org/OpenBB/pull/7807) merged 7 November 2026.
@@ -148,7 +148,7 @@ Pull requests merged or closed since 13 September 2026:
 
 ## Open issues on other owners' repositories
 
-On 29 November 2026, 14 issues opened from this account were open on other owners' repositories. None has a reply from a maintainer, a fix or a closing note upstream. Four carry comments: this account's own on 3, another contributor's on 1 and an automated duplicate notice on 1. The upstream issue is the record, so a closed one moves out of this list.
+On 16 December 2026, 14 issues opened from this account remained open in other owners' public repositories.
 
 | Repository | Issue | Opened | Title |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ On 29 November 2026, 14 issues opened from this account were open on other owner
 | [frictionlessdata/frictionless-py](https://github.com/frictionlessdata/frictionless-py) | [#1829](https://github.com/frictionlessdata/frictionless-py/issues/1829) | 6 October 2026 | Explicit pytest marker expressions fail before test execution |
 | [JeffBrines/openfpa](https://github.com/JeffBrines/openfpa) | [#16](https://github.com/JeffBrines/openfpa/issues/16) | 24 August 2026 | Complexity pass, part 1: split _build_model |
 | [JeffBrines/openfpa](https://github.com/JeffBrines/openfpa) | [#14](https://github.com/JeffBrines/openfpa/issues/14) | 19 August 2026 | Australian localisation pack: AU calendar, payroll, GST/BAS |
-| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | [#2572](https://github.com/hesreallyhim/awesome-claude-code/issues/2572) | 19 August 2026 | Recommendation: australian-accounting-skills |
+| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | [#3910](https://github.com/hesreallyhim/awesome-claude-code/issues/3910) | 6 December 2026 | [Resource]: Australian Accounting Skills |
 | [lodgeit-labs/clawdog-kit](https://github.com/lodgeit-labs/clawdog-kit) | [#2](https://github.com/lodgeit-labs/clawdog-kit/issues/2) | 27 September 2026 | FY2026 FBT year has 365 days, not 366: README and worked example overstate owned-car values |
 | [openai/codex](https://github.com/openai/codex) | [#47283](https://github.com/openai/codex/issues/47283) | 22 September 2026 | Desktop app /hooks lists an untrusted hook as enabled and offers no way to trust it; only the terminal TUI writes trusted_hash |
 | [anthropics/skills](https://github.com/anthropics/skills) | [#1731](https://github.com/anthropics/skills/issues/1731) | 6 September 2026 | Domain skill contributions: is there a path for accountant-authored skills? |
@@ -169,16 +169,11 @@ On 29 November 2026, 14 issues opened from this account were open on other owner
 
 ## Forks with no open contribution
 
-A fork here is due for review under the retention rule below because it holds no open upstream pull request from a fork branch. Listing one is a record of that state, not a decision to delete it.
-
-On 15 December 2026, 19 public forks held no open upstream pull request from a fork branch.
+Review these 15 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
 
 | Fork | Upstream | Notes |
 | --- | --- | --- |
-| [awesome-finance-mcp](https://github.com/ryanduguid/awesome-finance-mcp) | [BlockRunAI/awesome-finance-mcp](https://github.com/BlockRunAI/awesome-finance-mcp) | [#212](https://github.com/BlockRunAI/awesome-finance-mcp/pull/212) and [#211](https://github.com/BlockRunAI/awesome-finance-mcp/pull/211) merged 14 December 2026 |
 | [beancount-tax-demo](https://github.com/ryanduguid/beancount-tax-demo) | [openaccountants/beancount-tax-demo](https://github.com/openaccountants/beancount-tax-demo) | [#3](https://github.com/openaccountants/beancount-tax-demo/pull/3) merged 12 December 2026 |
-| [claude-code-plugin](https://github.com/ryanduguid/claude-code-plugin) | [openaccountants/claude-code-plugin](https://github.com/openaccountants/claude-code-plugin) | [#1](https://github.com/openaccountants/claude-code-plugin/pull/1) merged 8 December 2026 |
-| [copilot-studio](https://github.com/ryanduguid/copilot-studio) | [openaccountants/copilot-studio](https://github.com/openaccountants/copilot-studio) | [#1](https://github.com/openaccountants/copilot-studio/pull/1) merged 8 December 2026 |
 | [crypto-tax-demo](https://github.com/ryanduguid/crypto-tax-demo) | [openaccountants/crypto-tax-demo](https://github.com/openaccountants/crypto-tax-demo) | [#3](https://github.com/openaccountants/crypto-tax-demo/pull/3) merged 12 December 2026 |
 | [cursor-plugin](https://github.com/ryanduguid/cursor-plugin) | [openaccountants/cursor-plugin](https://github.com/openaccountants/cursor-plugin) | [#1](https://github.com/openaccountants/cursor-plugin/pull/1) merged 8 December 2026 |
 | [daily-intelligence](https://github.com/ryanduguid/daily-intelligence) | [openaccountants/daily-intelligence](https://github.com/openaccountants/daily-intelligence) | [#2](https://github.com/openaccountants/daily-intelligence/pull/2) merged 8 December 2026 |
@@ -193,7 +188,6 @@ On 15 December 2026, 19 public forks held no open upstream pull request from a f
 | [shopify-salestax-demo](https://github.com/ryanduguid/shopify-salestax-demo) | [openaccountants/shopify-salestax-demo](https://github.com/openaccountants/shopify-salestax-demo) | [#3](https://github.com/openaccountants/shopify-salestax-demo/pull/3) merged 8 December 2026 |
 | [stripe-vat-demo](https://github.com/ryanduguid/stripe-vat-demo) | [openaccountants/stripe-vat-demo](https://github.com/openaccountants/stripe-vat-demo) | [#2](https://github.com/openaccountants/stripe-vat-demo/pull/2) merged 8 December 2026 |
 | [tax-doc-classifier-au](https://github.com/ryanduguid/tax-doc-classifier-au) | [kyotofin/tax-doc-classifier](https://github.com/kyotofin/tax-doc-classifier) | Archived Australian pilot; [#6](https://github.com/kyotofin/tax-doc-classifier/pull/6) and [#5](https://github.com/kyotofin/tax-doc-classifier/pull/5) closed 2 November 2026 |
-| [windsurf](https://github.com/ryanduguid/windsurf) | [openaccountants/windsurf](https://github.com/openaccountants/windsurf) | [#1](https://github.com/openaccountants/windsurf/pull/1) merged 8 December 2026 |
 
 Before their forks were deleted by 16 November 2026, `ledger` held 3 unsent code fixes (`cbb342e`, `fcc907d`, `1d0efc4`), the earlier `moneymanagerex` fork held 1 (`fcb6479`; the account has since forked it again) and `Xero-OpenAPI` held 7 contract and tooling fixes (`0fe895f`, `0b480d6`, `7d45286`, `491bc08`, `4bf3b35`, `162000d`, `229269c`).
 
