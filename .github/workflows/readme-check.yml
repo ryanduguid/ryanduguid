@@ -1,9 +1,11 @@
 name: readme-check
 
-# Holds README.md and llms.txt to their sources: every link resolves, Ozzit's
-# function and help-table counts equal those in functions.csv at Ozzit's latest
-# release, the figures quoted from duguid.com.au still appear on the pages they
-# link, and llms.txt keeps valid structure, current dates and repository sync.
+# Holds README.md, llms.txt and FORKS.md to their sources: every link resolves,
+# Ozzit's function and help-table counts equal those in functions.csv at Ozzit's
+# latest release, the Workpaper Review Gate example matches record.txt, the
+# figures quoted from duguid.com.au still appear on the pages they link,
+# llms.txt keeps valid structure, current dates and repository sync, and
+# FORKS.md matches the live public forks and open upstream pull requests.
 # tools/readme-check does the checking and exits 0 clean, 1 on drift
 # and 2 when a source could not be read (a rate limit, 5xx or timeout that
 # outlasted its retries), which warns without failing. It runs daily, so a new
@@ -25,6 +27,7 @@ on:
     paths:
       - README.md
       - llms.txt
+      - FORKS.md
       - deny.toml
       - tools/readme-check/**
       - .github/workflows/readme-check.yml
@@ -82,7 +85,7 @@ jobs:
       # Release throughout, so the build below reuses the test build's dependencies.
       - name: Build the checker
         run: cargo build --locked --release
-      - name: Check README.md and llms.txt against their sources
+      - name: Check README.md, llms.txt and FORKS.md against their sources
         id: check
         working-directory: .
         env:

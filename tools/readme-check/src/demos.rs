@@ -151,16 +151,24 @@ pub fn check_block(markdown: &str) -> Result<(usize, String), String> {
     Ok((count, date.to_owned()))
 }
 
-fn fetch_json(transport: &mut dyn Transport, url: &str) -> Result<Value, FetchIssue> {
+pub(crate) fn fetch_json_labelled(
+    transport: &mut dyn Transport,
+    url: &str,
+    label: &str,
+) -> Result<Value, FetchIssue> {
     let fail = |transient: bool, why: String| FetchIssue {
         transient,
-        message: format!("Demo repository check: {url}: {why}"),
+        message: format!("{label}: {url}: {why}"),
     };
     match fetch(transport, url) {
         Outcome::Ok(body) => serde_json::from_str(&body).map_err(|e| fail(false, e.to_string())),
         Outcome::Transient(why) => Err(fail(true, why)),
         Outcome::Dead(why) | Outcome::Refused(why) => Err(fail(false, why)),
     }
+}
+
+fn fetch_json(transport: &mut dyn Transport, url: &str) -> Result<Value, FetchIssue> {
+    fetch_json_labelled(transport, url, "Demo repository check")
 }
 
 fn repo_commit_date(
