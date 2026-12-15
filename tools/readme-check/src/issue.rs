@@ -11,7 +11,7 @@ use std::collections::BTreeSet;
 use std::io::Write;
 
 const INTRO: &str = "The README check found statements that no longer match their sources.\n\
-Fix README.md, llms.txt, the source or tools/readme-check/src/facts.rs, then dispatch readme-check.yml on main; a clean run closes this issue.\n";
+Fix README.md, llms.txt, FORKS.md, the source or tools/readme-check/src/facts.rs, then dispatch readme-check.yml on main; a clean run closes this issue.\n";
 
 /// Reads the reports named in `args` and prints the body to `out`.
 pub fn run(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {

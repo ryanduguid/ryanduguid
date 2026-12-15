@@ -3,7 +3,11 @@ use crate::demos::{
     END as DEMO_END, START as DEMO_START, check_block as check_demo_block, line as demo_line,
     linked_repos as linked_demo_repos, tests::mock_repo,
 };
-use crate::facts::{CALCULATORS_PAGE, FACTS, Fact, OZZIT_LATEST_RELEASE, ozzit_functions_csv};
+use crate::facts::{
+    CALCULATORS_PAGE, FACTS, Fact, OZZIT_LATEST_RELEASE, REVIEW_GATE_PAGE, REVIEW_GATE_RECORD,
+    ozzit_functions_csv, review_gate_repro_url,
+};
+use crate::forks::{self, OPEN_PRS_QUERY};
 use crate::llms;
 use crate::net::fake::{Fake, status};
 use crate::releases::{civil_from_days, days_from_civil, parse_date};
@@ -18,6 +22,11 @@ use std::path::{Path, PathBuf};
 
 const BADGE: &str = "https://badgen.net/github/release/ryanduguid/Ozzit/stable";
 const LOST: &str = "https://duguid.com.au/croft-manor/";
+const SAMPLE_REVIEW_GATE_RECORD: &str = "\
+Release: review-ready-gate/v1.3.1
+  exit 2: NOT_READY; 3 findings; 1 control not run (paygw_control_gl)
+  exit 0: READY; 0 findings; 2 controls not run (paygw_control_gl, prior_findings)
+";
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -41,19 +50,39 @@ fn csv(functions: u32, help: u32) -> String {
 /// A network where Ozzit's release has the given counts and every fact page
 /// shows its wording inside the section the README links to.
 fn world(functions: u32, help: u32) -> Fake {
-    world_linked_from(functions, help, "", "")
+    world_at(functions, help, &root())
+}
+
+fn world_at(functions: u32, help: u32, dir: &Path) -> Fake {
+    world_linked_from_at(functions, help, "", "", dir)
 }
 
 /// `world`, where each page `markdown` or `llms_text` links to a fragment of
 /// also has an element with that id, so only a missing local file or heading
 /// can fail.
 fn world_linked_from(functions: u32, help: u32, markdown: &str, llms_text: &str) -> Fake {
+    world_linked_from_at(functions, help, markdown, llms_text, &root())
+}
+
+fn world_linked_from_at(
+    functions: u32,
+    help: u32,
+    markdown: &str,
+    llms_text: &str,
+    dir: &Path,
+) -> Fake {
     let mut net = Fake::default()
         .ok(OZZIT_LATEST_RELEASE, r#"{"tag_name": "v9.9.9"}"#)
         .ok(&ozzit_functions_csv("v9.9.9"), &csv(functions, help))
-        .ok(CALCULATORS_PAGE, "<body>Calculators</body>");
+        .ok(CALCULATORS_PAGE, "<body>Calculators</body>")
+        .ok(REVIEW_GATE_RECORD, SAMPLE_REVIEW_GATE_RECORD);
     net = seed_demo_repos(net, markdown);
+    net = seed_forks(net, dir);
     let mut pages: HashMap<String, String> = HashMap::new();
+    pages.insert(
+        "https://duguid.com.au/tools/workpaper-review-gate/".into(),
+        r#"<section id="worked-example"></section>"#.into(),
+    );
     for fact in FACTS {
         let section = fact_section(fact, &fact.page.join(" and "));
         pages
@@ -79,6 +108,62 @@ fn world_linked_from(functions: u32, help: u32, markdown: &str, llms_text: &str)
         net = net.ok(&url, &format!("<body>{page}</body>"));
     }
     net
+}
+
+fn seed_forks(mut net: Fake, dir: &Path) -> Fake {
+    let Ok(text) = std::fs::read_to_string(dir.join(forks::PATH)) else {
+        return net;
+    };
+    let Ok(doc) = forks::parse_document(&text) else {
+        return net;
+    };
+    let repos: Vec<String> = doc
+        .active_forks
+        .keys()
+        .chain(&doc.inactive_forks)
+        .map(|name| format!(r#"{{"name":"{name}","fork":true,"private":false}}"#))
+        .collect();
+    net = net.ok(
+        "https://api.github.com/users/ryanduguid/repos?type=owner&per_page=100&page=1",
+        &format!("[{}]", repos.join(",")),
+    );
+    let mut items = Vec::new();
+    for (fork, prs) in &doc.active_forks {
+        for html_url in prs {
+            net = mock_open_pr(net, &mut items, html_url, &format!("ryanduguid/{fork}"));
+        }
+    }
+    for html_url in &doc.upstream_branch_prs {
+        let base = html_url
+            .strip_prefix("https://github.com/")
+            .unwrap()
+            .split("/pull/")
+            .next()
+            .unwrap();
+        net = mock_open_pr(net, &mut items, html_url, base);
+    }
+    net.ok(
+        &format!("https://api.github.com/search/issues?q={OPEN_PRS_QUERY}&per_page=100&page=1"),
+        &format!(
+            r#"{{"incomplete_results":false,"items":[{}]}}"#,
+            items.join(",")
+        ),
+    )
+}
+
+fn mock_open_pr(net: Fake, items: &mut Vec<String>, html_url: &str, head_repo: &str) -> Fake {
+    let rest = html_url.strip_prefix("https://github.com/").unwrap();
+    let (repo, num) = rest.split_once("/pull/").unwrap();
+    let api_url = format!("https://api.github.com/repos/{repo}/pulls/{num}");
+    items.push(format!(
+        r#"{{"html_url":"{html_url}","pull_request":{{"url":"{api_url}"}}}}"#
+    ));
+    net.ok(
+        &api_url,
+        &format!(
+            r#"{{"head":{{"repo":{{"full_name":"{head_repo}"}}}},"base":{{"repo":{{"full_name":"{repo}"}}}}}}"#
+        ),
+    )
 }
 
 fn seed_demo_repos(mut net: Fake, markdown: &str) -> Fake {
@@ -122,8 +207,13 @@ fn fixture_readme(extra: &str) -> String {
         .iter()
         .map(|r| format!("[{r}](https://github.com/ryanduguid/{r})"))
         .collect();
+    let repro = review_gate_repro_url("v1.3.1");
     format!(
         "[Ozzit](https://github.com/ryanduguid/Ozzit): 150 native Excel LAMBDA functions plus 5 help tables.\n\
+The [worked BAS example]({REVIEW_GATE_PAGE}) checks 2 fictional packs with Workpaper Review Gate v1.3.1. \
+The incomplete pack returns `NOT_READY` with 3 findings. The corrected pack returns `READY` with no findings. \
+Two controls did not run because the pack omitted the PAYG withholding control account and prior findings. \
+[Reproduce v1.3.1]({repro}).\n\
 Run [browser tax and business calculators]({CALCULATORS_PAGE}).\n\
 [badge]({BADGE}) [notes]({OWN_BLOB}AGENTS.md#reusing-this-code) [llms]({OWN_BLOB}llms.txt)\n{}\n\
 ## Flagship tools by domain\n\n\
@@ -150,12 +240,16 @@ fn fixture_llms(extra_optional: &str) -> String {
         .iter()
         .map(|r| format!("- [{r}](https://github.com/ryanduguid/{r}): flagship."))
         .collect();
+    let repro = review_gate_repro_url("v1.3.1");
     format!(
         "# Ryan Duguid\n\n\
 > Summary with browser tax and business calculators.\n\n\
 - Credentials: {}\n\n\
 ## Start here\n\n\
 - [Browser tax and business calculators]({CALCULATORS_PAGE}): business, individual tax and standalone Australian calculators.\n\
+- [Workpaper Review Gate worked example]({REVIEW_GATE_PAGE}): checks 2 fictional packs with Workpaper Review Gate v1.3.1. \
+The incomplete pack returns `NOT_READY` with 3 findings. The corrected pack returns `READY` with no findings. \
+Two controls did not run because the pack omitted the PAYG withholding control account and prior findings. Reproduce v1.3.1: {repro}.\n\
 - [Evidence](https://duguid.com.au/evidence/): evidence.\n\n\
 ## Repositories\n\n\
 {}\n\n\
@@ -189,7 +283,7 @@ fn temp_repo(name: &str) -> (PathBuf, PathBuf) {
     std::fs::create_dir_all(&repo).unwrap();
     std::fs::write(repo.join("AGENTS.md"), "## Reusing this code\n").unwrap();
     std::fs::write(repo.join("llms.txt"), "placeholder\n").unwrap();
-    std::fs::write(repo.join("FORKS.md"), "forks\n").unwrap();
+    std::fs::write(repo.join("FORKS.md"), forks::tests::sample_forks_md()).unwrap();
     let vt_dest = repo.join(VT_DATA_PATH);
     std::fs::create_dir_all(vt_dest.parent().unwrap()).unwrap();
     std::fs::copy(root().join(VT_DATA_PATH), vt_dest).unwrap();
@@ -402,7 +496,7 @@ fn pr_local_own_raw_file_passes_even_when_remote_main_is_404() {
     let (outer, repo) = temp_repo("pr-local-raw-test");
     std::fs::write(repo.join("NEW_DOC.md"), "# New\n").unwrap();
     let new_url = format!("{OWN_RAW}NEW_DOC.md");
-    let mut net = world(150, 5).script(&new_url, vec![status(404, "")]);
+    let mut net = world_at(150, 5, &repo).script(&new_url, vec![status(404, "")]);
     let llms_doc = fixture_llms(&format!("- [New]({new_url}): added in PR.\n"));
     let report = run(&fixture_readme(""), &llms_doc, &repo, today(), &mut net);
     std::fs::remove_dir_all(&outer).unwrap();
@@ -425,7 +519,7 @@ fn own_raw_absolute_and_parent_paths_outside_repo_are_rejected() {
     let llms_doc = fixture_llms(&format!(
         "- [Abs]({abs_url}): absolute.\n- [Parent]({parent_url}): traversal.\n"
     ));
-    let mut net = world(150, 5);
+    let mut net = world_at(150, 5, &repo);
     let report = run(&fixture_readme(""), &llms_doc, &repo, today(), &mut net);
     std::fs::remove_dir_all(&outer).unwrap();
     assert_eq!(report.exit_code(), 1);
@@ -464,7 +558,7 @@ fn own_raw_symlink_escaping_repo_is_rejected() {
     }
     let escape_url = format!("{OWN_RAW}escape.md");
     let llms_doc = fixture_llms(&format!("- [Escape]({escape_url}): symlink.\n"));
-    let mut net = world(150, 5);
+    let mut net = world_at(150, 5, &repo);
     let report = run(&fixture_readme(""), &llms_doc, &repo, today(), &mut net);
     std::fs::remove_dir_all(&outer).unwrap();
     assert_eq!(report.exit_code(), 1);
@@ -574,4 +668,38 @@ fn verified_tests_drift_is_reported() {
     let (code, messages) = drift(&mut world(150, 5), &stale);
     assert_eq!(code, 1);
     assert!(messages.contains("verified tests: README.md says"));
+}
+
+#[test]
+fn review_gate_record_drift_and_transient_failures_are_reported() {
+    let mut down = world(150, 5).script(REVIEW_GATE_RECORD, vec![status(503, "")]);
+    let (code, messages) = drift(&mut down, &fixture_readme(""));
+    assert_eq!(code, 2);
+    assert!(messages.contains("Workpaper Review Gate record:"));
+
+    let mut bad = world(150, 5).ok(REVIEW_GATE_RECORD, "not a record");
+    let (code, messages) = drift(&mut bad, &fixture_readme(""));
+    assert_eq!(code, 1);
+    assert!(messages.contains("Workpaper Review Gate: record.txt is missing"));
+
+    let bumped_record = SAMPLE_REVIEW_GATE_RECORD.replace("v1.3.1", "v1.4.0");
+    let mut bumped = world(150, 5).ok(REVIEW_GATE_RECORD, &bumped_record);
+    let (code, messages) = drift(&mut bumped, &fixture_readme(""));
+    assert_eq!(code, 1);
+    assert!(messages.contains("README.md does not say 'Workpaper Review Gate v1.4.0'"));
+    assert!(messages.contains("llms.txt does not say 'Workpaper Review Gate v1.4.0'"));
+}
+
+#[test]
+fn forks_check_reports_transient_and_drift_failures() {
+    let repos_url = "https://api.github.com/users/ryanduguid/repos?type=owner&per_page=100&page=1";
+    let mut down = world(150, 5).script(repos_url, vec![status(503, "")]);
+    let (code, messages) = drift(&mut down, &fixture_readme(""));
+    assert_eq!(code, 2);
+    assert!(messages.contains("FORKS.md check:"));
+
+    let mut drifted = world(150, 5).ok(repos_url, "[]");
+    let (code, messages) = drift(&mut drifted, &fixture_readme(""));
+    assert_eq!(code, 1);
+    assert!(messages.contains("FORKS.md: listed fork(s) no longer public:"));
 }

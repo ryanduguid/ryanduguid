@@ -2,8 +2,10 @@
 
 use crate::demos;
 use crate::facts::{
-    CALCULATORS_PAGE, FACTS, Fact, OZZIT_LATEST_RELEASE, csv_counts, ozzit_functions_csv,
+    CALCULATORS_PAGE, FACTS, Fact, OZZIT_LATEST_RELEASE, REVIEW_GATE_RECORD, check_review_gate,
+    csv_counts, ozzit_functions_csv, parse_review_gate_record,
 };
+use crate::forks;
 use crate::html;
 use crate::llms;
 use crate::net::{Outcome, Transport, fetch};
@@ -70,15 +72,18 @@ pub fn run(
     let shown = readme::visible(markdown);
     let llms_shown = readme::visible(llms_text);
     let links = readme::links(&shown);
+    let llms_links = llms::links(llms_text);
     checker.links(&links, markdown, root);
     checker.ozzit(&shown);
+    checker.review_gate(&shown, &links, &llms_shown, &llms_links);
     checker.calculators(&links, &shown, &llms_shown);
     for fact in FACTS {
         checker.fact(&shown, &links, fact);
     }
     checker.demos(markdown);
     checker.verified_tests(markdown, root);
-    checker.llms(&links, llms_text, root, today_days);
+    checker.forks(root);
+    checker.llms(&links, llms_text, &llms_links, root, today_days);
     checker.report
 }
 
@@ -126,8 +131,14 @@ impl Checker<'_> {
         }
     }
 
-    fn llms(&mut self, readme_links: &[String], llms_text: &str, root: &Path, today_days: i64) {
-        let llms_links = llms::links(llms_text);
+    fn llms(
+        &mut self,
+        readme_links: &[String],
+        llms_text: &str,
+        llms_links: &[String],
+        root: &Path,
+        today_days: i64,
+    ) {
         let seen: HashSet<&str> = readme_links.iter().map(String::as_str).collect();
         let extra: Vec<String> = llms_links
             .iter()
@@ -138,7 +149,7 @@ impl Checker<'_> {
         for message in llms::check_structure(llms_text)
             .into_iter()
             .chain(llms::check_dates(llms_text, today_days))
-            .chain(llms::check_sync(readme_links, llms_text, &llms_links))
+            .chain(llms::check_sync(readme_links, llms_text, llms_links))
         {
             self.report.drift(message);
         }
@@ -317,6 +328,60 @@ functions.csv at {tag} has {want_functions} plus {want_help}"
                     Severity::Drift
                 };
                 self.report.findings.push((severity, issue.message));
+            }
+        }
+    }
+
+    fn review_gate(
+        &mut self,
+        readme_shown: &str,
+        readme_links: &[String],
+        llms_shown: &str,
+        llms_links: &[String],
+    ) {
+        let Some(body) = self.page(REVIEW_GATE_RECORD, "Workpaper Review Gate record") else {
+            return;
+        };
+        let record = match parse_review_gate_record(&body) {
+            Ok(record) => record,
+            Err(why) => {
+                self.report.drift(format!("Workpaper Review Gate: {why}"));
+                return;
+            }
+        };
+        let docs = [
+            ("README.md", readme_shown, readme_links),
+            ("llms.txt", llms_shown, llms_links),
+        ];
+        let drift = check_review_gate(&record, &docs);
+        if drift.is_empty() {
+            self.report.checked.push(format!(
+                "Workpaper Review Gate {} ({} findings, {} skipped)",
+                record.version, record.not_ready_findings, record.ready_skipped
+            ));
+        } else {
+            for message in drift {
+                self.report.drift(message);
+            }
+        }
+    }
+
+    fn forks(&mut self, root: &Path) {
+        match forks::check(root, self.transport) {
+            Ok((fork_count, open_prs)) => {
+                self.report.checked.push(format!(
+                    "FORKS.md ({fork_count} forks, {open_prs} open upstream PRs)"
+                ));
+            }
+            Err(issues) => {
+                for issue in issues {
+                    let severity = if issue.transient {
+                        Severity::Inconclusive
+                    } else {
+                        Severity::Drift
+                    };
+                    self.report.findings.push((severity, issue.message));
+                }
             }
         }
     }

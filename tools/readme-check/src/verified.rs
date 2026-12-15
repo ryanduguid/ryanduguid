@@ -132,21 +132,7 @@ fn parse_entry(entry: &Value) -> Result<(String, u64), String> {
 /// Extracts the section slice starting at `## Flagship tools by domain`
 /// through the line before the next `## ` heading.
 fn flagship_section(markdown: &str) -> Result<&str, String> {
-    let mut at = 0;
-    let mut start = None;
-    for raw in markdown.split_inclusive('\n') {
-        let trimmed = raw.trim_end_matches(['\r', '\n']);
-        if let Some(begin) = start {
-            if trimmed.starts_with("## ") || trimmed == "##" {
-                return Ok(&markdown[begin..at]);
-            }
-        } else if trimmed == FLAGSHIP_HEADING {
-            start = Some(at);
-        }
-        at += raw.len();
-    }
-    start
-        .map(|begin| &markdown[begin..])
+    readme::section(markdown, FLAGSHIP_HEADING)
         .ok_or_else(|| format!("verified tests: README.md has no '{FLAGSHIP_HEADING}' section"))
 }
 

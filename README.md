@@ -19,11 +19,11 @@ I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisi
 
 ## Start here: check a BAS workpaper pack
 
-The [worked BAS example](https://duguid.com.au/tools/workpaper-review-gate/#worked-example) runs the Workpaper Review Gate at release v1.1.0 over 2 fictional packs. The incomplete pack is NOT_READY with 3 findings; the corrected pack is READY with none. On the corrected pack, 3 controls did not run because their files were not supplied: a bank reconciliation, a PAYG withholding control account and prior findings.
+The [worked BAS example](https://duguid.com.au/tools/workpaper-review-gate/#worked-example) checks 2 fictional packs with Workpaper Review Gate v1.3.1. The incomplete pack returns `NOT_READY` with 3 findings. The corrected pack returns `READY` with no findings. Two controls did not run because the pack omitted the PAYG withholding control account and prior findings. A reviewer still decides whether to sign off.
 
-READY means no configured check tripped on the files present, so the pack can go to a reviewer. It is not approval and not lodgement: the reviewer still decides and signs off.
+READY means no configured check tripped on the files present, so the pack can go to a reviewer. It is not approval and not lodgement.
 
-[See the findings](https://duguid.com.au/tools/workpaper-review-gate/#worked-example) · [Reproduce release v1.1.0](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.1.0) · [Star Accounting Review Pipeline](https://github.com/ryanduguid/accounting-review-pipeline)
+[See the findings](https://duguid.com.au/tools/workpaper-review-gate/#worked-example) · [Reproduce v1.3.1](https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.3.1/packages/review-ready-gate/examples/README.md) · [Star Accounting Review Pipeline](https://github.com/ryanduguid/accounting-review-pipeline)
 
 ## Pick a path
 

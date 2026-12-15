@@ -111,6 +111,25 @@ pub fn has_heading(markdown: &str, fragment: &str) -> bool {
     })
 }
 
+/// Extracts the slice starting at `heading` (an exact line match) through the
+/// line before the next `## ` or bare `##` heading, or to the end of `markdown`.
+pub(crate) fn section<'a>(markdown: &'a str, heading: &str) -> Option<&'a str> {
+    let mut at = 0;
+    let mut start = None;
+    for raw in markdown.split_inclusive('\n') {
+        let trimmed = raw.trim_end_matches(['\r', '\n']);
+        if let Some(begin) = start {
+            if trimmed.starts_with("## ") || trimmed == "##" {
+                return Some(&markdown[begin..at]);
+            }
+        } else if trimmed == heading {
+            start = Some(at);
+        }
+        at += raw.len();
+    }
+    start.map(|begin| &markdown[begin..])
+}
+
 const COUNT_PHRASE: &str = " native Excel LAMBDA functions plus ";
 const CALC_PHRASES: [&str; 3] = [
     " browser tax and business calculators",
@@ -209,7 +228,8 @@ fn trailing_u32(before: &str) -> Option<u32> {
 #[cfg(test)]
 mod tests {
     use super::{
-        calculator_breakdown, calculator_counts, has_heading, links, ozzit_counts, slug, visible,
+        calculator_breakdown, calculator_counts, has_heading, links, ozzit_counts, section, slug,
+        visible,
     };
 
     #[test]
@@ -280,6 +300,19 @@ mod tests {
             "reusing-this-code"
         ));
         assert!(!has_heading("#Reusing this code\n", "reusing-this-code"));
+    }
+
+    #[test]
+    fn section_slices_until_next_level_two_heading_or_end() {
+        let doc =
+            "# Top\r\n\r\n## First\r\nbody 1\r\n### Sub\r\nsub\r\n## Second\nbody 2\n##\ntail\n";
+        assert_eq!(
+            section(doc, "## First"),
+            Some("## First\r\nbody 1\r\n### Sub\r\nsub\r\n")
+        );
+        assert_eq!(section(doc, "## Second"), Some("## Second\nbody 2\n"));
+        assert_eq!(section("## Only\nline", "## Only"), Some("## Only\nline"));
+        assert_eq!(section(doc, "## Missing"), None);
     }
 
     #[test]

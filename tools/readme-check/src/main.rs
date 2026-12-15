@@ -1,7 +1,9 @@
-//! Checks the profile README and `llms.txt` against their sources: every link
-//! resolves, Ozzit's counts equal those in `functions.csv` at Ozzit's latest
-//! release, the figures quoted from the website still appear there, and
-//! `llms.txt` keeps valid structure, current dates and repository sync.
+//! Checks the profile README, `llms.txt` and `FORKS.md` against their sources:
+//! every link resolves, Ozzit's counts equal those in `functions.csv` at Ozzit's
+//! latest release, the Workpaper Review Gate example matches `record.txt`, the
+//! figures quoted from the website still appear there, `llms.txt` keeps valid
+//! structure, current dates and repository sync, and `FORKS.md` matches live
+//! public forks and open upstream pull requests.
 //!
 //! Run from the repository root, where it reads README.md and llms.txt. Prints
 //! each finding, then a summary.
@@ -18,6 +20,7 @@
 mod check;
 mod demos;
 mod facts;
+mod forks;
 mod html;
 mod issue;
 mod llms;
