@@ -173,8 +173,8 @@ Review these 15 forks under the [retention rule](#retention-rule) before decidin
 
 | Fork | Upstream | Notes |
 | --- | --- | --- |
-| [beancount-tax-demo](https://github.com/ryanduguid/beancount-tax-demo) | [openaccountants/beancount-tax-demo](https://github.com/openaccountants/beancount-tax-demo) | [#3](https://github.com/openaccountants/beancount-tax-demo/pull/3) merged 12 December 2026 |
-| [crypto-tax-demo](https://github.com/ryanduguid/crypto-tax-demo) | [openaccountants/crypto-tax-demo](https://github.com/openaccountants/crypto-tax-demo) | [#3](https://github.com/openaccountants/crypto-tax-demo/pull/3) merged 12 December 2026 |
+| [beancount-tax-demo](https://github.com/ryanduguid/beancount-tax-demo) | [openaccountants/beancount-tax-demo](https://github.com/openaccountants/beancount-tax-demo) | Archived 16 December 2026 after [#3](https://github.com/openaccountants/beancount-tax-demo/pull/3) merged on 12 December |
+| [crypto-tax-demo](https://github.com/ryanduguid/crypto-tax-demo) | [openaccountants/crypto-tax-demo](https://github.com/openaccountants/crypto-tax-demo) | Archived 16 December 2026 after [#3](https://github.com/openaccountants/crypto-tax-demo/pull/3) merged on 12 December |
 | [cursor-plugin](https://github.com/ryanduguid/cursor-plugin) | [openaccountants/cursor-plugin](https://github.com/openaccountants/cursor-plugin) | [#1](https://github.com/openaccountants/cursor-plugin/pull/1) merged 8 December 2026 |
 | [daily-intelligence](https://github.com/ryanduguid/daily-intelligence) | [openaccountants/daily-intelligence](https://github.com/openaccountants/daily-intelligence) | [#2](https://github.com/openaccountants/daily-intelligence/pull/2) merged 8 December 2026 |
 | [deel-contractor-demo](https://github.com/ryanduguid/deel-contractor-demo) | [openaccountants/deel-contractor-demo](https://github.com/openaccountants/deel-contractor-demo) | [#2](https://github.com/openaccountants/deel-contractor-demo/pull/2) merged 8 December 2026 |
