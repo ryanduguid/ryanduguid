@@ -121,21 +121,7 @@ fn parse_inactive_rows(
 }
 
 fn section<'a>(markdown: &'a str, heading: &str) -> Result<&'a str, String> {
-    let mut at = 0;
-    let mut start = None;
-    for raw in markdown.split_inclusive('\n') {
-        let trimmed = raw.trim_end_matches(['\r', '\n']);
-        if let Some(begin) = start {
-            if trimmed.starts_with("## ") || trimmed == "##" {
-                return Ok(&markdown[begin..at]);
-            }
-        } else if trimmed == heading {
-            start = Some(at);
-        }
-        at += raw.len();
-    }
-    start
-        .map(|begin| &markdown[begin..])
+    readme::section(markdown, heading)
         .ok_or_else(|| format!("FORKS.md: missing '{heading}' section"))
 }
 
@@ -291,21 +277,50 @@ fn classify_open_pr(
         .filter(|u| u.starts_with(API_REPOS_PREFIX))
         .ok_or_else(|| format!("{LABEL}: {html_url}: missing pull_request.url"))?;
     let pr = fetch_json_labelled(transport, api_url, LABEL)?;
-    let fork_name = pr["head"]["repo"]["full_name"]
+    classify_pr_source(html_url, &pr, active, upstream)
+}
+
+fn classify_pr_source(
+    html_url: &str,
+    pr: &serde_json::Value,
+    active: &mut BTreeMap<String, BTreeSet<String>>,
+    upstream: &mut BTreeSet<String>,
+) -> Result<(), FetchIssue> {
+    let base_full = pr["base"]["repo"]["full_name"]
         .as_str()
-        .and_then(|full| full.split_once('/'))
-        .filter(|(owner, repo)| owner.eq_ignore_ascii_case(OWNER) && !repo.is_empty())
-        .map(|(_, repo)| repo);
-    match fork_name {
-        Some(fork) => {
-            active
-                .entry(fork.to_owned())
-                .or_default()
-                .insert(html_url.to_owned());
+        .filter(|s| !s.is_empty())
+        .ok_or_else(|| format!("{LABEL}: {html_url}: missing base.repo.full_name"))?;
+    let head_repo = pr
+        .get("head")
+        .and_then(|h| h.get("repo"))
+        .ok_or_else(|| format!("{LABEL}: {html_url}: missing head.repo"))?;
+    if head_repo.is_null() {
+        return Err(format!("{LABEL}: {html_url}: head repository was deleted").into());
+    }
+    let head_full = head_repo["full_name"]
+        .as_str()
+        .filter(|s| !s.is_empty())
+        .ok_or_else(|| format!("{LABEL}: {html_url}: missing head.repo.full_name"))?;
+    let Some((head_owner, head_name)) = head_full.split_once('/') else {
+        return Err(
+            format!("{LABEL}: {html_url}: unexpected head.repo.full_name '{head_full}'").into(),
+        );
+    };
+    if head_owner.eq_ignore_ascii_case(OWNER) {
+        if head_name.is_empty() || !head_name.chars().all(safe_name) {
+            return Err(format!("{LABEL}: {html_url}: unexpected fork name '{head_name}'").into());
         }
-        None => {
-            upstream.insert(html_url.to_owned());
-        }
+        active
+            .entry(head_name.to_owned())
+            .or_default()
+            .insert(html_url.to_owned());
+    } else if head_full.eq_ignore_ascii_case(base_full) {
+        upstream.insert(html_url.to_owned());
+    } else {
+        return Err(format!(
+            "{LABEL}: {html_url}: unexpected source repository '{head_full}' (base '{base_full}')"
+        )
+        .into());
     }
     Ok(())
 }

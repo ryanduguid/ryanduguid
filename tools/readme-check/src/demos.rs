@@ -48,21 +48,7 @@ pub fn line(count: usize, date: &str) -> String {
 /// Extracts the section slice starting at `## Try an accounting task` through
 /// the line before the next `## ` heading.
 fn task_section(markdown: &str) -> Result<&str, String> {
-    let mut at = 0;
-    let mut start = None;
-    for raw in markdown.split_inclusive('\n') {
-        let trimmed = raw.trim_end_matches(['\r', '\n']);
-        if let Some(begin) = start {
-            if trimmed.starts_with("## ") || trimmed == "##" {
-                return Ok(&markdown[begin..at]);
-            }
-        } else if trimmed == TASK_HEADING {
-            start = Some(at);
-        }
-        at += raw.len();
-    }
-    start
-        .map(|begin| &markdown[begin..])
+    readme::section(markdown, TASK_HEADING)
         .ok_or_else(|| format!("demo verification: README.md has no '{TASK_HEADING}' section"))
 }
 

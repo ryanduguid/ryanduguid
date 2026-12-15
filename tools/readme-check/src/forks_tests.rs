@@ -54,11 +54,11 @@ fn matching_net() -> Fake {
         )
         .ok(
             PR_A_API,
-            r#"{"head":{"repo":{"full_name":"ryanduguid/demo"}}}"#,
+            r#"{"head":{"repo":{"full_name":"ryanduguid/demo"}},"base":{"repo":{"full_name":"upstream/demo"}}}"#,
         )
         .ok(
             PR_B_API,
-            r#"{"head":{"repo":{"full_name":"upstream/main"}}}"#,
+            r#"{"head":{"repo":{"full_name":"upstream/main"}},"base":{"repo":{"full_name":"upstream/main"}}}"#,
         )
 }
 
@@ -156,11 +156,11 @@ fn check_rejects_missing_malformed_and_drifted_forks_files() {
         )
         .ok(
             "https://api.github.com/repos/upstream/demo/pulls/2",
-            r#"{"head":{"repo":{"full_name":"ryanduguid/demo"}}}"#,
+            r#"{"head":{"repo":{"full_name":"ryanduguid/demo"}},"base":{"repo":{"full_name":"upstream/demo"}}}"#,
         )
         .ok(
             "https://api.github.com/repos/upstream/main/pulls/10",
-            r#"{"head":{"repo":null}}"#,
+            r#"{"head":{"repo":{"full_name":"upstream/main"}},"base":{"repo":{"full_name":"upstream/main"}}}"#,
         );
     let issues = check(&dir, &mut drifted).unwrap_err();
     let combined = issues
@@ -210,7 +210,7 @@ fn live_state_paginates_repos_and_open_prs() {
     for n in 0..100 {
         net = net.ok(
             &format!("https://api.github.com/repos/o/r/pulls/{n}"),
-            r#"{"head":{"repo":{"full_name":"o/r"}}}"#,
+            r#"{"head":{"repo":{"full_name":"o/r"}},"base":{"repo":{"full_name":"o/r"}}}"#,
         );
     }
     let state = live_state(&mut net).unwrap();
@@ -238,5 +238,43 @@ fn live_state_rejects_incomplete_transient_and_malformed_json() {
         matching_net().ok(&search_url(1), &format!(r#"{{"incomplete_results":false,"items":[{{"html_url":"{PR_A_HTML}","pull_request":{{"url":"https://evil.test/1"}}}}]}}"#)),
     ] {
         assert!(!live_state(&mut bad).unwrap_err().transient);
+    }
+}
+
+#[test]
+fn live_state_rejects_deleted_malformed_and_third_party_pr_heads() {
+    for (body, expected) in [
+        ("{}", "missing base.repo.full_name"),
+        (
+            r#"{"base":{"repo":{"full_name":"upstream/demo"}}}"#,
+            "missing head.repo",
+        ),
+        (
+            r#"{"head":{"repo":null},"base":{"repo":{"full_name":"upstream/demo"}}}"#,
+            "head repository was deleted",
+        ),
+        (
+            r#"{"head":{"repo":{}},"base":{"repo":{"full_name":"upstream/demo"}}}"#,
+            "missing head.repo.full_name",
+        ),
+        (
+            r#"{"head":{"repo":{"full_name":"noslash"}},"base":{"repo":{"full_name":"upstream/demo"}}}"#,
+            "unexpected head.repo.full_name",
+        ),
+        (
+            r#"{"head":{"repo":{"full_name":"ryanduguid/bad!fork"}},"base":{"repo":{"full_name":"upstream/demo"}}}"#,
+            "unexpected fork name",
+        ),
+        (
+            r#"{"head":{"repo":{"full_name":"other/demo"}},"base":{"repo":{"full_name":"upstream/demo"}}}"#,
+            "unexpected source repository",
+        ),
+    ] {
+        let mut net = matching_net().ok(PR_A_API, body);
+        let issue = live_state(&mut net).unwrap_err();
+        assert!(
+            !issue.transient && issue.message.contains(expected),
+            "{issue:?}"
+        );
     }
 }

@@ -160,7 +160,9 @@ fn mock_open_pr(net: Fake, items: &mut Vec<String>, html_url: &str, head_repo: &
     ));
     net.ok(
         &api_url,
-        &format!(r#"{{"head":{{"repo":{{"full_name":"{head_repo}"}}}}}}"#),
+        &format!(
+            r#"{{"head":{{"repo":{{"full_name":"{head_repo}"}}}},"base":{{"repo":{{"full_name":"{repo}"}}}}}}"#
+        ),
     )
 }
 
