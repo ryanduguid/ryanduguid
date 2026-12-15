@@ -58,6 +58,10 @@ jobs:
           persist-credentials: false
       - name: Install the pinned Rust toolchain
         run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: tools/readme-check
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       # Pull requests only: a scheduled run must reach the checker and the issue
       # even when a README edit on main breaks the offline real-README test.
       - name: Format, lint and test the checker
@@ -81,7 +85,7 @@ jobs:
           echo "$RUNNER_TEMP/cargo-deny-bin" >> "$GITHUB_PATH"
       - name: Check dependency policy
         if: ${{ github.event_name == 'pull_request' }}
-        run: cargo deny --locked --config "$GITHUB_WORKSPACE/deny.toml" check licenses sources
+        run: cargo deny --locked --config "$GITHUB_WORKSPACE/deny.toml" check advisories licenses sources
       # Release throughout, so the build below reuses the test build's dependencies.
       - name: Build the checker
         run: cargo build --locked --release
