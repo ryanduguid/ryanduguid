@@ -52,9 +52,9 @@ Verified automated tests: 14,404 passing across all 7 flagship repositories (ver
 
 <!-- recent-releases:start -->
 
-- **release-policy** [v0.15.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.15.0), 16 December 2026
+- **australian-accounting** [aus-accounting-mcp/v0.15.1](https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1), 16 December 2026
+- **release-policy** [v0.15.1](https://github.com/ryanduguid/release-policy/releases/tag/v0.15.1), 16 December 2026
 - **australian-accounting-skills** [v0.13.0](https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.13.0), 14 December 2026
-- **accounting-review-pipeline** [accounting-excel-toolkit/v1.0.3](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/accounting-excel-toolkit/v1.0.3), 14 December 2026
 
 <!-- recent-releases:end -->
 
