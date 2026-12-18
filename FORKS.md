@@ -23,7 +23,7 @@ The other 10 open pull requests came from branches in the upstream repository.
 
 | Upstream | Open contributions |
 | --- | --- |
-| [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#3224](https://github.com/openaccountants/openaccountants/pull/3224); [#3219](https://github.com/openaccountants/openaccountants/pull/3219); [#3208](https://github.com/openaccountants/openaccountants/pull/3208); [#3206](https://github.com/openaccountants/openaccountants/pull/3206); [#3203](https://github.com/openaccountants/openaccountants/pull/3203); [#3202](https://github.com/openaccountants/openaccountants/pull/3202); [#3201](https://github.com/openaccountants/openaccountants/pull/3201); [#3196](https://github.com/openaccountants/openaccountants/pull/3196); [#3191](https://github.com/openaccountants/openaccountants/pull/3191); [#3190](https://github.com/openaccountants/openaccountants/pull/3190) |
+| [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#3220](https://github.com/openaccountants/openaccountants/pull/3220); [#3219](https://github.com/openaccountants/openaccountants/pull/3219); [#3208](https://github.com/openaccountants/openaccountants/pull/3208); [#3206](https://github.com/openaccountants/openaccountants/pull/3206); [#3203](https://github.com/openaccountants/openaccountants/pull/3203); [#3202](https://github.com/openaccountants/openaccountants/pull/3202); [#3201](https://github.com/openaccountants/openaccountants/pull/3201); [#3196](https://github.com/openaccountants/openaccountants/pull/3196); [#3191](https://github.com/openaccountants/openaccountants/pull/3191); [#3190](https://github.com/openaccountants/openaccountants/pull/3190) |
 
 ## Recent contributions no longer open
 
