@@ -52,9 +52,9 @@ Verified automated tests: 14,404 passing across all 7 flagship repositories (ver
 
 <!-- recent-releases:start -->
 
-- **australian-accounting** [aus-accounting-mcp/v0.15.1](https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.1), 16 December 2026
-- **release-policy** [v0.15.1](https://github.com/ryanduguid/release-policy/releases/tag/v0.15.1), 16 December 2026
-- **australian-accounting-skills** [v0.13.0](https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.13.0), 14 December 2026
+- **PaulGoodman** [v0.14.0](https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.14.0), 18 December 2026
+- **aasb-corpus** [v0.2.1](https://github.com/ryanduguid/aasb-corpus/releases/tag/v0.2.1), 18 December 2026
+- **OzFPA** [v0.13.0](https://github.com/ryanduguid/OzFPA/releases/tag/v0.13.0), 18 December 2026
 
 <!-- recent-releases:end -->
 
