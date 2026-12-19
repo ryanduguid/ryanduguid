@@ -52,9 +52,9 @@ Verified automated tests: 14,404 passing across all 7 flagship repositories (ver
 
 <!-- recent-releases:start -->
 
+- **release-policy** [v0.16.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.16.0), 19 December 2026
+- **australian-accounting** [payg-withholding-npm/v0.1.2](https://github.com/ryanduguid/australian-accounting/releases/tag/payg-withholding-npm/v0.1.2), 19 December 2026
 - **DrDebits** [v0.11.0](https://github.com/ryanduguid/DrDebits/releases/tag/v0.11.0), 19 December 2026
-- **OzFPA** [v0.14.0](https://github.com/ryanduguid/OzFPA/releases/tag/v0.14.0), 19 December 2026
-- **release-policy** [v0.15.2](https://github.com/ryanduguid/release-policy/releases/tag/v0.15.2), 19 December 2026
 
 <!-- recent-releases:end -->
 
