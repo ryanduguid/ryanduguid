@@ -1,12 +1,12 @@
 # Contribution forks
 
-This account had 21 public contribution forks and 17 open upstream pull requests on 16 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
+This account had 22 public contribution forks and 17 open upstream pull requests on 20 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
 
 The open tables show where each contribution started. [Recent contributions no longer open](#recent-contributions-no-longer-open) records the outcome and links to the upstream pull request.
 
 ## Active forks
 
-Six forks held 7 open upstream pull requests. The [other 15 forks](#forks-with-no-open-contribution) had none.
+Six forks held 7 open upstream pull requests. The [other 16 forks](#forks-with-no-open-contribution) had none.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
@@ -125,6 +125,7 @@ Pull requests merged or closed since 13 September 2026:
 - Riskfolio-Lib: [#273](https://github.com/dcajasn/Riskfolio-Lib/pull/273) merged 31 October 2026.
 - rust-decimal: [#863](https://github.com/paupino/rust-decimal/pull/863) merged 19 October 2026; [#864](https://github.com/paupino/rust-decimal/pull/864) merged 6 October 2026.
 - rustledger: [#2814](https://github.com/rustledger/rustledger/pull/2814) merged 31 October 2026; [#2659](https://github.com/rustledger/rustledger/pull/2659) merged 21 October 2026; [#2547](https://github.com/rustledger/rustledger/pull/2547) closed 13 October 2026.
+- rustyard: [#274](https://github.com/rustyardorg/rustyard/pull/274) merged 19 December 2026; [#273](https://github.com/rustyardorg/rustyard/pull/273) merged 19 December 2026.
 - schwifty: [#346](https://github.com/mdomke/schwifty/pull/346) merged 30 October 2026; [#325](https://github.com/mdomke/schwifty/pull/325) merged 20 October 2026; [#317](https://github.com/mdomke/schwifty/pull/317) merged 5 October 2026.
 - shopify-salestax-demo: [#3](https://github.com/openaccountants/shopify-salestax-demo/pull/3) merged 8 December 2026; [#2](https://github.com/openaccountants/shopify-salestax-demo/pull/2) closed 22 October 2026.
 - skills: [#1958](https://github.com/anthropics/skills/pull/1958) closed 22 October 2026.
@@ -169,7 +170,7 @@ On 16 December 2026, 14 issues opened from this account remained open in other o
 
 ## Forks with no open contribution
 
-Review these 15 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
+Review these 16 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
 
 | Fork | Upstream | Notes |
 | --- | --- | --- |
@@ -185,6 +186,7 @@ Review these 15 forks under the [retention rule](#retention-rule) before decidin
 | [openaccountants](https://github.com/ryanduguid/openaccountants) | [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#2205](https://github.com/openaccountants/openaccountants/pull/2205) merged 2 December 2026; 10 open pull requests come from upstream branches |
 | [quickbooks-tax-demo](https://github.com/ryanduguid/quickbooks-tax-demo) | [openaccountants/quickbooks-tax-demo](https://github.com/openaccountants/quickbooks-tax-demo) | [#2](https://github.com/openaccountants/quickbooks-tax-demo/pull/2) merged 8 December 2026 |
 | [ramp-expense-demo](https://github.com/ryanduguid/ramp-expense-demo) | [openaccountants/ramp-expense-demo](https://github.com/openaccountants/ramp-expense-demo) | [#2](https://github.com/openaccountants/ramp-expense-demo/pull/2) merged 8 December 2026 |
+| [rustyard](https://github.com/ryanduguid/rustyard) | [rustyardorg/rustyard](https://github.com/rustyardorg/rustyard) | [#274](https://github.com/rustyardorg/rustyard/pull/274) merged 19 December 2026; [#273](https://github.com/rustyardorg/rustyard/pull/273) merged 19 December 2026 |
 | [shopify-salestax-demo](https://github.com/ryanduguid/shopify-salestax-demo) | [openaccountants/shopify-salestax-demo](https://github.com/openaccountants/shopify-salestax-demo) | [#3](https://github.com/openaccountants/shopify-salestax-demo/pull/3) merged 8 December 2026 |
 | [stripe-vat-demo](https://github.com/ryanduguid/stripe-vat-demo) | [openaccountants/stripe-vat-demo](https://github.com/openaccountants/stripe-vat-demo) | [#2](https://github.com/openaccountants/stripe-vat-demo/pull/2) merged 8 December 2026 |
 | [tax-doc-classifier-au](https://github.com/ryanduguid/tax-doc-classifier-au) | [kyotofin/tax-doc-classifier](https://github.com/kyotofin/tax-doc-classifier) | Archived Australian pilot; [#6](https://github.com/kyotofin/tax-doc-classifier/pull/6) and [#5](https://github.com/kyotofin/tax-doc-classifier/pull/5) closed 2 November 2026 |
