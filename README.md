@@ -52,7 +52,7 @@ Verified automated tests: 14,404 passing across all 7 flagship repositories (ver
 
 <!-- recent-releases:start -->
 
-- **accounting-review-pipeline** [xero-trial-balance-export/v1.0.1](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v1.0.1), 20 December 2026
+- **accounting-review-pipeline** [monthly-close-control-plane/v1.7.1](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1), 21 December 2026
 - **release-policy** [v0.17.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.17.0), 20 December 2026
 - **OzFPA** [v0.16.0](https://github.com/ryanduguid/OzFPA/releases/tag/v0.16.0), 20 December 2026
 
