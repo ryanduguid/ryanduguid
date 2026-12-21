@@ -1,47 +1,47 @@
 {
-  "verified_date": "14 December 2026",
+  "verified_date": "21 December 2026",
   "repositories": [
     {
       "name": "australian-accounting",
-      "tests": 7022,
-      "commit": "db228197",
-      "workflow_run": "https://github.com/ryanduguid/australian-accounting/actions/runs/49278041066"
+      "tests": 7185,
+      "commit": "0b1bf882",
+      "workflow_run": "https://github.com/ryanduguid/australian-accounting/actions/runs/50740502032"
     },
     {
       "name": "australian-accounting-skills",
-      "tests": 1162,
-      "commit": "7c16676a",
-      "workflow_run": "https://github.com/ryanduguid/australian-accounting-skills/actions/runs/49223369809"
+      "tests": 1190,
+      "commit": "5d625a67",
+      "workflow_run": "https://github.com/ryanduguid/australian-accounting-skills/actions/runs/50719180972"
     },
     {
       "name": "Ozzit",
-      "tests": 1210,
-      "commit": "8667b175",
-      "workflow_run": "https://github.com/ryanduguid/Ozzit/actions/runs/49255024633"
+      "tests": 1215,
+      "commit": "c7997ae0",
+      "workflow_run": "https://github.com/ryanduguid/Ozzit/actions/runs/50688747388"
     },
     {
       "name": "accounting-review-pipeline",
-      "tests": 2646,
-      "commit": "9c014ce8",
-      "workflow_run": "https://github.com/ryanduguid/accounting-review-pipeline/actions/runs/49224131316"
+      "tests": 2612,
+      "commit": "20fc81ab",
+      "workflow_run": "https://github.com/ryanduguid/accounting-review-pipeline/actions/runs/50739698867"
     },
     {
       "name": "DrDebits",
-      "tests": 723,
-      "commit": "f0c7ed1b",
-      "workflow_run": "https://github.com/ryanduguid/DrDebits/actions/runs/49287683891"
+      "tests": 738,
+      "commit": "e5c4ec3a",
+      "workflow_run": "https://github.com/ryanduguid/DrDebits/actions/runs/50715374446"
     },
     {
       "name": "PaulGoodman",
-      "tests": 1499,
-      "commit": "b9e638dc",
-      "workflow_run": "https://github.com/ryanduguid/PaulGoodman/actions/runs/49119382367"
+      "tests": 1539,
+      "commit": "28b1e3d7",
+      "workflow_run": "https://github.com/ryanduguid/PaulGoodman/actions/runs/50711706304"
     },
     {
       "name": "aasb-corpus",
-      "tests": 142,
-      "commit": "aedfac31",
-      "workflow_run": "https://github.com/ryanduguid/aasb-corpus/actions/runs/49093327765"
+      "tests": 153,
+      "commit": "af3b9b39",
+      "workflow_run": "https://github.com/ryanduguid/aasb-corpus/actions/runs/50711391139"
     }
   ]
 }

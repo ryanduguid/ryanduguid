@@ -44,7 +44,7 @@ Skills are instructions an agent follows. MCP runs the calculations and review c
 
 <!-- verified-tests:start -->
 
-Verified automated tests: 14,404 passing across all 7 flagship repositories (verified 14 December 2026 against their latest `main` CI runs; [source counts](https://github.com/ryanduguid/ryanduguid/blob/main/tools/readme-check/verified-tests.json)).
+Verified automated tests: 14,632 passing across all 7 flagship repositories (verified 21 December 2026 against their latest `main` CI runs; [source counts](https://github.com/ryanduguid/ryanduguid/blob/main/tools/readme-check/verified-tests.json)).
 
 <!-- verified-tests:end -->
 
