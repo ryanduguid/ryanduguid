@@ -44,7 +44,7 @@ Skills are instructions an agent follows. MCP runs the calculations and review c
 
 <!-- verified-tests:start -->
 
-Verified automated tests: 14,632 passing across all 7 flagship repositories (verified 21 December 2026 against their latest `main` CI runs; [source counts](https://github.com/ryanduguid/ryanduguid/blob/main/tools/readme-check/verified-tests.json)).
+Verified automated tests: 14,701 passing across all 7 flagship repositories (verified 22 December 2026 against their latest `main` CI runs; [source counts](https://github.com/ryanduguid/ryanduguid/blob/main/tools/readme-check/verified-tests.json)).
 
 <!-- verified-tests:end -->
 
@@ -52,9 +52,9 @@ Verified automated tests: 14,632 passing across all 7 flagship repositories (ver
 
 <!-- recent-releases:start -->
 
-- **accounting-review-pipeline** [monthly-close-control-plane/v1.7.1](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.1), 21 December 2026
-- **release-policy** [v0.17.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.17.0), 20 December 2026
-- **OzFPA** [v0.16.0](https://github.com/ryanduguid/OzFPA/releases/tag/v0.16.0), 20 December 2026
+- **aasb-corpus** [v0.3.0](https://github.com/ryanduguid/aasb-corpus/releases/tag/v0.3.0), 22 December 2026
+- **OzFPA** [v0.18.0](https://github.com/ryanduguid/OzFPA/releases/tag/v0.18.0), 22 December 2026
+- **accounting-review-pipeline** [monthly-close-control-plane/v1.7.2](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.7.2), 22 December 2026
 
 <!-- recent-releases:end -->
 
