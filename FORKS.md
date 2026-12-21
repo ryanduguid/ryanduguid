@@ -1,12 +1,12 @@
 # Contribution forks
 
-This account had 22 public contribution forks and 17 open upstream pull requests on 20 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
+This account had 24 public contribution forks and 18 open upstream pull requests on 21 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
 
 The open tables show where each contribution started. [Recent contributions no longer open](#recent-contributions-no-longer-open) records the outcome and links to the upstream pull request.
 
 ## Active forks
 
-Six forks held 7 open upstream pull requests. The [other 16 forks](#forks-with-no-open-contribution) had none.
+Seven forks held 8 open upstream pull requests. The [other 17 forks](#forks-with-no-open-contribution) had none.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ Six forks held 7 open upstream pull requests. The [other 16 forks](#forks-with-n
 | [account-invoicing](https://github.com/ryanduguid/account-invoicing) | [OCA/account-invoicing](https://github.com/OCA/account-invoicing) | [#2503](https://github.com/OCA/account-invoicing/pull/2503) |
 | [awesome-ai-in-finance](https://github.com/ryanduguid/awesome-ai-in-finance) | [georgezouq/awesome-ai-in-finance](https://github.com/georgezouq/awesome-ai-in-finance) | [#448](https://github.com/georgezouq/awesome-ai-in-finance/pull/448) |
 | [bank-statement-import](https://github.com/ryanduguid/bank-statement-import) | [OCA/bank-statement-import](https://github.com/OCA/bank-statement-import) | [#1073](https://github.com/OCA/bank-statement-import/pull/1073); [#1022](https://github.com/OCA/bank-statement-import/pull/1022) |
+| [hermes-agent](https://github.com/ryanduguid/hermes-agent) | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | [#173981](https://github.com/NousResearch/hermes-agent/pull/173981) |
 | [marketplace](https://github.com/ryanduguid/marketplace) | [openaccountants/marketplace](https://github.com/openaccountants/marketplace) | [#1](https://github.com/openaccountants/marketplace/pull/1) |
 | [moneymanagerex](https://github.com/ryanduguid/moneymanagerex) | [moneymanagerex/moneymanagerex](https://github.com/moneymanagerex/moneymanagerex) | [#8642](https://github.com/moneymanagerex/moneymanagerex/pull/8642) |
 
@@ -170,10 +171,11 @@ On 16 December 2026, 14 issues opened from this account remained open in other o
 
 ## Forks with no open contribution
 
-Review these 16 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
+Review these 17 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
 
 | Fork | Upstream | Notes |
 | --- | --- | --- |
+| [Arke](https://github.com/ryanduguid/Arke) | [Koimsurai/Arke](https://github.com/Koimsurai/Arke) | Forked 21 December 2026; no open upstream pull request |
 | [beancount-tax-demo](https://github.com/ryanduguid/beancount-tax-demo) | [openaccountants/beancount-tax-demo](https://github.com/openaccountants/beancount-tax-demo) | Archived 16 December 2026 after [#3](https://github.com/openaccountants/beancount-tax-demo/pull/3) merged on 12 December |
 | [crypto-tax-demo](https://github.com/ryanduguid/crypto-tax-demo) | [openaccountants/crypto-tax-demo](https://github.com/openaccountants/crypto-tax-demo) | Archived 16 December 2026 after [#3](https://github.com/openaccountants/crypto-tax-demo/pull/3) merged on 12 December |
 | [cursor-plugin](https://github.com/ryanduguid/cursor-plugin) | [openaccountants/cursor-plugin](https://github.com/openaccountants/cursor-plugin) | [#1](https://github.com/openaccountants/cursor-plugin/pull/1) merged 8 December 2026 |
