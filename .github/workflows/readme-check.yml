@@ -30,6 +30,7 @@ on:
       - FORKS.md
       - deny.toml
       - tools/readme-check/**
+      - .github/mutation-score/**
       - .github/workflows/readme-check.yml
   workflow_dispatch:
 
