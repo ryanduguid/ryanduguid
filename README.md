@@ -15,22 +15,23 @@
 
 </div>
 
-I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisional Member of Chartered Accountants Australia and New Zealand. I build open source Australian tax calculators, Xero workpaper checks and Excel tools that show their workings: browser calculators, 12 ATO rate tables, 7,430 depreciation effective lives, 199 native Excel LAMBDA functions, 130 behaviour-tested accounting skills, month-end review controls and a local MCP server. The public examples use fictional data.
+I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisional Member of Chartered Accountants Australia and New Zealand. I build open source Australian tax calculators, Xero workpaper checks and Excel tools that show their workings: browser calculators, 12 ATO rate tables, 7,430 depreciation effective lives, 199 native Excel LAMBDA functions, 130 accounting skills for AI assistants, month-end review controls and a local MCP server. The public examples use fictional data.
 
-## Start here: check a BAS workpaper pack
+## Start here
+
+- **Calculate with nothing to install:** run the [business and individual tax calculators](https://duguid.com.au/tools/business-calculators/) in your browser, with WebMCP support and primary sources visible. Or open [Ozzit](https://github.com/ryanduguid/Ozzit) in Microsoft 365 or Excel 2024 or later: 199 native Excel LAMBDA functions plus 7 help tables, with a [worked GST example](https://duguid.com.au/tools/ozzit/#worked-example).
+- **Give your AI assistant accounting skills:** the skills pack's [first run](https://github.com/ryanduguid/australian-accounting-skills#first-run) has Claude Code or Codex prepare a fictional BAS workpaper and tie net GST to the GST control account, leaving reviewer sign-off blank. Most test cards have [no confirmed result yet](https://github.com/ryanduguid/australian-accounting-skills#validation-record).
+- **Connect your AI assistant to local calculators:** [Aus Accounting MCP](https://github.com/ryanduguid/australian-accounting#use-aus-accounting-mcp) runs on your machine and lets your assistant run calculations and review checks, such as a Division 7A loan review.
+
+Skills are instructions an agent follows; MCP runs the calculations. Neither replaces the reviewer. More tools are on the [tools page](https://duguid.com.au/tools/).
+
+## Check a BAS workpaper pack
 
 The [worked BAS example](https://duguid.com.au/tools/workpaper-review-gate/#worked-example) checks 2 fictional packs with Workpaper Review Gate v1.3.2. The incomplete pack returns `NOT_READY` with 3 findings. The corrected pack returns `READY` with no findings. Two controls did not run because the pack omitted the PAYG withholding control account and prior findings. A reviewer still decides whether to sign off.
 
 READY means no configured check tripped on the files present, so the pack can go to a reviewer. It is not approval and not lodgement.
 
-[See the findings](https://duguid.com.au/tools/workpaper-review-gate/#worked-example) · [Reproduce v1.3.2](https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.3.2/packages/review-ready-gate/examples/README.md) · [Star Accounting Review Pipeline](https://github.com/ryanduguid/accounting-review-pipeline)
-
-## Pick a path
-
-- **Install the local MCP:** [Aus Accounting MCP](https://github.com/ryanduguid/australian-accounting#use-aus-accounting-mcp) is a server on your machine that your AI assistant calls to run calculations and review checks, such as a Division 7A loan review, on figures you supply.
-- **Try the BAS preparation skill:** the [first run](https://github.com/ryanduguid/australian-accounting-skills#first-run) has Claude Code or Codex prepare a fictional BAS workpaper and tie net GST to the GST control account, leaving reviewer sign-off blank.
-
-Skills are instructions an agent follows. MCP runs the calculations and review checks. The Gate checks that a pack's evidence is present and consistent. None of them replaces the reviewer.
+[Reproduce v1.3.2](https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.3.2/packages/review-ready-gate/examples/README.md) · [Star Accounting Review Pipeline](https://github.com/ryanduguid/accounting-review-pipeline)
 
 ## Flagship tools by domain
 
@@ -61,11 +62,7 @@ Verified automated tests: 14,701 passing across all 7 flagship repositories (ver
 ## Try an accounting task
 
 - **Review a month-end close:** [Monthly Close Controls](https://duguid.com.au/tools/monthly-close-controls/#worked-example), part of the [Accounting Review Pipeline](https://github.com/ryanduguid/accounting-review-pipeline).
-- **Run Australian calculators:** [business and individual tax calculators](https://duguid.com.au/tools/business-calculators/) in your browser, with WebMCP support and primary sources visible.
 - **Explain profit and cash differences:** a [fictional Newcastle cash-flow case](https://duguid.com.au/examples/profit-vs-cash-flow/), with its source in [OzFPA](https://github.com/ryanduguid/OzFPA).
-- **Calculate in Excel:** [Ozzit](https://github.com/ryanduguid/Ozzit) has 199 native Excel LAMBDA functions plus 7 help tables, with a [worked GST example](https://duguid.com.au/tools/ozzit/#worked-example).
-
-More tools are on the [tools page](https://duguid.com.au/tools/).
 
 <details>
 <summary>Upstream integration demos</summary>
