@@ -22,7 +22,9 @@ updates:
       # so re-pin by hand instead.
       - dependency-name: "ryanduguid/release-policy/.github/workflows/*"
   - package-ecosystem: cargo
-    directory: /tools/readme-check
+    directories:
+      - /tools/readme-check
+      - /.github/mutation-score
     schedule:
       interval: weekly
     cooldown:
