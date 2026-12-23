@@ -1,12 +1,12 @@
 # Contribution forks
 
-This account had 24 public contribution forks and 18 open upstream pull requests on 21 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
+This account had 23 public contribution forks and 18 open upstream pull requests on 24 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
 
 The open tables show where each contribution started. [Recent contributions no longer open](#recent-contributions-no-longer-open) records the outcome and links to the upstream pull request.
 
 ## Active forks
 
-Seven forks held 8 open upstream pull requests. The [other 17 forks](#forks-with-no-open-contribution) had none.
+Seven forks held 8 open upstream pull requests. The [other 16 forks](#forks-with-no-open-contribution) had none.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
@@ -171,14 +171,13 @@ On 16 December 2026, 14 issues opened from this account remained open in other o
 
 ## Forks with no open contribution
 
-Review these 17 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
+Review these 16 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
 
 | Fork | Upstream | Notes |
 | --- | --- | --- |
 | [Arke](https://github.com/ryanduguid/Arke) | [Koimsurai/Arke](https://github.com/Koimsurai/Arke) | Forked 21 December 2026; no open upstream pull request |
 | [beancount-tax-demo](https://github.com/ryanduguid/beancount-tax-demo) | [openaccountants/beancount-tax-demo](https://github.com/openaccountants/beancount-tax-demo) | Archived 16 December 2026 after [#3](https://github.com/openaccountants/beancount-tax-demo/pull/3) merged on 12 December |
 | [crypto-tax-demo](https://github.com/ryanduguid/crypto-tax-demo) | [openaccountants/crypto-tax-demo](https://github.com/openaccountants/crypto-tax-demo) | Archived 16 December 2026 after [#3](https://github.com/openaccountants/crypto-tax-demo/pull/3) merged on 12 December |
-| [cursor-plugin](https://github.com/ryanduguid/cursor-plugin) | [openaccountants/cursor-plugin](https://github.com/openaccountants/cursor-plugin) | [#1](https://github.com/openaccountants/cursor-plugin/pull/1) merged 8 December 2026 |
 | [daily-intelligence](https://github.com/ryanduguid/daily-intelligence) | [openaccountants/daily-intelligence](https://github.com/openaccountants/daily-intelligence) | [#2](https://github.com/openaccountants/daily-intelligence/pull/2) merged 8 December 2026 |
 | [deel-contractor-demo](https://github.com/ryanduguid/deel-contractor-demo) | [openaccountants/deel-contractor-demo](https://github.com/openaccountants/deel-contractor-demo) | [#2](https://github.com/openaccountants/deel-contractor-demo/pull/2) merged 8 December 2026 |
 | [finch-payroll-demo](https://github.com/ryanduguid/finch-payroll-demo) | [openaccountants/finch-payroll-demo](https://github.com/openaccountants/finch-payroll-demo) | [#2](https://github.com/openaccountants/finch-payroll-demo/pull/2) merged 8 December 2026 |
