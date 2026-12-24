@@ -27,6 +27,16 @@ fn profile_badges_link_to_their_sources() {
         .filter(|line| line.contains("[![Profile checks]"))
         .collect();
     assert_eq!(rows, [expected]);
+    let report = include_str!("../../../.github/mutation-score/report.md");
+    assert_eq!(
+        report.lines().next(),
+        Some("# Mutation score (README parsing)")
+    );
+}
+
+#[test]
+fn flagship_release_badges_link_to_latest_releases() {
+    let readme = include_str!("../../../README.md");
     let releases: Vec<_> = readme
         .split("latest release](")
         .skip(1)
@@ -49,11 +59,6 @@ fn profile_badges_link_to_their_sources() {
             "https://github.com/ryanduguid/PaulGoodman/releases/latest",
             "https://github.com/ryanduguid/aasb-corpus/releases/latest",
         ]
-    );
-    let report = include_str!("../../../.github/mutation-score/report.md");
-    assert_eq!(
-        report.lines().next(),
-        Some("# Mutation score (README parsing)")
     );
 }
 
