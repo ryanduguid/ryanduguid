@@ -27,11 +27,11 @@ Skills are instructions an agent follows; MCP runs the calculations. Neither rep
 
 ## Check a BAS workpaper pack
 
-The [worked BAS example](https://duguid.com.au/tools/workpaper-review-gate/#worked-example) checks 2 fictional packs with Workpaper Review Gate v1.4.2. The incomplete pack returns `NOT_READY` with 3 findings. The corrected pack returns `READY` with no findings. Two controls did not run because the pack omitted the PAYG withholding control account and prior findings. A reviewer still decides whether to sign off.
+The [worked BAS example](https://duguid.com.au/tools/workpaper-review-gate/#worked-example) checks 2 fictional packs with Workpaper Review Gate v1.5.0. The incomplete pack returns `NOT_READY` with 3 findings. The corrected pack returns `READY` with no findings. Two controls did not run because the pack omitted the PAYG withholding control account and prior findings. A reviewer still decides whether to sign off.
 
 READY means no configured check tripped on the files present, so the pack can go to a reviewer. It is not approval and not lodgement.
 
-[Reproduce v1.4.2](https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.4.2/packages/review-ready-gate/examples/README.md) · [Star Accounting Review Pipeline](https://github.com/ryanduguid/accounting-review-pipeline)
+[Reproduce v1.5.0](https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.5.0/packages/review-ready-gate/examples/README.md) · [Star Accounting Review Pipeline](https://github.com/ryanduguid/accounting-review-pipeline)
 
 ## Flagship tools by domain
 
@@ -53,8 +53,8 @@ Verified automated tests: 14,701 passing across all 7 flagship repositories (ver
 
 <!-- recent-releases:start -->
 
-- **australian-accounting** [gst-review/v1.3.0](https://github.com/ryanduguid/australian-accounting/releases/tag/gst-review/v1.3.0), 25 December 2026
-- **accounting-review-pipeline** [monthly-close-control-plane/v2.0.0](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.0.0), 25 December 2026
+- **accounting-review-pipeline** [monthly-close-control-plane/v2.1.0](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.1.0), 25 December 2026
+- **australian-accounting** [aus-accounting-mcp/v1.0.1](https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1), 25 December 2026
 - **PaulGoodman** [v0.17.0](https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.17.0), 25 December 2026
 
 <!-- recent-releases:end -->
@@ -71,7 +71,7 @@ See the [contribution history](https://github.com/ryanduguid/ryanduguid/blob/mai
 
 <!-- demo-verified:start -->
 
-Demo repositories verified against live default branches (10 repositories, latest commit 10 December 2026).
+Demo repositories verified against live default branches (10 repositories, latest commit 25 December 2026).
 
 <!-- demo-verified:end -->
 
