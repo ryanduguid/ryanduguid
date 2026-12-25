@@ -15,13 +15,13 @@
 
 </div>
 
-I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisional Member of Chartered Accountants Australia and New Zealand. I build open source Australian tax calculators, Xero workpaper checks and Excel tools that show their workings: browser calculators, 12 ATO rate tables, 7,430 depreciation effective lives, 199 native Excel LAMBDA functions, 130 accounting skills for AI assistants, month-end review controls and a local MCP server. The public examples use fictional data.
+I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisional Member of Chartered Accountants Australia and New Zealand. I build open source Australian tax calculators, Xero workpaper checks and Excel tools that show their workings: browser calculators, 12 ATO rate tables, 7,430 depreciation effective lives, 199 native Excel LAMBDA functions, 130 accounting skills for AI assistants, month-end review controls and MCP servers (hosted and local). The public examples use fictional data.
 
 ## Start here
 
 - **Calculate with nothing to install:** run the [business and individual tax calculators](https://duguid.com.au/tools/business-calculators/) in your browser, with WebMCP support and primary sources visible. Or open [Ozzit](https://github.com/ryanduguid/Ozzit) in Microsoft 365 or Excel 2024 or later: 199 native Excel LAMBDA functions plus 7 help tables, with a [worked GST example](https://duguid.com.au/tools/ozzit/#worked-example).
 - **Give your AI assistant accounting skills:** the skills pack's [first run](https://github.com/ryanduguid/australian-accounting-skills#first-run) has Claude Code or Codex prepare a fictional BAS workpaper and tie net GST to the GST control account, leaving reviewer sign-off blank. Most test cards have [no confirmed result yet](https://github.com/ryanduguid/australian-accounting-skills#validation-record).
-- **Connect your AI assistant to local calculators:** [Aus Accounting MCP](https://github.com/ryanduguid/australian-accounting#use-aus-accounting-mcp) runs on your machine and lets your assistant run calculations and review checks, such as a Division 7A loan review.
+- **Connect your AI assistant to calculators:** try the [hosted MCP connector](https://duguid.com.au/works-with/claude/#quickstart) for public or fictional checks with nothing to install, or run [Aus Accounting MCP](https://github.com/ryanduguid/australian-accounting#use-aus-accounting-mcp) locally on your machine (prebuilt executables on GitHub Releases or via [homebrew-tap](https://github.com/ryanduguid/homebrew-tap)) for calculations and review checks such as a Division 7A loan review.
 
 Skills are instructions an agent follows; MCP runs the calculations. Neither replaces the reviewer. More tools are on the [tools page](https://duguid.com.au/tools/).
 
