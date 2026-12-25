@@ -1,12 +1,12 @@
 # Contribution forks
 
-This account had 28 public contribution forks and 37 open upstream pull requests on 25 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
+This account had 28 public contribution forks and 36 open upstream pull requests on 25 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
 
 The open tables show where each contribution started. [Recent contributions no longer open](#recent-contributions-no-longer-open) records the outcome and links to the upstream pull request.
 
 ## Active forks
 
-Thirteen forks held 27 open upstream pull requests. The [other 15 forks](#forks-with-no-open-contribution) had none.
+Thirteen forks held 26 open upstream pull requests. The [other 15 forks](#forks-with-no-open-contribution) had none.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Thirteen forks held 27 open upstream pull requests. The [other 15 forks](#forks-
 | [bank-statement-import](https://github.com/ryanduguid/bank-statement-import) | [OCA/bank-statement-import](https://github.com/OCA/bank-statement-import) | [#1073](https://github.com/OCA/bank-statement-import/pull/1073); [#1022](https://github.com/OCA/bank-statement-import/pull/1022) |
 | [beancount](https://github.com/ryanduguid/beancount) | [beancount/beancount](https://github.com/beancount/beancount) | [#1092](https://github.com/beancount/beancount/pull/1092) |
 | [codeburn](https://github.com/ryanduguid/codeburn) | [getagentseal/codeburn](https://github.com/getagentseal/codeburn) | [#2147](https://github.com/getagentseal/codeburn/pull/2147) |
-| [hermes-agent](https://github.com/ryanduguid/hermes-agent) | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | [#175810](https://github.com/NousResearch/hermes-agent/pull/175810); [#175763](https://github.com/NousResearch/hermes-agent/pull/175763); [#173981](https://github.com/NousResearch/hermes-agent/pull/173981) |
+| [hermes-agent](https://github.com/ryanduguid/hermes-agent) | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | [#175810](https://github.com/NousResearch/hermes-agent/pull/175810); [#175763](https://github.com/NousResearch/hermes-agent/pull/175763) |
 | [marketplace](https://github.com/ryanduguid/marketplace) | [openaccountants/marketplace](https://github.com/openaccountants/marketplace) | [#1](https://github.com/openaccountants/marketplace/pull/1) |
 | [moneymanagerex](https://github.com/ryanduguid/moneymanagerex) | [moneymanagerex/moneymanagerex](https://github.com/moneymanagerex/moneymanagerex) | [#8700](https://github.com/moneymanagerex/moneymanagerex/pull/8700); [#8699](https://github.com/moneymanagerex/moneymanagerex/pull/8699); [#8698](https://github.com/moneymanagerex/moneymanagerex/pull/8698); [#8642](https://github.com/moneymanagerex/moneymanagerex/pull/8642) |
 | [openaccountants](https://github.com/ryanduguid/openaccountants) | [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#3307](https://github.com/openaccountants/openaccountants/pull/3307); [#3306](https://github.com/openaccountants/openaccountants/pull/3306) |
@@ -85,6 +85,7 @@ Pull requests merged or closed since 13 September 2026:
 - gnucash: [#2344](https://github.com/Gnucash/gnucash/pull/2344) merged 10 November 2026; [#2342](https://github.com/Gnucash/gnucash/pull/2342) merged 3 November 2026; [#2343](https://github.com/Gnucash/gnucash/pull/2343) merged 3 November 2026; [#2337](https://github.com/Gnucash/gnucash/pull/2337) merged 20 October 2026; [#2321](https://github.com/Gnucash/gnucash/pull/2321) merged 5 October 2026.
 - gobl: [#987](https://github.com/invopop/gobl/pull/987) closed 28 October 2026.
 - Graft: [#755](https://github.com/trailhq/Trail-Code/pull/755) merged 8 November 2026; [#536](https://github.com/trailhq/Trail-Code/pull/536) closed 22 October 2026; [#490](https://github.com/trailhq/Trail-Code/pull/490) closed 22 October 2026.
+- hermes-agent: [#173981](https://github.com/NousResearch/hermes-agent/pull/173981) merged 25 December 2026.
 - hledger: [#2766](https://github.com/hledgerorg/hledger/pull/2766) closed 22 October 2026; [#2741](https://github.com/hledgerorg/hledger/pull/2741) closed 23 September 2026; [#2740](https://github.com/hledgerorg/hledger/pull/2740) closed 23 September 2026.
 - holidays: [#3922](https://github.com/vacanza/holidays/pull/3922) merged 17 October 2026; [#3909](https://github.com/vacanza/holidays/pull/3909) merged 12 October 2026; [#3906](https://github.com/vacanza/holidays/pull/3906) merged 13 October 2026; [#3904](https://github.com/vacanza/holidays/pull/3904) merged 14 October 2026; [#3846](https://github.com/vacanza/holidays/pull/3846) merged 29 September 2026.
 - ijson: [#184](https://github.com/ICRAR/ijson/pull/184) closed 5 November 2026.
