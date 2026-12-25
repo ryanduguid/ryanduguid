@@ -53,8 +53,8 @@ Verified automated tests: 14,701 passing across all 7 flagship repositories (ver
 
 <!-- recent-releases:start -->
 
-- **australian-accounting** [gst-review/v1.3.0](https://github.com/ryanduguid/australian-accounting/releases/tag/gst-review/v1.3.0), 25 December 2026
-- **accounting-review-pipeline** [monthly-close-control-plane/v2.0.0](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.0.0), 25 December 2026
+- **accounting-review-pipeline** [monthly-close-control-plane/v2.1.0](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.1.0), 25 December 2026
+- **australian-accounting** [aus-accounting-mcp/v1.0.1](https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1), 25 December 2026
 - **PaulGoodman** [v0.17.0](https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.17.0), 25 December 2026
 
 <!-- recent-releases:end -->

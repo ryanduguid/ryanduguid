@@ -102,7 +102,7 @@ Pull requests merged or closed since 13 September 2026:
 - Netryx-Astra-V2-Geolocation-Tool: [#23](https://github.com/sparkyniner/Netryx-Astra-V2-Geolocation-Tool/pull/23) closed 29 October 2026.
 - odoo: [#302783](https://github.com/odoo/odoo/pull/302783) closed 15 December 2026.
 - ofxtools: [#207](https://github.com/csingley/ofxtools/pull/207) merged 5 October 2026.
-- openaccountants: [238 merged pull requests](https://github.com/openaccountants/openaccountants/pulls?q=is%3Apr+is%3Amerged+author%3Aryanduguid+merged%3A%3E%3D2026-09-13) and [61 closed pull requests](https://github.com/openaccountants/openaccountants/pulls?q=is%3Apr+is%3Aunmerged+is%3Aclosed+author%3Aryanduguid+closed%3A%3E%3D2026-09-13) since 13 September 2026.
+- openaccountants: [240 merged pull requests](https://github.com/openaccountants/openaccountants/pulls?q=is%3Apr+is%3Amerged+author%3Aryanduguid+merged%3A%3E%3D2026-09-13) and [61 closed pull requests](https://github.com/openaccountants/openaccountants/pulls?q=is%3Apr+is%3Aunmerged+is%3Aclosed+author%3Aryanduguid+closed%3A%3E%3D2026-09-13) since 13 September 2026.
 - OpenBB: [#7807](https://github.com/openbq-org/OpenBB/pull/7807) merged 7 November 2026.
 - openfisca-core: [#1410](https://github.com/openfisca/openfisca-core/pull/1410) closed 15 November 2026.
 - openfpa: [#17](https://github.com/JeffBrines/openfpa/pull/17) closed 19 October 2026.
