@@ -95,7 +95,7 @@ fn source(finding: &str) -> Option<&str> {
 
 #[cfg(test)]
 mod tests {
-    use super::{body, run, source};
+    use super::{INTRO, body, run, source};
 
     const URL: &str = "https://github.com/o/r/actions/runs/1";
     const SLOW: &str = "INCONCLUSIVE: Dead link: https://slow.example: HTTP 503";
@@ -104,10 +104,6 @@ mod tests {
 
     fn earlier(reports: &[&str]) -> Vec<String> {
         reports.iter().map(|text| (*text).to_owned()).collect()
-    }
-
-    fn intro() -> &'static str {
-        super::INTRO
     }
 
     #[test]
@@ -138,7 +134,7 @@ mod tests {
     #[test]
     fn drift_lists_each_finding_and_the_run() {
         let report = format!("{DRIFT}\n{SLOW}\nChecked: links\n");
-        let want = format!("{}\n- {DRIFT}\n- {SLOW}\n\nLast checked: {URL}\n", intro());
+        let want = format!("{INTRO}\n- {DRIFT}\n- {SLOW}\n\nLast checked: {URL}\n");
         assert_eq!(body("1", URL, &report, &[]), want);
     }
 
@@ -155,9 +151,8 @@ mod tests {
     fn a_source_inconclusive_3_runs_in_a_row_counts_as_drift() {
         let report = format!("{SLOW}\n{GONE}\n");
         let want = format!(
-            "{}\n- {SLOW}\n- {GONE}\n\nUnreadable in this run and the 2 runs before it, so treated as drift:\n\
-             - Dead link: https://gone.example\n\nLast checked: {URL}\n",
-            intro()
+            "{INTRO}\n- {SLOW}\n- {GONE}\n\nUnreadable in this run and the 2 runs before it, so treated as drift:\n\
+             - Dead link: https://gone.example\n\nLast checked: {URL}\n"
         );
         assert_eq!(body("2", URL, &report, &earlier(&[&report, GONE])), want);
         // Drift with a streak lists both.
@@ -194,10 +189,7 @@ mod tests {
 
         let (code, out, err) = outcome(&["1", URL, report]);
         assert_eq!((code, err.as_str()), (0, ""));
-        assert_eq!(
-            out,
-            format!("{}\n- {DRIFT}\n\nLast checked: {URL}\n", intro())
-        );
+        assert_eq!(out, format!("{INTRO}\n- {DRIFT}\n\nLast checked: {URL}\n"));
 
         let missing = dir.join("missing.txt");
         let (code, out, err) = outcome(&["1", URL, report, missing.to_str().unwrap()]);

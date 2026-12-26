@@ -275,10 +275,7 @@ fn drift(net: &mut Fake, markdown: &str) -> (i32, String) {
 }
 
 fn temp_repo(name: &str) -> (PathBuf, PathBuf) {
-    let outer = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("target")
-        .join(format!("{name}-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&outer);
+    let outer = crate::tests::scratch(name);
     let repo = outer.join("repo");
     std::fs::create_dir_all(&repo).unwrap();
     std::fs::write(repo.join("AGENTS.md"), "## Reusing this code\n").unwrap();
