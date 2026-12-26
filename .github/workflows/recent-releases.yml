@@ -54,12 +54,10 @@ jobs:
       - name: Build the generator
         working-directory: tools/readme-check
         run: cargo build --locked --release
-      - name: Rebuild the release list and demo verification line
+      - name: Rebuild the release list
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          tools/readme-check/target/release/readme-check releases
-          tools/readme-check/target/release/readme-check demos
+        run: tools/readme-check/target/release/readme-check releases
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: recent-releases-readme
@@ -166,7 +164,7 @@ jobs:
               echo
               echo "$COMPARE_URL"
               echo
-              echo "The branch changes only the generated blocks in README.md. A later run closes this issue once main is current."
+              echo "The branch changes only the Recent releases block in README.md. A later run closes this issue once main is current."
               echo
               echo "Found by $RUN_URL"
             } > "$RUNNER_TEMP/body.md"

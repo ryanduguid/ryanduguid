@@ -1,8 +1,4 @@
 use super::{OWN_BLOB, OWN_RAW, run};
-use crate::demos::{
-    END as DEMO_END, START as DEMO_START, check_block as check_demo_block, line as demo_line,
-    linked_repos as linked_demo_repos, tests::mock_repo,
-};
 use crate::facts::{
     CALCULATORS_PAGE, FACTS, Fact, OZZIT_LATEST_RELEASE, REVIEW_GATE_PAGE, REVIEW_GATE_RECORD,
     ozzit_functions_csv, review_gate_repro_url,
@@ -10,7 +6,7 @@ use crate::facts::{
 use crate::forks::{self, OPEN_PRS_QUERY};
 use crate::llms;
 use crate::net::fake::{Fake, status};
-use crate::releases::{civil_from_days, days_from_civil, parse_date};
+use crate::releases::days_from_civil;
 use crate::verified::{
     DATA_PATH as VT_DATA_PATH, END as VT_END, START as VT_START, line as vt_line,
     read_summary as read_vt_summary,
@@ -76,7 +72,6 @@ fn world_linked_from_at(
         .ok(&ozzit_functions_csv("v9.9.9"), &csv(functions, help))
         .ok(CALCULATORS_PAGE, "<body>Calculators</body>")
         .ok(REVIEW_GATE_RECORD, SAMPLE_REVIEW_GATE_RECORD);
-    net = seed_demo_repos(net, markdown);
     net = seed_forks(net, dir);
     let mut pages: HashMap<String, String> = HashMap::new();
     pages.insert(
@@ -166,27 +161,6 @@ fn mock_open_pr(net: Fake, items: &mut Vec<String>, html_url: &str, head_repo: &
     )
 }
 
-fn seed_demo_repos(mut net: Fake, markdown: &str) -> Fake {
-    let iso = if let Ok((_, date)) = check_demo_block(markdown) {
-        let days = parse_date(&date).unwrap_or_else(today);
-        let (y, m, d) = civil_from_days(days);
-        format!("{y:04}-{m:02}-{d:02}T01:00:00Z")
-    } else {
-        "2026-11-24T01:00:00Z".into()
-    };
-    let mut seeded = false;
-    if let Ok(repos) = linked_demo_repos(markdown) {
-        for repo in repos {
-            net = mock_repo(net, &repo, &iso);
-            seeded = true;
-        }
-    }
-    if !seeded {
-        net = mock_repo(net, "demo-repo", &iso);
-    }
-    net
-}
-
 fn fact_section(fact: &Fact, text: &str) -> String {
     format!("<section id=\"{}\"><p>{text}</p></section>", fact.section)
 }
@@ -219,13 +193,10 @@ Run [browser tax and business calculators]({CALCULATORS_PAGE}).\n\
 ## Flagship tools by domain\n\n\
 {}\n\n\
 {VT_START}\n\n{}\n\n{VT_END}\n\n\
-## Try an accounting task\n\n\
-Demos: [demo-repo](https://github.com/ryanduguid/demo-repo); see [FORKS.md]({OWN_BLOB}FORKS.md).\n\n\
-{DEMO_START}\n\n{}\n\n{DEMO_END}\n{extra}\n",
+See [FORKS.md]({OWN_BLOB}FORKS.md).\n{extra}\n",
         facts.join(". "),
         flagships.join(", "),
-        vt_line(vt.total, vt.repositories.len(), &vt.verified_date),
-        demo_line(1, "24 November 2026")
+        vt_line(vt.total, vt.repositories.len(), &vt.verified_date)
     )
 }
 
@@ -256,7 +227,6 @@ Two controls did not run because the pack omitted the PAYG withholding control a
 ## Reuse\n\n\
 - [Reusing this material]({OWN_BLOB}AGENTS.md#reusing-this-code): CC BY 4.0.\n\n\
 ## Optional\n\n\
-- [demo-repo](https://github.com/ryanduguid/demo-repo): contribution fork.\n\
 - [Contribution forks]({OWN_RAW}FORKS.md): forks.\n\
 {extra_optional}",
         facts.join("; "),
@@ -638,25 +608,6 @@ fn a_fact_page_that_fails_or_lost_its_section_is_a_finding() {
     let (code, messages) = drift(&mut moved, &fixture_readme(""));
     assert_eq!(code, 1);
     assert!(messages.contains(&format!("{}: {} not found", fact.name, fact_link(fact))));
-}
-
-#[test]
-fn demo_verification_failures_classify_transient_and_drift() {
-    let mut transient = world(150, 5).script(
-        "https://api.github.com/repos/ryanduguid/demo-repo",
-        vec![status(503, "")],
-    );
-    let (code, messages) = drift(&mut transient, &fixture_readme(""));
-    assert_eq!(code, 2);
-    assert!(messages.contains("Demo repository check:"));
-
-    let mut moved = world(150, 5).ok(
-        "https://api.github.com/repos/ryanduguid/demo-repo/commits/main",
-        r#"{"commit": {"committer": {"date": "2026-12-01T01:00:00Z"}}}"#,
-    );
-    let (code, messages) = drift(&mut moved, &fixture_readme(""));
-    assert_eq!(code, 1);
-    assert!(messages.contains("Demo verification: README.md says"));
 }
 
 #[test]
