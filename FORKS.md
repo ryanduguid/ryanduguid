@@ -1,12 +1,12 @@
 # Contribution forks
 
-This account had 28 public contribution forks and 42 open upstream pull requests on 27 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
+This account had 16 public contribution forks and 43 open upstream pull requests on 27 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
 
 The open tables show where each contribution started. [Recent contributions no longer open](#recent-contributions-no-longer-open) records the outcome and links to the upstream pull request.
 
 ## Active forks
 
-Thirteen forks held 32 open upstream pull requests. The [other 15 forks](#forks-with-no-open-contribution) had none.
+Fourteen forks held 33 open upstream pull requests. The [other 2 forks](#forks-with-no-open-contribution) had none.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ Thirteen forks held 32 open upstream pull requests. The [other 15 forks](#forks-
 | [beancount](https://github.com/ryanduguid/beancount) | [beancount/beancount](https://github.com/beancount/beancount) | [#1104](https://github.com/beancount/beancount/pull/1104); [#1103](https://github.com/beancount/beancount/pull/1103); [#1100](https://github.com/beancount/beancount/pull/1100); [#1099](https://github.com/beancount/beancount/pull/1099); [#1098](https://github.com/beancount/beancount/pull/1098); [#1092](https://github.com/beancount/beancount/pull/1092) |
 | [codeburn](https://github.com/ryanduguid/codeburn) | [getagentseal/codeburn](https://github.com/getagentseal/codeburn) | [#2147](https://github.com/getagentseal/codeburn/pull/2147) |
 | [hermes-agent](https://github.com/ryanduguid/hermes-agent) | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | [#175810](https://github.com/NousResearch/hermes-agent/pull/175810); [#175763](https://github.com/NousResearch/hermes-agent/pull/175763) |
+| [langchain-example](https://github.com/ryanduguid/langchain-example) | [openaccountants/langchain-example](https://github.com/openaccountants/langchain-example) | [#2](https://github.com/openaccountants/langchain-example/pull/2) |
 | [marketplace](https://github.com/ryanduguid/marketplace) | [openaccountants/marketplace](https://github.com/openaccountants/marketplace) | [#1](https://github.com/openaccountants/marketplace/pull/1) |
 | [moneymanagerex](https://github.com/ryanduguid/moneymanagerex) | [moneymanagerex/moneymanagerex](https://github.com/moneymanagerex/moneymanagerex) | [#8700](https://github.com/moneymanagerex/moneymanagerex/pull/8700); [#8699](https://github.com/moneymanagerex/moneymanagerex/pull/8699); [#8698](https://github.com/moneymanagerex/moneymanagerex/pull/8698); [#8642](https://github.com/moneymanagerex/moneymanagerex/pull/8642) |
 | [openaccountants](https://github.com/ryanduguid/openaccountants) | [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#3307](https://github.com/openaccountants/openaccountants/pull/3307); [#3306](https://github.com/openaccountants/openaccountants/pull/3306) |
@@ -157,7 +158,7 @@ Pull requests merged or closed since 13 September 2026:
 
 ## Open issues on other owners' repositories
 
-On 16 December 2026, 14 issues opened from this account remained open in other owners' public repositories.
+On 27 December 2026, 15 issues opened from this account remained open in other owners' public repositories.
 
 | Repository | Issue | Opened | Title |
 | --- | --- | --- | --- |
@@ -173,29 +174,17 @@ On 16 December 2026, 14 issues opened from this account remained open in other o
 | [lodgeit-labs/clawdog-kit](https://github.com/lodgeit-labs/clawdog-kit) | [#2](https://github.com/lodgeit-labs/clawdog-kit/issues/2) | 27 September 2026 | FY2026 FBT year has 365 days, not 366: README and worked example overstate owned-car values |
 | [openai/codex](https://github.com/openai/codex) | [#47283](https://github.com/openai/codex/issues/47283) | 22 September 2026 | Desktop app /hooks lists an untrusted hook as enabled and offers no way to trust it; only the terminal TUI writes trusted_hash |
 | [anthropics/skills](https://github.com/anthropics/skills) | [#1731](https://github.com/anthropics/skills/issues/1731) | 6 September 2026 | Domain skill contributions: is there a path for accountant-authored skills? |
+| [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | [#5586](https://github.com/rtk-ai/rtk/issues/5586) | 23 December 2026 | rewrite: an assignment or comment ending in `vendor/bin/<tool>` becomes a command that runs (`PINT=./vendor/bin/pint; $PINT --test` runs Pint without `--test`) |
 | [trailhq/Trail-Code](https://github.com/trailhq/Trail-Code) | [#465](https://github.com/trailhq/Trail-Code/issues/465) | 25 September 2026 | Python callers misses aliased imports, module aliases and class-method calls |
 | [XeroAPI/Xero-OpenAPI](https://github.com/XeroAPI/Xero-OpenAPI) | [#839](https://github.com/XeroAPI/Xero-OpenAPI/issues/839) | 14 August 2026 | Broken Jira callers remain after reusable workflows were removed |
 
 ## Forks with no open contribution
 
-Review these 15 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
+Review these 2 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
 
 | Fork | Upstream | Notes |
 | --- | --- | --- |
-| [Arke](https://github.com/ryanduguid/Arke) | [Koimsurai/Arke](https://github.com/Koimsurai/Arke) | Forked 21 December 2026; no open upstream pull request |
-| [beancount-tax-demo](https://github.com/ryanduguid/beancount-tax-demo) | [openaccountants/beancount-tax-demo](https://github.com/openaccountants/beancount-tax-demo) | Archived 16 December 2026 after [#3](https://github.com/openaccountants/beancount-tax-demo/pull/3) merged on 12 December |
-| [crypto-tax-demo](https://github.com/ryanduguid/crypto-tax-demo) | [openaccountants/crypto-tax-demo](https://github.com/openaccountants/crypto-tax-demo) | Archived 16 December 2026 after [#3](https://github.com/openaccountants/crypto-tax-demo/pull/3) merged on 12 December |
-| [daily-intelligence](https://github.com/ryanduguid/daily-intelligence) | [openaccountants/daily-intelligence](https://github.com/openaccountants/daily-intelligence) | [#2](https://github.com/openaccountants/daily-intelligence/pull/2) merged 8 December 2026 |
-| [deel-contractor-demo](https://github.com/ryanduguid/deel-contractor-demo) | [openaccountants/deel-contractor-demo](https://github.com/openaccountants/deel-contractor-demo) | [#2](https://github.com/openaccountants/deel-contractor-demo/pull/2) merged 8 December 2026 |
-| [finch-payroll-demo](https://github.com/ryanduguid/finch-payroll-demo) | [openaccountants/finch-payroll-demo](https://github.com/openaccountants/finch-payroll-demo) | [#2](https://github.com/openaccountants/finch-payroll-demo/pull/2) merged 8 December 2026 |
-| [langchain-example](https://github.com/ryanduguid/langchain-example) | [openaccountants/langchain-example](https://github.com/openaccountants/langchain-example) | [#1](https://github.com/openaccountants/langchain-example/pull/1) merged 8 December 2026 |
-| [medusa-tax-demo](https://github.com/ryanduguid/medusa-tax-demo) | [openaccountants/medusa-tax-demo](https://github.com/openaccountants/medusa-tax-demo) | [#3](https://github.com/openaccountants/medusa-tax-demo/pull/3) merged 8 December 2026 |
-| [mindee-vat-demo](https://github.com/ryanduguid/mindee-vat-demo) | [openaccountants/mindee-vat-demo](https://github.com/openaccountants/mindee-vat-demo) | [#2](https://github.com/openaccountants/mindee-vat-demo/pull/2) merged 8 December 2026 |
-| [quickbooks-tax-demo](https://github.com/ryanduguid/quickbooks-tax-demo) | [openaccountants/quickbooks-tax-demo](https://github.com/openaccountants/quickbooks-tax-demo) | [#2](https://github.com/openaccountants/quickbooks-tax-demo/pull/2) merged 8 December 2026 |
-| [ramp-expense-demo](https://github.com/ryanduguid/ramp-expense-demo) | [openaccountants/ramp-expense-demo](https://github.com/openaccountants/ramp-expense-demo) | [#2](https://github.com/openaccountants/ramp-expense-demo/pull/2) merged 8 December 2026 |
 | [rustledger](https://github.com/ryanduguid/rustledger) | [rustledger/rustledger](https://github.com/rustledger/rustledger) | [#3502](https://github.com/rustledger/rustledger/pull/3502) and [#3501](https://github.com/rustledger/rustledger/pull/3501) merged 26 December 2026 |
-| [shopify-salestax-demo](https://github.com/ryanduguid/shopify-salestax-demo) | [openaccountants/shopify-salestax-demo](https://github.com/openaccountants/shopify-salestax-demo) | [#3](https://github.com/openaccountants/shopify-salestax-demo/pull/3) merged 8 December 2026 |
-| [stripe-vat-demo](https://github.com/ryanduguid/stripe-vat-demo) | [openaccountants/stripe-vat-demo](https://github.com/openaccountants/stripe-vat-demo) | [#2](https://github.com/openaccountants/stripe-vat-demo/pull/2) merged 8 December 2026 |
 | [tax-doc-classifier-au](https://github.com/ryanduguid/tax-doc-classifier-au) | [kyotofin/tax-doc-classifier](https://github.com/kyotofin/tax-doc-classifier) | Archived Australian pilot; [#6](https://github.com/kyotofin/tax-doc-classifier/pull/6) and [#5](https://github.com/kyotofin/tax-doc-classifier/pull/5) closed 2 November 2026 |
 
 Before their forks were deleted by 16 November 2026, `ledger` held 3 unsent code fixes (`cbb342e`, `fcc907d`, `1d0efc4`), the earlier `moneymanagerex` fork held 1 (`fcb6479`; the account has since forked it again) and `Xero-OpenAPI` held 7 contract and tooling fixes (`0fe895f`, `0b480d6`, `7d45286`, `491bc08`, `4bf3b35`, `162000d`, `229269c`).
