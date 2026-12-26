@@ -2,10 +2,10 @@
 //! `ryanduguid`, open upstream pull requests opened from fork branches and
 //! open upstream pull requests opened from branches inside upstream projects.
 
-use crate::demos::{FetchIssue, fetch_json_labelled};
-use crate::net::Transport;
+use crate::net::{Outcome, Transport, fetch};
 use crate::readme;
 use crate::releases::{OWNER, safe_name};
+use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
@@ -21,6 +21,21 @@ const LABEL: &str = "FORKS.md check";
 
 pub(crate) const OPEN_PRS_QUERY: &str =
     "is%3Apr+is%3Aopen+author%3Aryanduguid+-user%3Aryanduguid+-user%3AyungSNAT+is%3Apublic";
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FetchIssue {
+    pub transient: bool,
+    pub message: String,
+}
+
+impl From<String> for FetchIssue {
+    fn from(message: String) -> Self {
+        Self {
+            transient: false,
+            message,
+        }
+    }
+}
 
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct Document {
@@ -191,6 +206,18 @@ pub(crate) fn is_pr_url(url: &str) -> bool {
         && num.bytes().all(|b| b.is_ascii_digit())
 }
 
+fn fetch_json(transport: &mut dyn Transport, url: &str) -> Result<Value, FetchIssue> {
+    let fail = |transient: bool, why: String| FetchIssue {
+        transient,
+        message: format!("{LABEL}: {url}: {why}"),
+    };
+    match fetch(transport, url) {
+        Outcome::Ok(body) => serde_json::from_str(&body).map_err(|e| fail(false, e.to_string())),
+        Outcome::Transient(why) => Err(fail(true, why)),
+        Outcome::Dead(why) | Outcome::Refused(why) => Err(fail(false, why)),
+    }
+}
+
 /// Fetches live public forks and open public upstream PRs from the GitHub API.
 pub fn live_state(transport: &mut dyn Transport) -> Result<LiveState, FetchIssue> {
     let mut state = LiveState {
@@ -207,7 +234,7 @@ fn live_forks(transport: &mut dyn Transport) -> Result<BTreeSet<String>, FetchIs
         let url = format!(
             "https://api.github.com/users/{OWNER}/repos?type=owner&per_page={PAGE}&page={page}"
         );
-        let listed = fetch_json_labelled(transport, &url, LABEL)?;
+        let listed = fetch_json(transport, &url)?;
         let items = listed
             .as_array()
             .ok_or_else(|| format!("{LABEL}: {url}: not a list"))?;
@@ -237,7 +264,7 @@ fn live_open_prs(transport: &mut dyn Transport, state: &mut LiveState) -> Result
         let url = format!(
             "https://api.github.com/search/issues?q={OPEN_PRS_QUERY}&per_page={PAGE}&page={page}"
         );
-        let data = fetch_json_labelled(transport, &url, LABEL)?;
+        let data = fetch_json(transport, &url)?;
         if data["incomplete_results"].as_bool() == Some(true) {
             return Err(FetchIssue {
                 transient: true,
@@ -263,7 +290,7 @@ fn live_open_prs(transport: &mut dyn Transport, state: &mut LiveState) -> Result
 }
 
 fn classify_open_pr(
-    item: &serde_json::Value,
+    item: &Value,
     transport: &mut dyn Transport,
     active: &mut BTreeMap<String, BTreeSet<String>>,
     upstream: &mut BTreeSet<String>,
@@ -276,13 +303,13 @@ fn classify_open_pr(
         .as_str()
         .filter(|u| u.starts_with(API_REPOS_PREFIX))
         .ok_or_else(|| format!("{LABEL}: {html_url}: missing pull_request.url"))?;
-    let pr = fetch_json_labelled(transport, api_url, LABEL)?;
+    let pr = fetch_json(transport, api_url)?;
     classify_pr_source(html_url, &pr, active, upstream)
 }
 
 fn classify_pr_source(
     html_url: &str,
-    pr: &serde_json::Value,
+    pr: &Value,
     active: &mut BTreeMap<String, BTreeSet<String>>,
     upstream: &mut BTreeSet<String>,
 ) -> Result<(), FetchIssue> {

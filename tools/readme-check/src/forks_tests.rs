@@ -230,6 +230,9 @@ fn live_state_rejects_incomplete_transient_and_malformed_json() {
     assert!(live_state(&mut down).unwrap_err().transient);
 
     for mut bad in [
+        matching_net().script(REPOS_URL, vec![status(404, "")]),
+        matching_net().script(REPOS_URL, vec![status(999, "")]),
+        matching_net().ok(REPOS_URL, "not json"),
         matching_net().ok(REPOS_URL, "{}"),
         matching_net().ok(REPOS_URL, r#"[{"name":"x"}]"#),
         matching_net().ok(REPOS_URL, r#"[{"name":"bad!","fork":true,"private":false}]"#),

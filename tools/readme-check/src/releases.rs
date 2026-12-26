@@ -247,19 +247,13 @@ pub(crate) fn parse_date(date: &str) -> Option<i64> {
 }
 
 /// The calendar date in Sydney of a UTC time 'YYYY-MM-DDTHH:MM:SSZ', as
-/// `(days_since_1970, 'D Month YYYY')`.
-pub(crate) fn sydney_days(utc: &str) -> Option<(i64, String)> {
-    let days = sydney_seconds(utc)?.div_euclid(86_400);
-    let (y, m, d) = civil_from_days(days);
-    let month = MONTHS[usize::try_from(m - 1).ok()?];
-    Some((days, format!("{d} {month} {y}")))
-}
-
-/// The calendar date in Sydney of a UTC time 'YYYY-MM-DDTHH:MM:SSZ', as
 /// 'D Month YYYY'. NSW daylight saving runs from 2 am standard time on the
 /// first Sunday in October to 2 am standard time on the first Sunday in April.
 pub fn sydney_date(utc: &str) -> Option<String> {
-    sydney_days(utc).map(|(_, date)| date)
+    let days = sydney_seconds(utc)?.div_euclid(86_400);
+    let (y, m, d) = civil_from_days(days);
+    let month = MONTHS[usize::try_from(m - 1).ok()?];
+    Some(format!("{d} {month} {y}"))
 }
 
 /// Sydney wall-clock time of a UTC time 'YYYY-MM-DDTHH:MM:SSZ', as seconds
