@@ -65,11 +65,11 @@ Verified automated tests: 14,701 passing across all 7 flagship repositories (ver
 <details>
 <summary>Upstream integration demos</summary>
 
-See the [contribution history](https://github.com/ryanduguid/ryanduguid/blob/main/FORKS.md) for these 10 integration demos. The forks are [deel-contractor-demo](https://github.com/ryanduguid/deel-contractor-demo), [finch-payroll-demo](https://github.com/ryanduguid/finch-payroll-demo), [medusa-tax-demo](https://github.com/ryanduguid/medusa-tax-demo), [mindee-vat-demo](https://github.com/ryanduguid/mindee-vat-demo), [quickbooks-tax-demo](https://github.com/ryanduguid/quickbooks-tax-demo), [ramp-expense-demo](https://github.com/ryanduguid/ramp-expense-demo), [shopify-salestax-demo](https://github.com/ryanduguid/shopify-salestax-demo), [stripe-vat-demo](https://github.com/ryanduguid/stripe-vat-demo), [langchain-example](https://github.com/ryanduguid/langchain-example) and [daily-intelligence](https://github.com/ryanduguid/daily-intelligence).
+See the [contribution history](https://github.com/ryanduguid/ryanduguid/blob/main/FORKS.md) for these 5 integration demos. The forks are [deel-contractor-demo](https://github.com/ryanduguid/deel-contractor-demo), [medusa-tax-demo](https://github.com/ryanduguid/medusa-tax-demo), [shopify-salestax-demo](https://github.com/ryanduguid/shopify-salestax-demo), [langchain-example](https://github.com/ryanduguid/langchain-example) and [daily-intelligence](https://github.com/ryanduguid/daily-intelligence).
 
 <!-- demo-verified:start -->
 
-Demo repositories verified against live default branches (10 repositories, latest commit 25 December 2026).
+Demo repositories verified against live default branches (5 repositories, latest commit 25 December 2026).
 
 <!-- demo-verified:end -->
 
