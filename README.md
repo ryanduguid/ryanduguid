@@ -67,7 +67,7 @@ Verified automated tests: 14,701 passing across all 7 flagship repositories (ver
 - **[OpenAccountants](https://github.com/openaccountants/openaccountants):** I contribute Australian tax skills and guides. The maintainers merged [#84](https://github.com/openaccountants/openaccountants/pull/84), a source-cited correction to its GST and BAS guidance on PAYG instalments, STP alignment and nil BAS lodgement.
 - **[yfinance](https://github.com/ranaroussi/yfinance):** [#3044](https://github.com/ranaroussi/yfinance/pull/3044), merged upstream, maps the Australian market identifier CHIA to Yahoo's `.XA` suffix.
 
-The [contribution history](https://github.com/ryanduguid/ryanduguid/blob/main/FORKS.md) lists my open, merged and closed upstream pull requests, including those merged into the OpenAccountants integration demos.
+The [contribution history](https://github.com/ryanduguid/ryanduguid/blob/main/FORKS.md) lists my open upstream pull requests and many of those merged or closed since 13 September 2026, including those merged into the OpenAccountants integration demos.
 
 This account holds my professional projects. My personal projects, free tools for coding agents and privacy, are on my other account, [yungSNAT](https://github.com/yungSNAT). They include [Reformed Agent](https://github.com/yungSNAT/reformed-agent), a Rust port of Hermes Agent that runs without Python or Node.js.
 

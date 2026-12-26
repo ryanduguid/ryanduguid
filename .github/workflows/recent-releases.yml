@@ -164,7 +164,7 @@ jobs:
               echo
               echo "$COMPARE_URL"
               echo
-              echo "The branch changes only the generated blocks in README.md. A later run closes this issue once main is current."
+              echo "The branch changes only the Recent releases block in README.md. A later run closes this issue once main is current."
               echo
               echo "Found by $RUN_URL"
             } > "$RUNNER_TEMP/body.md"
