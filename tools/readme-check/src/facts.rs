@@ -30,7 +30,7 @@ pub const REVIEW_GATE_PAGE: &str =
 
 pub fn review_gate_repro_url(version: &str) -> String {
     format!(
-        "https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/{version}/packages/review-ready-gate/examples/README.md"
+        "https://github.com/ryanduguid/MonthEndgame/blob/review-ready-gate/{version}/packages/review-ready-gate/examples/README.md"
     )
 }
 
