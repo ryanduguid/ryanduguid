@@ -51,9 +51,9 @@ Verified automated tests: 14,701 passing across all 7 flagship repositories (ver
 
 <!-- recent-releases:start -->
 
-- **australian-accounting** [aus-accounting-connector/v0.4.0](https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0), 26 December 2026
-- **release-policy** [v0.20.0](https://github.com/ryanduguid/release-policy/releases/tag/v0.20.0), 26 December 2026
-- **accounting-review-pipeline** [monthly-close-control-plane/v2.1.0](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v2.1.0), 25 December 2026
+- **australian-accounting** [aus-accounting-connector/v0.4.3](https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.3), 27 December 2026
+- **PaulGoodman** [v0.18.0](https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.18.0), 27 December 2026
+- **accounting-review-pipeline** [evatt/v1.0.0](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/evatt/v1.0.0), 26 December 2026
 
 <!-- recent-releases:end -->
 
