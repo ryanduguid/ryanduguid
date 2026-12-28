@@ -1,38 +1,42 @@
 # Contribution forks
 
-This account had 18 public contribution forks and 43 open upstream pull requests on 28 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
+This account had 23 public contribution forks and 42 open upstream pull requests on 29 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
 
 The open tables show where each contribution started. [Recent contributions no longer open](#recent-contributions-no-longer-open) records the outcome and links to the upstream pull request.
 
 ## Active forks
 
-Fifteen forks held 33 open upstream pull requests. The [other 3 forks](#forks-with-no-open-contribution) had none.
+Nineteen forks held 33 open upstream pull requests. The [other 4 forks](#forks-with-no-open-contribution) had none.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
-| [SkillOpt](https://github.com/ryanduguid/SkillOpt) | [microsoft/SkillOpt](https://github.com/microsoft/SkillOpt) | [#607](https://github.com/microsoft/SkillOpt/pull/607); [#606](https://github.com/microsoft/SkillOpt/pull/606); [#605](https://github.com/microsoft/SkillOpt/pull/605); [#320](https://github.com/microsoft/SkillOpt/pull/320) |
+| [FalkorDB](https://github.com/ryanduguid/FalkorDB) | [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) | [#4534](https://github.com/FalkorDB/FalkorDB/pull/4534) |
+| [SkillOpt](https://github.com/ryanduguid/SkillOpt) | [microsoft/SkillOpt](https://github.com/microsoft/SkillOpt) | [#606](https://github.com/microsoft/SkillOpt/pull/606); [#320](https://github.com/microsoft/SkillOpt/pull/320) |
 | [account-financial-reporting](https://github.com/ryanduguid/account-financial-reporting) | [OCA/account-financial-reporting](https://github.com/OCA/account-financial-reporting) | [#1623](https://github.com/OCA/account-financial-reporting/pull/1623); [#1621](https://github.com/OCA/account-financial-reporting/pull/1621); [#1620](https://github.com/OCA/account-financial-reporting/pull/1620) |
 | [account-invoicing](https://github.com/ryanduguid/account-invoicing) | [OCA/account-invoicing](https://github.com/OCA/account-invoicing) | [#2616](https://github.com/OCA/account-invoicing/pull/2616); [#2503](https://github.com/OCA/account-invoicing/pull/2503) |
 | [account-reconcile](https://github.com/ryanduguid/account-reconcile) | [OCA/account-reconcile](https://github.com/OCA/account-reconcile) | [#1132](https://github.com/OCA/account-reconcile/pull/1132); [#1131](https://github.com/OCA/account-reconcile/pull/1131) |
+| [anytime](https://github.com/ryanduguid/anytime) | [bradsease/anytime](https://github.com/bradsease/anytime) | [#41](https://github.com/bradsease/anytime/pull/41) |
 | [awesome-ai-in-finance](https://github.com/ryanduguid/awesome-ai-in-finance) | [georgezouq/awesome-ai-in-finance](https://github.com/georgezouq/awesome-ai-in-finance) | [#448](https://github.com/georgezouq/awesome-ai-in-finance/pull/448) |
 | [bank-statement-import](https://github.com/ryanduguid/bank-statement-import) | [OCA/bank-statement-import](https://github.com/OCA/bank-statement-import) | [#1073](https://github.com/OCA/bank-statement-import/pull/1073); [#1022](https://github.com/OCA/bank-statement-import/pull/1022) |
 | [beancount](https://github.com/ryanduguid/beancount) | [beancount/beancount](https://github.com/beancount/beancount) | [#1104](https://github.com/beancount/beancount/pull/1104); [#1103](https://github.com/beancount/beancount/pull/1103); [#1100](https://github.com/beancount/beancount/pull/1100); [#1099](https://github.com/beancount/beancount/pull/1099); [#1098](https://github.com/beancount/beancount/pull/1098); [#1092](https://github.com/beancount/beancount/pull/1092) |
-| [beancount-import](https://github.com/ryanduguid/beancount-import) | [jbms/beancount-import](https://github.com/jbms/beancount-import) | [#309](https://github.com/jbms/beancount-import/pull/309) |
 | [calamine](https://github.com/ryanduguid/calamine) | [tafia/calamine](https://github.com/tafia/calamine) | [#903](https://github.com/tafia/calamine/pull/903) |
 | [codeburn](https://github.com/ryanduguid/codeburn) | [getagentseal/codeburn](https://github.com/getagentseal/codeburn) | [#2147](https://github.com/getagentseal/codeburn/pull/2147) |
-| [hermes-agent](https://github.com/ryanduguid/hermes-agent) | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | [#175810](https://github.com/NousResearch/hermes-agent/pull/175810); [#175763](https://github.com/NousResearch/hermes-agent/pull/175763) |
+| [fimod](https://github.com/ryanduguid/fimod) | [pytgaen/fimod](https://github.com/pytgaen/fimod) | [#63](https://github.com/pytgaen/fimod/pull/63) |
+| [hermes-agent](https://github.com/ryanduguid/hermes-agent) | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | [#175810](https://github.com/NousResearch/hermes-agent/pull/175810) |
 | [langchain-example](https://github.com/ryanduguid/langchain-example) | [openaccountants/langchain-example](https://github.com/openaccountants/langchain-example) | [#2](https://github.com/openaccountants/langchain-example/pull/2) |
+| [ledger](https://github.com/ryanduguid/ledger) | [ledger/ledger](https://github.com/ledger/ledger) | [#3396](https://github.com/ledger/ledger/pull/3396) |
 | [marketplace](https://github.com/ryanduguid/marketplace) | [openaccountants/marketplace](https://github.com/openaccountants/marketplace) | [#1](https://github.com/openaccountants/marketplace/pull/1) |
 | [moneymanagerex](https://github.com/ryanduguid/moneymanagerex) | [moneymanagerex/moneymanagerex](https://github.com/moneymanagerex/moneymanagerex) | [#8700](https://github.com/moneymanagerex/moneymanagerex/pull/8700); [#8699](https://github.com/moneymanagerex/moneymanagerex/pull/8699); [#8698](https://github.com/moneymanagerex/moneymanagerex/pull/8698); [#8642](https://github.com/moneymanagerex/moneymanagerex/pull/8642) |
-| [openaccountants](https://github.com/ryanduguid/openaccountants) | [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#3307](https://github.com/openaccountants/openaccountants/pull/3307); [#3306](https://github.com/openaccountants/openaccountants/pull/3306) |
+| [tabularis-cockroachdb-plugin](https://github.com/ryanduguid/tabularis-cockroachdb-plugin) | [TabularisDB/tabularis-cockroachdb-plugin](https://github.com/TabularisDB/tabularis-cockroachdb-plugin) | [#208](https://github.com/TabularisDB/tabularis-cockroachdb-plugin/pull/208) |
+| [tiberius](https://github.com/ryanduguid/tiberius) | [tiberius-rs/tiberius](https://github.com/tiberius-rs/tiberius) | [#484](https://github.com/tiberius-rs/tiberius/pull/484) |
 
 ## Open pull requests from upstream branches
 
-The other 10 open pull requests came from branches in the upstream repository.
+The other 9 open pull requests came from branches in the upstream repository.
 
 | Upstream | Open contributions |
 | --- | --- |
-| [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#3220](https://github.com/openaccountants/openaccountants/pull/3220); [#3219](https://github.com/openaccountants/openaccountants/pull/3219); [#3208](https://github.com/openaccountants/openaccountants/pull/3208); [#3206](https://github.com/openaccountants/openaccountants/pull/3206); [#3203](https://github.com/openaccountants/openaccountants/pull/3203); [#3202](https://github.com/openaccountants/openaccountants/pull/3202); [#3201](https://github.com/openaccountants/openaccountants/pull/3201); [#3196](https://github.com/openaccountants/openaccountants/pull/3196); [#3191](https://github.com/openaccountants/openaccountants/pull/3191); [#3190](https://github.com/openaccountants/openaccountants/pull/3190) |
+| [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#3220](https://github.com/openaccountants/openaccountants/pull/3220); [#3219](https://github.com/openaccountants/openaccountants/pull/3219); [#3208](https://github.com/openaccountants/openaccountants/pull/3208); [#3206](https://github.com/openaccountants/openaccountants/pull/3206); [#3203](https://github.com/openaccountants/openaccountants/pull/3203); [#3202](https://github.com/openaccountants/openaccountants/pull/3202); [#3201](https://github.com/openaccountants/openaccountants/pull/3201); [#3191](https://github.com/openaccountants/openaccountants/pull/3191); [#3190](https://github.com/openaccountants/openaccountants/pull/3190) |
 
 ## Recent contributions no longer open
 
@@ -51,7 +55,7 @@ Pull requests merged or closed since 13 September 2026:
 - babel: [#1415](https://github.com/python-babel/babel/pull/1415) closed 15 November 2026.
 - bank-statement-import: [#1023](https://github.com/OCA/bank-statement-import/pull/1023) closed 27 October 2026; [#1002](https://github.com/OCA/bank-statement-import/pull/1002) closed 22 October 2026; [#1000](https://github.com/OCA/bank-statement-import/pull/1000) closed 22 October 2026.
 - beancount: [#1065](https://github.com/beancount/beancount/pull/1065) closed 29 October 2026; [#1063](https://github.com/beancount/beancount/pull/1063) closed 29 October 2026; [#1060](https://github.com/beancount/beancount/pull/1060) closed 22 October 2026; [#1059](https://github.com/beancount/beancount/pull/1059) closed 22 October 2026; [#1058](https://github.com/beancount/beancount/pull/1058) closed 22 October 2026; [#1054](https://github.com/beancount/beancount/pull/1054) closed 22 October 2026; [#1049](https://github.com/beancount/beancount/pull/1049) closed 22 October 2026.
-- beancount-import: [#308](https://github.com/jbms/beancount-import/pull/308) merged 28 December 2026; [#299](https://github.com/jbms/beancount-import/pull/299) merged 14 November 2026; [#298](https://github.com/jbms/beancount-import/pull/298) merged 11 November 2026; [#269](https://github.com/jbms/beancount-import/pull/269) merged 4 November 2026; [#268](https://github.com/jbms/beancount-import/pull/268) merged 4 November 2026; [#270](https://github.com/jbms/beancount-import/pull/270) merged 31 October 2026.
+- beancount-import: [#309](https://github.com/jbms/beancount-import/pull/309) merged 29 December 2026; [#308](https://github.com/jbms/beancount-import/pull/308) merged 28 December 2026; [#299](https://github.com/jbms/beancount-import/pull/299) merged 14 November 2026; [#298](https://github.com/jbms/beancount-import/pull/298) merged 11 November 2026; [#269](https://github.com/jbms/beancount-import/pull/269) merged 4 November 2026; [#268](https://github.com/jbms/beancount-import/pull/268) merged 4 November 2026; [#270](https://github.com/jbms/beancount-import/pull/270) merged 31 October 2026.
 - beancount-tax-demo: [#3](https://github.com/openaccountants/beancount-tax-demo/pull/3) merged 12 December 2026; [#2](https://github.com/openaccountants/beancount-tax-demo/pull/2) closed 22 October 2026.
 - beangulp: [#219](https://github.com/beancount/beangulp/pull/219) closed 29 October 2026; [#218](https://github.com/beancount/beangulp/pull/218) closed 22 October 2026; [#217](https://github.com/beancount/beangulp/pull/217) closed 22 October 2026; [#216](https://github.com/beancount/beangulp/pull/216) closed 22 October 2026.
 - beanquery: [#297](https://github.com/beancount/beanquery/pull/297) closed 2 October 2026; [#296](https://github.com/beancount/beanquery/pull/296) closed 2 October 2026; [#292](https://github.com/beancount/beanquery/pull/292) closed 2 October 2026; [#291](https://github.com/beancount/beanquery/pull/291) closed 2 October 2026.
@@ -87,7 +91,7 @@ Pull requests merged or closed since 13 September 2026:
 - gnucash: [#2344](https://github.com/Gnucash/gnucash/pull/2344) merged 10 November 2026; [#2342](https://github.com/Gnucash/gnucash/pull/2342) merged 3 November 2026; [#2343](https://github.com/Gnucash/gnucash/pull/2343) merged 3 November 2026; [#2337](https://github.com/Gnucash/gnucash/pull/2337) merged 20 October 2026; [#2321](https://github.com/Gnucash/gnucash/pull/2321) merged 5 October 2026.
 - gobl: [#987](https://github.com/invopop/gobl/pull/987) closed 28 October 2026.
 - Graft: [#755](https://github.com/trailhq/Trail-Code/pull/755) merged 8 November 2026; [#536](https://github.com/trailhq/Trail-Code/pull/536) closed 22 October 2026; [#490](https://github.com/trailhq/Trail-Code/pull/490) closed 22 October 2026.
-- hermes-agent: [#173981](https://github.com/NousResearch/hermes-agent/pull/173981) merged 25 December 2026.
+- hermes-agent: [#175763](https://github.com/NousResearch/hermes-agent/pull/175763) closed 29 December 2026; [#173981](https://github.com/NousResearch/hermes-agent/pull/173981) merged 25 December 2026.
 - hledger: [#2766](https://github.com/hledgerorg/hledger/pull/2766) closed 22 October 2026; [#2741](https://github.com/hledgerorg/hledger/pull/2741) closed 23 September 2026; [#2740](https://github.com/hledgerorg/hledger/pull/2740) closed 23 September 2026.
 - holidays: [#3922](https://github.com/vacanza/holidays/pull/3922) merged 17 October 2026; [#3909](https://github.com/vacanza/holidays/pull/3909) merged 12 October 2026; [#3906](https://github.com/vacanza/holidays/pull/3906) merged 13 October 2026; [#3904](https://github.com/vacanza/holidays/pull/3904) merged 14 October 2026; [#3846](https://github.com/vacanza/holidays/pull/3846) merged 29 September 2026.
 - ijson: [#184](https://github.com/ICRAR/ijson/pull/184) closed 5 November 2026.
@@ -104,7 +108,7 @@ Pull requests merged or closed since 13 September 2026:
 - Netryx-Astra-V2-Geolocation-Tool: [#23](https://github.com/sparkyniner/Netryx-Astra-V2-Geolocation-Tool/pull/23) closed 29 October 2026.
 - odoo: [#302783](https://github.com/odoo/odoo/pull/302783) closed 15 December 2026.
 - ofxtools: [#207](https://github.com/csingley/ofxtools/pull/207) merged 5 October 2026.
-- openaccountants: [240 merged pull requests](https://github.com/openaccountants/openaccountants/pulls?q=is%3Apr+is%3Amerged+author%3Aryanduguid+merged%3A%3E%3D2026-09-13) and [61 closed pull requests](https://github.com/openaccountants/openaccountants/pulls?q=is%3Apr+is%3Aunmerged+is%3Aclosed+author%3Aryanduguid+closed%3A%3E%3D2026-09-13) since 13 September 2026.
+- openaccountants: [241 merged pull requests](https://github.com/openaccountants/openaccountants/pulls?q=is%3Apr+is%3Amerged+author%3Aryanduguid+merged%3A%3E%3D2026-09-13) and [63 closed pull requests](https://github.com/openaccountants/openaccountants/pulls?q=is%3Apr+is%3Aunmerged+is%3Aclosed+author%3Aryanduguid+closed%3A%3E%3D2026-09-13) since 13 September 2026.
 - OpenBB: [#7807](https://github.com/openbq-org/OpenBB/pull/7807) merged 7 November 2026.
 - openfisca-core: [#1410](https://github.com/openfisca/openfisca-core/pull/1410) closed 15 November 2026.
 - openfpa: [#17](https://github.com/JeffBrines/openfpa/pull/17) closed 19 October 2026.
@@ -134,10 +138,11 @@ Pull requests merged or closed since 13 September 2026:
 - requests-cache: [#1202](https://github.com/requests-cache/requests-cache/pull/1202) merged 2 October 2026; [#1187](https://github.com/requests-cache/requests-cache/pull/1187) merged 14 September 2026.
 - Riskfolio-Lib: [#273](https://github.com/dcajasn/Riskfolio-Lib/pull/273) merged 31 October 2026.
 - rust-decimal: [#863](https://github.com/paupino/rust-decimal/pull/863) merged 19 October 2026; [#864](https://github.com/paupino/rust-decimal/pull/864) merged 6 October 2026.
-- rustledger: [#3502](https://github.com/rustledger/rustledger/pull/3502) merged 26 December 2026; [#3501](https://github.com/rustledger/rustledger/pull/3501) merged 26 December 2026; [#2814](https://github.com/rustledger/rustledger/pull/2814) merged 31 October 2026; [#2659](https://github.com/rustledger/rustledger/pull/2659) merged 21 October 2026; [#2547](https://github.com/rustledger/rustledger/pull/2547) closed 13 October 2026.
+- rustledger: [#3502](https://github.com/rustledger/rustledger/pull/3502) merged 26 December 2026; [#3501](https://github.com/rustledger/rustledger/pull/3501) merged 26 December 2026; [#3500](https://github.com/rustledger/rustledger/pull/3500) closed 25 December 2026; [#3499](https://github.com/rustledger/rustledger/pull/3499) closed 25 December 2026; [#2814](https://github.com/rustledger/rustledger/pull/2814) merged 31 October 2026; [#2659](https://github.com/rustledger/rustledger/pull/2659) merged 21 October 2026; [#2547](https://github.com/rustledger/rustledger/pull/2547) closed 13 October 2026.
 - rustyard: [#637](https://github.com/rustyardorg/rustyard/pull/637) merged 28 December 2026; [#628](https://github.com/rustyardorg/rustyard/pull/628) merged 28 December 2026; [#550](https://github.com/rustyardorg/rustyard/pull/550) merged 25 December 2026; [#544](https://github.com/rustyardorg/rustyard/pull/544) merged 25 December 2026; [#274](https://github.com/rustyardorg/rustyard/pull/274) merged 19 December 2026; [#273](https://github.com/rustyardorg/rustyard/pull/273) merged 19 December 2026.
 - schwifty: [#346](https://github.com/mdomke/schwifty/pull/346) merged 30 October 2026; [#325](https://github.com/mdomke/schwifty/pull/325) merged 20 October 2026; [#317](https://github.com/mdomke/schwifty/pull/317) merged 5 October 2026.
 - shopify-salestax-demo: [#3](https://github.com/openaccountants/shopify-salestax-demo/pull/3) merged 8 December 2026; [#2](https://github.com/openaccountants/shopify-salestax-demo/pull/2) closed 22 October 2026.
+- SkillOpt: [#607](https://github.com/microsoft/SkillOpt/pull/607) merged 29 December 2026; [#605](https://github.com/microsoft/SkillOpt/pull/605) merged 29 December 2026.
 - skills: [#1958](https://github.com/anthropics/skills/pull/1958) closed 22 October 2026.
 - sqlframe: [#705](https://github.com/eakmanrq/sqlframe/pull/705) merged 31 October 2026; [#704](https://github.com/eakmanrq/sqlframe/pull/704) merged 31 October 2026; [#703](https://github.com/eakmanrq/sqlframe/pull/703) merged 31 October 2026; [#649](https://github.com/eakmanrq/sqlframe/pull/649) merged 14 October 2026.
 - sqlglot: [#8840](https://github.com/tobymao/sqlglot/pull/8840) merged 30 October 2026.
@@ -159,7 +164,7 @@ Pull requests merged or closed since 13 September 2026:
 
 ## Open issues on other owners' repositories
 
-On 27 December 2026, 15 issues opened from this account remained open in other owners' public repositories.
+On 29 December 2026, 16 issues opened from this account remained open in other owners' public repositories.
 
 | Repository | Issue | Opened | Title |
 | --- | --- | --- | --- |
@@ -169,6 +174,7 @@ On 27 December 2026, 15 issues opened from this account remained open in other o
 | [firecrawl/pdf-inspector](https://github.com/firecrawl/pdf-inspector) | [#623](https://github.com/firecrawl/pdf-inspector/issues/623) | 7 October 2026 | OCR at the default 150 dpi drops rows of small print while page confidence stays at 0.99 |
 | [frappe/frappe](https://github.com/frappe/frappe) | [#44269](https://github.com/frappe/frappe/issues/44269) | 11 October 2026 | Report execution provenance for snapshot reports that fall back to live data |
 | [frictionlessdata/frictionless-py](https://github.com/frictionlessdata/frictionless-py) | [#1829](https://github.com/frictionlessdata/frictionless-py/issues/1829) | 6 October 2026 | Explicit pytest marker expressions fail before test execution |
+| [google/anneal](https://github.com/google/anneal) | [#1131](https://github.com/google/anneal/issues/1131) | 27 December 2026 | [anneal][defect]: Receipt v3 omits rustc/compiler commit metadata while toolchain_identity.unhashed states it is reported |
 | [JeffBrines/openfpa](https://github.com/JeffBrines/openfpa) | [#16](https://github.com/JeffBrines/openfpa/issues/16) | 24 August 2026 | Complexity pass, part 1: split _build_model |
 | [JeffBrines/openfpa](https://github.com/JeffBrines/openfpa) | [#14](https://github.com/JeffBrines/openfpa/issues/14) | 19 August 2026 | Australian localisation pack: AU calendar, payroll, GST/BAS |
 | [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | [#3910](https://github.com/hesreallyhim/awesome-claude-code/issues/3910) | 6 December 2026 | [Resource]: Australian Accounting Skills |
@@ -181,11 +187,12 @@ On 27 December 2026, 15 issues opened from this account remained open in other o
 
 ## Forks with no open contribution
 
-Review these 3 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
+Review these 4 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
 
 | Fork | Upstream | Notes |
 | --- | --- | --- |
-| [ledger](https://github.com/ryanduguid/ledger) | [ledger/ledger](https://github.com/ledger/ledger) | Forked again on 28 December 2026, with no open pull request |
+| [beancount-import](https://github.com/ryanduguid/beancount-import) | [jbms/beancount-import](https://github.com/jbms/beancount-import) | [#309](https://github.com/jbms/beancount-import/pull/309) merged 29 December 2026 |
+| [openaccountants](https://github.com/ryanduguid/openaccountants) | [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#3307](https://github.com/openaccountants/openaccountants/pull/3307) and [#3306](https://github.com/openaccountants/openaccountants/pull/3306) closed 28 December 2026 |
 | [rustyard](https://github.com/ryanduguid/rustyard) | [rustyardorg/rustyard](https://github.com/rustyardorg/rustyard) | [#637](https://github.com/rustyardorg/rustyard/pull/637) and [#628](https://github.com/rustyardorg/rustyard/pull/628) merged 28 December 2026 |
 | [tax-doc-classifier-au](https://github.com/ryanduguid/tax-doc-classifier-au) | [kyotofin/tax-doc-classifier](https://github.com/kyotofin/tax-doc-classifier) | Archived Australian pilot; [#6](https://github.com/kyotofin/tax-doc-classifier/pull/6) and [#5](https://github.com/kyotofin/tax-doc-classifier/pull/5) closed 2 November 2026 |
 
