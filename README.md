@@ -29,7 +29,7 @@ The [worked BAS example](https://duguid.com.au/tools/workpaper-review-gate/#work
 
 READY means no configured check tripped on the files present, so the pack can go to a reviewer. It is not approval and not lodgement.
 
-[Reproduce v1.5.0](https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.5.0/packages/review-ready-gate/examples/README.md) · [Star Accounting Review Pipeline](https://github.com/ryanduguid/accounting-review-pipeline)
+[Reproduce v1.5.0](https://github.com/ryanduguid/MonthEndgame/blob/review-ready-gate/v1.5.0/packages/review-ready-gate/examples/README.md) · [Star MonthEndgame](https://github.com/ryanduguid/MonthEndgame)
 
 ## Flagship tools by domain
 
@@ -37,7 +37,7 @@ READY means no configured check tripped on the files present, so the pack can go
 | --- | --- | --- |
 | Australian tax, BAS, Division 7A and Payday Super | [australian-accounting](https://github.com/ryanduguid/australian-accounting) [![australian-accounting latest release](https://badgen.net/github/release/ryanduguid/australian-accounting/stable?label=release&color=66023C&labelColor=000000)](https://github.com/ryanduguid/australian-accounting/releases/latest), [australian-accounting-skills](https://github.com/ryanduguid/australian-accounting-skills) [![australian-accounting-skills latest release](https://badgen.net/github/release/ryanduguid/australian-accounting-skills/stable?label=release&color=66023C&labelColor=000000)](https://github.com/ryanduguid/australian-accounting-skills/releases/latest) | [Browser tax and business calculators](https://duguid.com.au/tools/business-calculators/) |
 | Excel LAMBDA financial modelling and GST | [Ozzit](https://github.com/ryanduguid/Ozzit) [![Ozzit latest release](https://badgen.net/github/release/ryanduguid/Ozzit/stable?label=release&color=66023C&labelColor=000000)](https://github.com/ryanduguid/Ozzit/releases/latest) | [Worked GST example](https://duguid.com.au/tools/ozzit/#worked-example) |
-| Xero month-end close and BAS controls | [accounting-review-pipeline](https://github.com/ryanduguid/accounting-review-pipeline) [![accounting-review-pipeline latest release](https://img.shields.io/github/v/release/ryanduguid/accounting-review-pipeline?sort=date&display_name=tag&label=release&labelColor=000000&color=66023C&style=flat)](https://github.com/ryanduguid/accounting-review-pipeline/releases/latest) | [Workpaper Review Gate](https://duguid.com.au/tools/workpaper-review-gate/#worked-example), [Monthly Close Controls](https://duguid.com.au/tools/monthly-close-controls/#worked-example) |
+| Xero month-end close and BAS controls | [MonthEndgame](https://github.com/ryanduguid/MonthEndgame) [![MonthEndgame latest release](https://img.shields.io/github/v/release/ryanduguid/MonthEndgame?sort=date&display_name=tag&label=release&labelColor=000000&color=66023C&style=flat)](https://github.com/ryanduguid/MonthEndgame/releases/latest) | [Workpaper Review Gate](https://duguid.com.au/tools/workpaper-review-gate/#worked-example), [Monthly Close Controls](https://duguid.com.au/tools/monthly-close-controls/#worked-example) |
 | AI accounting governance (APES 110 and TPB Code) | [DrDebits](https://github.com/ryanduguid/DrDebits) [![DrDebits latest release](https://badgen.net/github/release/ryanduguid/DrDebits/stable?label=release&color=66023C&labelColor=000000)](https://github.com/ryanduguid/DrDebits/releases/latest) | [Reproducible evaluations](https://duguid.com.au/evaluate/) |
 | Commonwealth tax legislation and AASB retrieval | [PaulGoodman](https://github.com/ryanduguid/PaulGoodman) [![PaulGoodman latest release](https://badgen.net/github/release/ryanduguid/PaulGoodman/stable?label=release&color=66023C&labelColor=000000)](https://github.com/ryanduguid/PaulGoodman/releases/latest), [aasb-corpus](https://github.com/ryanduguid/aasb-corpus) [![aasb-corpus latest release](https://badgen.net/github/release/ryanduguid/aasb-corpus/stable?label=release&color=66023C&labelColor=000000)](https://github.com/ryanduguid/aasb-corpus/releases/latest) | [Credentials and evidence](https://duguid.com.au/evidence/) |
 
@@ -53,13 +53,13 @@ Verified automated tests: 14,701 passing across all 7 flagship repositories (ver
 
 - **australian-accounting** [aus-accounting-connector/v0.4.3](https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.3), 27 December 2026
 - **PaulGoodman** [v0.18.0](https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.18.0), 27 December 2026
-- **accounting-review-pipeline** [evatt/v1.0.0](https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/evatt/v1.0.0), 26 December 2026
+- **MonthEndgame** [evatt/v1.0.0](https://github.com/ryanduguid/MonthEndgame/releases/tag/evatt/v1.0.0), 26 December 2026
 
 <!-- recent-releases:end -->
 
 ## Try an accounting task
 
-- **Review a month-end close:** [Monthly Close Controls](https://duguid.com.au/tools/monthly-close-controls/#worked-example), part of the [Accounting Review Pipeline](https://github.com/ryanduguid/accounting-review-pipeline).
+- **Review a month-end close:** [Monthly Close Controls](https://duguid.com.au/tools/monthly-close-controls/#worked-example), part of [MonthEndgame](https://github.com/ryanduguid/MonthEndgame).
 - **Explain profit and cash differences:** a [fictional Newcastle cash-flow case](https://duguid.com.au/examples/profit-vs-cash-flow/), with its source in [OzFPA](https://github.com/ryanduguid/OzFPA).
 
 ## Selected upstream work

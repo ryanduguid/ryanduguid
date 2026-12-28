@@ -54,7 +54,7 @@ fn flagship_release_badges_link_to_latest_releases() {
             "https://github.com/ryanduguid/australian-accounting/releases/latest",
             "https://github.com/ryanduguid/australian-accounting-skills/releases/latest",
             "https://github.com/ryanduguid/Ozzit/releases/latest",
-            "https://github.com/ryanduguid/accounting-review-pipeline/releases/latest",
+            "https://github.com/ryanduguid/MonthEndgame/releases/latest",
             "https://github.com/ryanduguid/DrDebits/releases/latest",
             "https://github.com/ryanduguid/PaulGoodman/releases/latest",
             "https://github.com/ryanduguid/aasb-corpus/releases/latest",

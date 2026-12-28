@@ -20,10 +20,10 @@
       "workflow_run": "https://github.com/ryanduguid/Ozzit/actions/runs/50890279359"
     },
     {
-      "name": "accounting-review-pipeline",
+      "name": "MonthEndgame",
       "tests": 2624,
       "commit": "c38f28d0",
-      "workflow_run": "https://github.com/ryanduguid/accounting-review-pipeline/actions/runs/50890968419"
+      "workflow_run": "https://github.com/ryanduguid/MonthEndgame/actions/runs/50890968419"
     },
     {
       "name": "DrDebits",
