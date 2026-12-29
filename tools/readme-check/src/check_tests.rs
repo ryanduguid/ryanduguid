@@ -19,7 +19,7 @@ use std::path::{Path, PathBuf};
 const BADGE: &str = "https://badgen.net/github/release/ryanduguid/Ozzit/stable";
 const LOST: &str = "https://duguid.com.au/croft-manor/";
 const SAMPLE_REVIEW_GATE_RECORD: &str = "\
-Release: review-ready-gate/v1.5.0
+Release: review-ready-gate/v1.5.1
   exit 2: NOT_READY; 3 findings; 1 control not run (paygw_control_gl)
   exit 0: READY; 0 findings; 2 controls not run (paygw_control_gl, prior_findings)
 ";
@@ -181,13 +181,13 @@ fn fixture_readme(extra: &str) -> String {
         .iter()
         .map(|r| format!("[{r}](https://github.com/ryanduguid/{r})"))
         .collect();
-    let repro = review_gate_repro_url("v1.5.0");
+    let repro = review_gate_repro_url("v1.5.1");
     format!(
         "[Ozzit](https://github.com/ryanduguid/Ozzit): 150 native Excel LAMBDA functions plus 5 help tables.\n\
-The [worked BAS example]({REVIEW_GATE_PAGE}) checks 2 fictional packs with Workpaper Review Gate v1.5.0. \
+The [worked BAS example]({REVIEW_GATE_PAGE}) checks 2 fictional packs with Workpaper Review Gate v1.5.1. \
 The incomplete pack returns `NOT_READY` with 3 findings. The corrected pack returns `READY` with no findings. \
 Two controls did not run because the pack omitted the PAYG withholding control account and prior findings. \
-[Reproduce v1.5.0]({repro}).\n\
+[Reproduce v1.5.1]({repro}).\n\
 Run [browser tax and business calculators]({CALCULATORS_PAGE}).\n\
 [badge]({BADGE}) [notes]({OWN_BLOB}AGENTS.md#reusing-this-code) [llms]({OWN_BLOB}llms.txt)\n{}\n\
 ## Flagship tools by domain\n\n\
@@ -211,16 +211,16 @@ fn fixture_llms(extra_optional: &str) -> String {
         .iter()
         .map(|r| format!("- [{r}](https://github.com/ryanduguid/{r}): flagship."))
         .collect();
-    let repro = review_gate_repro_url("v1.5.0");
+    let repro = review_gate_repro_url("v1.5.1");
     format!(
         "# Ryan Duguid\n\n\
 > Summary with browser tax and business calculators.\n\n\
 - Credentials: {}\n\n\
 ## Start here\n\n\
 - [Browser tax and business calculators]({CALCULATORS_PAGE}): business, individual tax and standalone Australian calculators.\n\
-- [Workpaper Review Gate worked example]({REVIEW_GATE_PAGE}): checks 2 fictional packs with Workpaper Review Gate v1.5.0. \
+- [Workpaper Review Gate worked example]({REVIEW_GATE_PAGE}): checks 2 fictional packs with Workpaper Review Gate v1.5.1. \
 The incomplete pack returns `NOT_READY` with 3 findings. The corrected pack returns `READY` with no findings. \
-Two controls did not run because the pack omitted the PAYG withholding control account and prior findings. Reproduce v1.5.0: {repro}.\n\
+Two controls did not run because the pack omitted the PAYG withholding control account and prior findings. Reproduce v1.5.1: {repro}.\n\
 - [Evidence](https://duguid.com.au/evidence/): evidence.\n\n\
 ## Repositories\n\n\
 {}\n\n\
@@ -630,7 +630,7 @@ fn review_gate_record_drift_and_transient_failures_are_reported() {
     assert_eq!(code, 1);
     assert!(messages.contains("Workpaper Review Gate: record.txt is missing"));
 
-    let bumped_record = SAMPLE_REVIEW_GATE_RECORD.replace("v1.5.0", "v1.6.0");
+    let bumped_record = SAMPLE_REVIEW_GATE_RECORD.replace("v1.5.1", "v1.6.0");
     let mut bumped = world(150, 5).ok(REVIEW_GATE_RECORD, &bumped_record);
     let (code, messages) = drift(&mut bumped, &fixture_readme(""));
     assert_eq!(code, 1);
