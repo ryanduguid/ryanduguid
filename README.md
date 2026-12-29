@@ -25,11 +25,11 @@ Skills are instructions an agent follows; MCP runs the calculations. Neither rep
 
 ## Check a BAS workpaper pack
 
-The [worked BAS example](https://duguid.com.au/tools/workpaper-review-gate/#worked-example) checks 2 fictional packs with Workpaper Review Gate v1.5.0. The incomplete pack returns `NOT_READY` with 3 findings. The corrected pack returns `READY` with no findings. Two controls did not run because the pack omitted the PAYG withholding control account and prior findings. A reviewer still decides whether to sign off.
+The [worked BAS example](https://duguid.com.au/tools/workpaper-review-gate/#worked-example) checks 2 fictional packs with Workpaper Review Gate v1.5.1. The incomplete pack returns `NOT_READY` with 3 findings. The corrected pack returns `READY` with no findings. Two controls did not run because the pack omitted the PAYG withholding control account and prior findings. A reviewer still decides whether to sign off.
 
 READY means no configured check tripped on the files present, so the pack can go to a reviewer. It is not approval and not lodgement.
 
-[Reproduce v1.5.0](https://github.com/ryanduguid/MonthEndgame/blob/review-ready-gate/v1.5.0/packages/review-ready-gate/examples/README.md) · [Star MonthEndgame](https://github.com/ryanduguid/MonthEndgame)
+[Reproduce v1.5.1](https://github.com/ryanduguid/MonthEndgame/blob/review-ready-gate/v1.5.1/packages/review-ready-gate/examples/README.md) · [Star MonthEndgame](https://github.com/ryanduguid/MonthEndgame)
 
 ## Flagship tools by domain
 
