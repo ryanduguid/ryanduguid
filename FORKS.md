@@ -1,12 +1,12 @@
 # Contribution forks
 
-This account had 22 public contribution forks and 42 open upstream pull requests on 30 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
+This account had 22 public contribution forks and 40 open upstream pull requests on 30 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
 
 The open tables show where each contribution started. [Recent contributions no longer open](#recent-contributions-no-longer-open) records the outcome and links to the upstream pull request.
 
 ## Active forks
 
-Nineteen forks held 33 open upstream pull requests. The [other 3 forks](#forks-with-no-open-contribution) had none.
+Eighteen forks held 31 open upstream pull requests. The [other 4 forks](#forks-with-no-open-contribution) had none.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
@@ -19,14 +19,13 @@ Nineteen forks held 33 open upstream pull requests. The [other 3 forks](#forks-w
 | [awesome-ai-in-finance](https://github.com/ryanduguid/awesome-ai-in-finance) | [georgezouq/awesome-ai-in-finance](https://github.com/georgezouq/awesome-ai-in-finance) | [#448](https://github.com/georgezouq/awesome-ai-in-finance/pull/448) |
 | [bank-statement-import](https://github.com/ryanduguid/bank-statement-import) | [OCA/bank-statement-import](https://github.com/OCA/bank-statement-import) | [#1073](https://github.com/OCA/bank-statement-import/pull/1073); [#1022](https://github.com/OCA/bank-statement-import/pull/1022) |
 | [beancount](https://github.com/ryanduguid/beancount) | [beancount/beancount](https://github.com/beancount/beancount) | [#1104](https://github.com/beancount/beancount/pull/1104); [#1103](https://github.com/beancount/beancount/pull/1103); [#1100](https://github.com/beancount/beancount/pull/1100); [#1099](https://github.com/beancount/beancount/pull/1099); [#1098](https://github.com/beancount/beancount/pull/1098); [#1092](https://github.com/beancount/beancount/pull/1092) |
-| [calamine](https://github.com/ryanduguid/calamine) | [tafia/calamine](https://github.com/tafia/calamine) | [#903](https://github.com/tafia/calamine/pull/903) |
 | [codeburn](https://github.com/ryanduguid/codeburn) | [getagentseal/codeburn](https://github.com/getagentseal/codeburn) | [#2147](https://github.com/getagentseal/codeburn/pull/2147) |
 | [fimod](https://github.com/ryanduguid/fimod) | [pytgaen/fimod](https://github.com/pytgaen/fimod) | [#63](https://github.com/pytgaen/fimod/pull/63) |
 | [hermes-agent](https://github.com/ryanduguid/hermes-agent) | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | [#175810](https://github.com/NousResearch/hermes-agent/pull/175810) |
 | [langchain-example](https://github.com/ryanduguid/langchain-example) | [openaccountants/langchain-example](https://github.com/openaccountants/langchain-example) | [#2](https://github.com/openaccountants/langchain-example/pull/2) |
 | [ledger](https://github.com/ryanduguid/ledger) | [ledger/ledger](https://github.com/ledger/ledger) | [#3396](https://github.com/ledger/ledger/pull/3396) |
 | [marketplace](https://github.com/ryanduguid/marketplace) | [openaccountants/marketplace](https://github.com/openaccountants/marketplace) | [#1](https://github.com/openaccountants/marketplace/pull/1) |
-| [moneymanagerex](https://github.com/ryanduguid/moneymanagerex) | [moneymanagerex/moneymanagerex](https://github.com/moneymanagerex/moneymanagerex) | [#8700](https://github.com/moneymanagerex/moneymanagerex/pull/8700); [#8699](https://github.com/moneymanagerex/moneymanagerex/pull/8699); [#8698](https://github.com/moneymanagerex/moneymanagerex/pull/8698); [#8642](https://github.com/moneymanagerex/moneymanagerex/pull/8642) |
+| [moneymanagerex](https://github.com/ryanduguid/moneymanagerex) | [moneymanagerex/moneymanagerex](https://github.com/moneymanagerex/moneymanagerex) | [#8699](https://github.com/moneymanagerex/moneymanagerex/pull/8699); [#8698](https://github.com/moneymanagerex/moneymanagerex/pull/8698); [#8642](https://github.com/moneymanagerex/moneymanagerex/pull/8642) |
 | [oss-fuzz](https://github.com/ryanduguid/oss-fuzz) | [google/oss-fuzz](https://github.com/google/oss-fuzz) | [#16911](https://github.com/google/oss-fuzz/pull/16911) |
 | [tiberius](https://github.com/ryanduguid/tiberius) | [tiberius-rs/tiberius](https://github.com/tiberius-rs/tiberius) | [#484](https://github.com/tiberius-rs/tiberius/pull/484) |
 
@@ -62,7 +61,7 @@ Pull requests merged or closed since 13 September 2026:
 - books: [#1564](https://github.com/frappe/books/pull/1564) closed 22 October 2026.
 - cacheout: [#46](https://github.com/dgilland/cacheout/pull/46) merged 18 October 2026.
 - cachetools: [#434](https://github.com/tkem/cachetools/pull/434) merged 8 October 2026.
-- calamine: [#763](https://github.com/tafia/calamine/pull/763) merged 31 October 2026.
+- calamine: [#903](https://github.com/tafia/calamine/pull/903) merged 30 December 2026. [#763](https://github.com/tafia/calamine/pull/763) merged 31 October 2026.
 - cerberus: [#655](https://github.com/pyeve/cerberus/pull/655) closed 2 November 2026.
 - claude-code-plugin: [#1](https://github.com/openaccountants/claude-code-plugin/pull/1) merged 8 December 2026.
 - clawdog-calculator-api-integration-kit: [#3](https://github.com/lodgeit-labs/clawdog-calculator-api-integration-kit/pull/3) closed 22 October 2026.
@@ -104,7 +103,7 @@ Pull requests merged or closed since 13 September 2026:
 - mindee-vat-demo: [#2](https://github.com/openaccountants/mindee-vat-demo/pull/2) merged 8 December 2026.
 - mock-data-holder-nodejs: [#29](https://github.com/ConsumerDataStandardsAustralia/mock-data-holder-nodejs/pull/29) closed 22 October 2026.
 - money: [#419](https://github.com/Dintero/money/pull/419) merged 30 October 2026; [#417](https://github.com/Dintero/money/pull/417) merged 17 October 2026; [#411](https://github.com/Dintero/money/pull/411) merged 2 October 2026.
-- moneymanagerex: [#8557](https://github.com/moneymanagerex/moneymanagerex/pull/8557) merged 2 October 2026; [#8556](https://github.com/moneymanagerex/moneymanagerex/pull/8556) merged 2 October 2026; [#8547](https://github.com/moneymanagerex/moneymanagerex/pull/8547) merged 24 September 2026.
+- moneymanagerex: [#8700](https://github.com/moneymanagerex/moneymanagerex/pull/8700) merged 30 December 2026. [#8557](https://github.com/moneymanagerex/moneymanagerex/pull/8557) merged 2 October 2026; [#8556](https://github.com/moneymanagerex/moneymanagerex/pull/8556) merged 2 October 2026; [#8547](https://github.com/moneymanagerex/moneymanagerex/pull/8547) merged 24 September 2026.
 - Netryx-Astra-V2-Geolocation-Tool: [#23](https://github.com/sparkyniner/Netryx-Astra-V2-Geolocation-Tool/pull/23) closed 29 October 2026.
 - odoo: [#302783](https://github.com/odoo/odoo/pull/302783) closed 15 December 2026.
 - ofxtools: [#207](https://github.com/csingley/ofxtools/pull/207) merged 5 October 2026.
@@ -188,10 +187,11 @@ On 29 December 2026, 16 issues opened from this account remained open in other o
 
 ## Forks with no open contribution
 
-Review these 3 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
+Review these 4 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
 
 | Fork | Upstream | Notes |
 | --- | --- | --- |
+| [calamine](https://github.com/ryanduguid/calamine) | [tafia/calamine](https://github.com/tafia/calamine) | [#903](https://github.com/tafia/calamine/pull/903) merged 30 December 2026 |
 | [openaccountants](https://github.com/ryanduguid/openaccountants) | [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#3307](https://github.com/openaccountants/openaccountants/pull/3307) and [#3306](https://github.com/openaccountants/openaccountants/pull/3306) closed 28 December 2026 |
 | [rustyard](https://github.com/ryanduguid/rustyard) | [rustyardorg/rustyard](https://github.com/rustyardorg/rustyard) | [#637](https://github.com/rustyardorg/rustyard/pull/637) and [#628](https://github.com/rustyardorg/rustyard/pull/628) merged 28 December 2026 |
 | [tax-doc-classifier-au](https://github.com/ryanduguid/tax-doc-classifier-au) | [kyotofin/tax-doc-classifier](https://github.com/kyotofin/tax-doc-classifier) | Archived Australian pilot; [#6](https://github.com/kyotofin/tax-doc-classifier/pull/6) and [#5](https://github.com/kyotofin/tax-doc-classifier/pull/5) closed 2 November 2026 |
