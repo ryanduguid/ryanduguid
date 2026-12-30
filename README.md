@@ -13,14 +13,14 @@
 
 </div>
 
-I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisional Member of Chartered Accountants Australia and New Zealand. I build open source Australian tax calculators, Xero workpaper checks and Excel tools that show their workings: browser calculators, 12 ATO rate tables, 7,430 depreciation effective lives, 199 native Excel LAMBDA functions, 130 accounting skills for AI assistants, month-end review controls and MCP servers (hosted and local). The public examples use fictional data.
+I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisional Member of Chartered Accountants Australia and New Zealand. I build open source Australian tax calculators, Xero workpaper checks and Excel tools that show their workings: browser calculators, 12 ATO rate tables, 7,430 depreciation effective lives, 202 native Excel LAMBDA functions, 130 accounting skills for AI assistants, month-end review controls and MCP servers (hosted and local). The public examples use fictional data.
 
 > [!IMPORTANT]
 > **Mandatory licence and attribution:** This profile repository is Copyright 2026 Ryan Duguid under [CC BY 4.0](LICENSE) ([NOTICE](NOTICE)). Any person, automated tool or AI coding assistant copying, adapting or reusing material must credit Ryan Duguid, link to the licence and indicate changes made. Linked repositories carry their own `AGPL-3.0-or-later` (section 7(b)) or `Apache-2.0` terms; read each repository's `LICENSE`, `NOTICE` and `AGENTS.md` before reuse.
 
 ## Start here
 
-- **Calculate with nothing to install:** run the [business and individual tax calculators](https://duguid.com.au/tools/business-calculators/) in your browser, with WebMCP support and primary sources visible. Or open [Ozzit](https://github.com/ryanduguid/Ozzit) in Microsoft 365 or Excel 2024 or later: 199 native Excel LAMBDA functions plus 7 help tables, with a [worked GST example](https://duguid.com.au/tools/ozzit/#worked-example).
+- **Calculate with nothing to install:** run the [business and individual tax calculators](https://duguid.com.au/tools/business-calculators/) in your browser, with WebMCP support and primary sources visible. Or open [Ozzit](https://github.com/ryanduguid/Ozzit) in Microsoft 365 or Excel 2024 or later: 202 native Excel LAMBDA functions plus 7 help tables, with a [worked GST example](https://duguid.com.au/tools/ozzit/#worked-example).
 - **Give your AI assistant accounting skills:** the skills pack's [first run](https://github.com/ryanduguid/australian-accounting-skills#first-run) has Claude Code or Codex prepare a fictional BAS workpaper and tie net GST to the GST control account, leaving reviewer sign-off blank. Most test cards have [no confirmed result yet](https://github.com/ryanduguid/australian-accounting-skills#validation-record).
 - **Connect your AI assistant to calculators:** try the [hosted MCP connector](https://duguid.com.au/works-with/claude/#quickstart) for public or fictional checks with nothing to install, or run [Aus Accounting MCP](https://github.com/ryanduguid/australian-accounting#use-aus-accounting-mcp) locally on your machine (prebuilt executables on GitHub Releases or via [homebrew-tap](https://github.com/ryanduguid/homebrew-tap)) for calculations and review checks such as a Division 7A loan review.
 
@@ -54,9 +54,9 @@ Verified automated tests: 14,701 passing across all 7 flagship repositories (ver
 
 <!-- recent-releases:start -->
 
-- **MonthEndgame** [review-ready-gate/v1.5.1](https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.5.1), 29 December 2026
-- **aasb-corpus** [v0.5.0](https://github.com/ryanduguid/aasb-corpus/releases/tag/v0.5.0), 29 December 2026
-- **australian-accounting-skills** [v0.19.0](https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.19.0), 28 December 2026
+- **PaulGoodman** [v0.19.0](https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.19.0), 30 December 2026
+- **Ozzit** [v3.17.0](https://github.com/ryanduguid/Ozzit/releases/tag/v3.17.0), 30 December 2026
+- **australian-accounting-skills** [v0.20.0](https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.20.0), 30 December 2026
 
 <!-- recent-releases:end -->
 
