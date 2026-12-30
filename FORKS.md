@@ -1,12 +1,12 @@
 # Contribution forks
 
-This account had 23 public contribution forks and 41 open upstream pull requests on 29 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
+This account had 22 public contribution forks and 42 open upstream pull requests on 30 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
 
 The open tables show where each contribution started. [Recent contributions no longer open](#recent-contributions-no-longer-open) records the outcome and links to the upstream pull request.
 
 ## Active forks
 
-Eighteen forks held 32 open upstream pull requests. The [other 5 forks](#forks-with-no-open-contribution) had none.
+Nineteen forks held 33 open upstream pull requests. The [other 3 forks](#forks-with-no-open-contribution) had none.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
@@ -27,6 +27,7 @@ Eighteen forks held 32 open upstream pull requests. The [other 5 forks](#forks-w
 | [ledger](https://github.com/ryanduguid/ledger) | [ledger/ledger](https://github.com/ledger/ledger) | [#3396](https://github.com/ledger/ledger/pull/3396) |
 | [marketplace](https://github.com/ryanduguid/marketplace) | [openaccountants/marketplace](https://github.com/openaccountants/marketplace) | [#1](https://github.com/openaccountants/marketplace/pull/1) |
 | [moneymanagerex](https://github.com/ryanduguid/moneymanagerex) | [moneymanagerex/moneymanagerex](https://github.com/moneymanagerex/moneymanagerex) | [#8700](https://github.com/moneymanagerex/moneymanagerex/pull/8700); [#8699](https://github.com/moneymanagerex/moneymanagerex/pull/8699); [#8698](https://github.com/moneymanagerex/moneymanagerex/pull/8698); [#8642](https://github.com/moneymanagerex/moneymanagerex/pull/8642) |
+| [oss-fuzz](https://github.com/ryanduguid/oss-fuzz) | [google/oss-fuzz](https://github.com/google/oss-fuzz) | [#16911](https://github.com/google/oss-fuzz/pull/16911) |
 | [tiberius](https://github.com/ryanduguid/tiberius) | [tiberius-rs/tiberius](https://github.com/tiberius-rs/tiberius) | [#484](https://github.com/tiberius-rs/tiberius/pull/484) |
 
 ## Open pull requests from upstream branches
@@ -187,14 +188,12 @@ On 29 December 2026, 16 issues opened from this account remained open in other o
 
 ## Forks with no open contribution
 
-Review these 5 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
+Review these 3 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
 
 | Fork | Upstream | Notes |
 | --- | --- | --- |
-| [beancount-import](https://github.com/ryanduguid/beancount-import) | [jbms/beancount-import](https://github.com/jbms/beancount-import) | [#309](https://github.com/jbms/beancount-import/pull/309) merged 29 December 2026 |
 | [openaccountants](https://github.com/ryanduguid/openaccountants) | [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#3307](https://github.com/openaccountants/openaccountants/pull/3307) and [#3306](https://github.com/openaccountants/openaccountants/pull/3306) closed 28 December 2026 |
 | [rustyard](https://github.com/ryanduguid/rustyard) | [rustyardorg/rustyard](https://github.com/rustyardorg/rustyard) | [#637](https://github.com/rustyardorg/rustyard/pull/637) and [#628](https://github.com/rustyardorg/rustyard/pull/628) merged 28 December 2026 |
-| [tabularis-cockroachdb-plugin](https://github.com/ryanduguid/tabularis-cockroachdb-plugin) | [TabularisDB/tabularis-cockroachdb-plugin](https://github.com/TabularisDB/tabularis-cockroachdb-plugin) | [#208](https://github.com/TabularisDB/tabularis-cockroachdb-plugin/pull/208) merged 29 December 2026 |
 | [tax-doc-classifier-au](https://github.com/ryanduguid/tax-doc-classifier-au) | [kyotofin/tax-doc-classifier](https://github.com/kyotofin/tax-doc-classifier) | Archived Australian pilot; [#6](https://github.com/kyotofin/tax-doc-classifier/pull/6) and [#5](https://github.com/kyotofin/tax-doc-classifier/pull/5) closed 2 November 2026 |
 
 Before their forks were deleted by 16 November 2026, `ledger` held 3 unsent code fixes (`cbb342e`, `fcc907d`, `1d0efc4`), `moneymanagerex` held 1 (`fcb6479`) and `Xero-OpenAPI` held 7 contract and tooling fixes (`0fe895f`, `0b480d6`, `7d45286`, `491bc08`, `4bf3b35`, `162000d`, `229269c`). The account has since forked `ledger` and `moneymanagerex` again.
