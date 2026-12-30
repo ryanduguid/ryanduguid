@@ -40,7 +40,7 @@ This file indexes the GitHub repositories; links to package folders point to the
 
 ## Reuse
 
-- [Reusing this material](https://github.com/ryanduguid/ryanduguid/blob/main/AGENTS.md#mandatory-licence-and-attribution): Ryan Duguid's work under CC BY 4.0; sharing it requires credit, the licence or a link to it and a note of any changes made.
+- [Reusing this material](https://github.com/ryanduguid/ryanduguid/blob/main/AGENTS.md#reusing-this-code): Ryan Duguid's work under CC BY 4.0; sharing it requires credit, the licence or a link to it and a note of any changes made.
 
 ## Boundary
 
