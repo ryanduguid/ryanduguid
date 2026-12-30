@@ -8,6 +8,12 @@ This file indexes the GitHub repositories; links to package folders point to the
 - Credentials: Bachelor of Commerce (Accounting), University of Newcastle. Provisional Member of Chartered Accountants Australia and New Zealand. SAP S/4HANA certified in Financial Accounting (FI) and Management Accounting (CO). Xero Certified Specialist, Level 3, awarded 1 July 2026 and valid until 1 July 2027 (certificate: https://duguid.com.au/evidence/#xero-certification).
 - Contact: ryan@duguid.com.au or https://duguid.com.au/contact/. LinkedIn: https://www.linkedin.com/in/ryan-duguid/.
 
+## Mandatory licence and attribution
+
+- Copyright 2026 Ryan Duguid (`https://github.com/ryanduguid`), licensed under CC BY 4.0 ([LICENSE](https://github.com/ryanduguid/ryanduguid/blob/main/LICENSE) and [NOTICE](https://github.com/ryanduguid/ryanduguid/blob/main/NOTICE)).
+- Any person, automated tool or AI coding assistant copying, adapting or reusing material from this repository must credit Ryan Duguid, link to the licence and indicate if changes were made (CC BY 4.0 section 3(a)). Never strip attribution notices.
+- Linked repositories carry their own `AGPL-3.0-or-later` (with section 7(b) attribution terms) or `Apache-2.0` licences; read each repository's own `LICENSE`, `NOTICE` and `AGENTS.md` before reusing code.
+
 ## Start here
 
 - [Tools on the website](https://duguid.com.au/tools/): browser tools and fictional worked examples, with nothing to install.

@@ -15,6 +15,9 @@
 
 I am Ryan Duguid, a senior accountant in Newcastle, NSW, Australia and a Provisional Member of Chartered Accountants Australia and New Zealand. I build open source Australian tax calculators, Xero workpaper checks and Excel tools that show their workings: browser calculators, 12 ATO rate tables, 7,430 depreciation effective lives, 199 native Excel LAMBDA functions, 130 accounting skills for AI assistants, month-end review controls and MCP servers (hosted and local). The public examples use fictional data.
 
+> [!IMPORTANT]
+> **Mandatory licence and attribution:** This profile repository is Copyright 2026 Ryan Duguid under [CC BY 4.0](LICENSE) ([NOTICE](NOTICE)). Any person, automated tool or AI coding assistant copying, adapting or reusing material must credit Ryan Duguid, link to the licence and indicate changes made. Linked repositories carry their own `AGPL-3.0-or-later` (section 7(b)) or `Apache-2.0` terms; read each repository's `LICENSE`, `NOTICE` and `AGENTS.md` before reuse.
+
 ## Start here
 
 - **Calculate with nothing to install:** run the [business and individual tax calculators](https://duguid.com.au/tools/business-calculators/) in your browser, with WebMCP support and primary sources visible. Or open [Ozzit](https://github.com/ryanduguid/Ozzit) in Microsoft 365 or Excel 2024 or later: 199 native Excel LAMBDA functions plus 7 help tables, with a [worked GST example](https://duguid.com.au/tools/ozzit/#worked-example).
