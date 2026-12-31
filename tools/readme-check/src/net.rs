@@ -7,8 +7,10 @@
 //!
 //! A URL that still fails with a timeout, 429 or 5xx is inconclusive: badge and
 //! credential hosts rate-limit runners, and a brief outage is not a dead link.
-//! An HTTP 999 response does not retry and is a refusal: reported, never a
-//! finding. Other 4xx, a DNS failure or another transport failure is a dead link.
+//! An HTTP 999 response does not retry and is a refusal: recorded as unverified
+//! for link-liveness checks rather than a dead link, whilst verification
+//! sources still treat it as unreadable. Other 4xx, a DNS failure or another
+//! transport failure is a dead link.
 
 use std::time::Duration;
 

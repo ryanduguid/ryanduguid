@@ -19,6 +19,7 @@
 mod check;
 mod facts;
 mod forks;
+mod forks_totals;
 mod html;
 mod issue;
 mod llms;

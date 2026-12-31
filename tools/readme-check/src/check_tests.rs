@@ -328,15 +328,22 @@ fn a_wrong_function_count_is_drift() {
 #[test]
 fn a_dead_link_is_drift() {
     let mut net = world(150, 5).script(LOST, vec![status(404, "")]);
-    let (code, messages) = drift_with(
-        &mut net,
+    let report = run(
         &fixture_readme(&format!("[Croft Manor]({LOST})")),
         &fixture_llms(&format!("- [Croft Manor]({LOST}): lost.\n")),
+        &root(),
         today(),
+        &mut net,
     );
+    let messages: Vec<&str> = report.findings.iter().map(|(_, m)| m.as_str()).collect();
     assert_eq!(
-        (code, messages),
+        (report.exit_code(), messages.join("\n")),
         (1, format!("Dead link: {LOST}: HTTP 404"))
+    );
+    assert!(
+        !report.checked.iter().any(|item| item.contains(LOST)),
+        "dead link must not appear in checked: {:?}",
+        report.checked
     );
 }
 
@@ -360,7 +367,7 @@ fn a_999_refusal_is_checked_not_a_finding() {
     const REFUSED: &str = "https://www.linkedin.com/in/croft-manor/";
     let mut net = world(150, 5).script(REFUSED, vec![status(999, "")]);
     let report = run(
-        &fixture_readme(&format!("[Profile]({REFUSED})")),
+        &fixture_readme(&format!("[Profile]({REFUSED}) [About]({REFUSED}#about)")),
         &fixture_llms(""),
         &root(),
         today(),
@@ -368,7 +375,59 @@ fn a_999_refusal_is_checked_not_a_finding() {
     );
     assert_eq!(report.exit_code(), 0, "{:?}", report.findings);
     assert!(report.findings.is_empty());
-    assert!(report.checked.iter().any(|item| item.contains(REFUSED)));
+    let expected =
+        format!("Unverified link: {REFUSED}: HTTP 999 (the host refuses automated clients)");
+    assert_eq!(
+        report
+            .checked
+            .iter()
+            .filter(|item| *item == &expected)
+            .count(),
+        1,
+        "expected deduplicated unverified refusal in checked: {:?}",
+        report.checked
+    );
+    assert!(
+        !report.checked.iter().any(|item| item.contains("Dead link")),
+        "refused link must not be labelled dead: {:?}",
+        report.checked
+    );
+}
+
+#[test]
+fn a_999_on_a_verification_source_is_inconclusive() {
+    let fact = &FACTS[0];
+    let mut net = world(150, 5).script(fact.url, vec![status(999, "")]);
+    let report = run(
+        &fixture_readme(""),
+        &fixture_llms(""),
+        &root(),
+        today(),
+        &mut net,
+    );
+    assert_eq!(report.exit_code(), 2, "{:?}", report.findings);
+    let expected_finding = format!(
+        "{}: {}: HTTP 999 (the host refuses automated clients)",
+        fact.name, fact.url
+    );
+    assert!(
+        report
+            .findings
+            .iter()
+            .any(|(_, msg)| msg == &expected_finding),
+        "expected inconclusive finding for refused fact source: {:?}",
+        report.findings
+    );
+    let unverified_count = report
+        .checked
+        .iter()
+        .filter(|item| item.starts_with(&format!("Unverified link: {}:", fact.url)))
+        .count();
+    assert_eq!(
+        unverified_count, 1,
+        "fact URL refusal must be logged once for links(), not duplicated by fact(): {:?}",
+        report.checked
+    );
 }
 
 #[test]
