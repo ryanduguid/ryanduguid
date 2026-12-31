@@ -2,6 +2,7 @@
 //! `ryanduguid`, open upstream pull requests opened from fork branches and
 //! open upstream pull requests opened from branches inside upstream projects.
 
+use crate::forks_totals::{self, Totals};
 use crate::net::{Outcome, Transport, fetch};
 use crate::readme;
 use crate::releases::{OWNER, safe_name};
@@ -42,6 +43,7 @@ pub struct Document {
     pub active_forks: BTreeMap<String, BTreeSet<String>>,
     pub upstream_branch_prs: BTreeSet<String>,
     pub inactive_forks: BTreeSet<String>,
+    pub totals: Totals,
 }
 
 #[derive(Debug, Default, PartialEq, Eq)]
@@ -51,14 +53,17 @@ pub struct LiveState {
     pub upstream_branch_prs: BTreeSet<String>,
 }
 
-/// Parses `FORKS.md`'s fork and open-PR tables.
+/// Parses `FORKS.md`'s fork tables, open-PR tables and stated summary totals.
 pub fn parse_document(markdown: &str) -> Result<Document, String> {
     let shown = readme::visible(markdown);
     let active_section = section(&shown, ACTIVE_HEADING)?;
     let upstream_section = section(&shown, UPSTREAM_HEADING)?;
     let inactive_section = section(&shown, INACTIVE_HEADING)?;
 
-    let mut doc = Document::default();
+    let mut doc = Document {
+        totals: forks_totals::parse(&shown, active_section, upstream_section, inactive_section),
+        ..Document::default()
+    };
     parse_active_rows(active_section, &mut doc.active_forks)?;
     parse_upstream_rows(upstream_section, &mut doc.upstream_branch_prs)?;
     parse_inactive_rows(inactive_section, &doc.active_forks, &mut doc.inactive_forks)?;
@@ -390,6 +395,13 @@ pub fn compare(doc: &Document, live: &LiveState) -> Vec<String> {
         "upstream-branch pull request(s) no longer open",
         &doc_up,
         &live_up,
+    );
+    forks_totals::compare(
+        doc.totals,
+        &doc.active_forks,
+        &doc.upstream_branch_prs,
+        &doc.inactive_forks,
+        &mut findings,
     );
     findings
 }

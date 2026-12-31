@@ -48,6 +48,11 @@ impl Report {
     }
 }
 
+enum Refusal {
+    Inconclusive,
+    UnverifiedLink,
+}
+
 struct Checker<'a> {
     transport: &'a mut dyn Transport,
     pages: HashMap<String, Outcome>,
@@ -86,23 +91,39 @@ pub fn run(
 }
 
 impl Checker<'_> {
-    /// The page body, fetched once per URL. A failure is reported on every use,
-    /// naming `what` needed it.
+    /// The page body of a verification source, fetched once per URL. Any
+    /// failure, including an HTTP 999 refusal, is recorded as a finding naming
+    /// `what` needed it.
     fn page(&mut self, url: &str, what: &str) -> Option<String> {
+        self.fetch_page(url, what, Refusal::Inconclusive)
+    }
+
+    /// Checks a remote link's liveness once per URL. An HTTP 999 refusal is
+    /// recorded in `checked` as unverified rather than a dead link.
+    fn link_page(&mut self, url: &str) -> Option<String> {
+        self.fetch_page(url, "Dead link", Refusal::UnverifiedLink)
+    }
+
+    fn fetch_page(&mut self, url: &str, what: &str, refusal: Refusal) -> Option<String> {
         let transport = &mut *self.transport;
         let outcome = self
             .pages
             .entry(url.to_owned())
-            .or_insert_with(|| fetch(transport, url))
-            .clone();
+            .or_insert_with(|| fetch(transport, url));
         let (severity, why) = match outcome {
-            Outcome::Ok(body) => return Some(body),
-            Outcome::Dead(why) => (Severity::Drift, why),
-            Outcome::Transient(why) => (Severity::Inconclusive, why),
-            Outcome::Refused(why) => {
-                self.report.checked.push(format!("{what}: {url}: {why}"));
-                return None;
-            }
+            Outcome::Ok(body) => return Some(body.clone()),
+            Outcome::Dead(why) => (Severity::Drift, why.as_str()),
+            Outcome::Transient(why) => (Severity::Inconclusive, why.as_str()),
+            Outcome::Refused(why) => match refusal {
+                Refusal::Inconclusive => (Severity::Inconclusive, why.as_str()),
+                Refusal::UnverifiedLink => {
+                    let note = format!("Unverified link: {url}: {why}");
+                    if !self.report.checked.contains(&note) {
+                        self.report.checked.push(note);
+                    }
+                    return None;
+                }
+            },
         };
         self.report
             .findings
@@ -179,7 +200,7 @@ impl Checker<'_> {
             }
             return;
         }
-        let Some(body) = self.page(base, "Dead link") else {
+        let Some(body) = self.link_page(base) else {
             return;
         };
         let Some(fragment) = fragment else { return };
