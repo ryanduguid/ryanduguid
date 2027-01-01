@@ -1,6 +1,8 @@
-//! Verifies `FORKS.md` against the GitHub REST API: public forks owned by
-//! `ryanduguid`, open upstream pull requests opened from fork branches and
-//! open upstream pull requests opened from branches inside upstream projects.
+//! Verifies `FORKS.md` against the GitHub REST API: every listed fork is public,
+//! every listed pull request is `ryanduguid`'s and sits under the repository it
+//! came from, and the stated totals match the tables. A list that is only
+//! behind, because a fork or pull request is new or a listed pull request has
+//! since closed, passes: `forks_update.rs` brings it up to date.
 
 use crate::forks_totals::{self, Totals};
 use crate::net::{Outcome, Transport, fetch};
@@ -11,14 +13,14 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 pub const PATH: &str = "FORKS.md";
-const ACTIVE_HEADING: &str = "## Active forks";
-const UPSTREAM_HEADING: &str = "## Open pull requests from upstream branches";
-const INACTIVE_HEADING: &str = "## Forks with no open contribution";
-const OWN_REPO_PREFIX: &str = "https://github.com/ryanduguid/";
-const GITHUB_PREFIX: &str = "https://github.com/";
-const API_REPOS_PREFIX: &str = "https://api.github.com/repos/";
+pub(crate) const ACTIVE_HEADING: &str = "## Active forks";
+pub(crate) const UPSTREAM_HEADING: &str = "## Open pull requests from upstream branches";
+pub(crate) const INACTIVE_HEADING: &str = "## Forks with no open contribution";
+pub(crate) const OWN_REPO_PREFIX: &str = "https://github.com/ryanduguid/";
+pub(crate) const GITHUB_PREFIX: &str = "https://github.com/";
+pub(crate) const API_REPOS_PREFIX: &str = "https://api.github.com/repos/";
 const PAGE: usize = 100;
-const LABEL: &str = "FORKS.md check";
+pub(crate) const LABEL: &str = "FORKS.md check";
 
 pub(crate) const OPEN_PRS_QUERY: &str =
     "is%3Apr+is%3Aopen+author%3Aryanduguid+-user%3Aryanduguid+-user%3AyungSNAT+is%3Apublic";
@@ -140,7 +142,7 @@ fn parse_inactive_rows(
     Ok(())
 }
 
-fn section<'a>(markdown: &'a str, heading: &str) -> Result<&'a str, String> {
+pub(crate) fn section<'a>(markdown: &'a str, heading: &str) -> Result<&'a str, String> {
     readme::section(markdown, heading)
         .ok_or_else(|| format!("FORKS.md: missing '{heading}' section"))
 }
@@ -211,7 +213,7 @@ pub(crate) fn is_pr_url(url: &str) -> bool {
         && num.bytes().all(|b| b.is_ascii_digit())
 }
 
-fn fetch_json(transport: &mut dyn Transport, url: &str) -> Result<Value, FetchIssue> {
+pub(crate) fn fetch_json(transport: &mut dyn Transport, url: &str) -> Result<Value, FetchIssue> {
     let fail = |transient: bool, why: String| FetchIssue {
         transient,
         message: format!("{LABEL}: {url}: {why}"),
@@ -265,33 +267,111 @@ fn live_forks(transport: &mut dyn Transport) -> Result<BTreeSet<String>, FetchIs
 }
 
 fn live_open_prs(transport: &mut dyn Transport, state: &mut LiveState) -> Result<(), FetchIssue> {
-    for page in 1.. {
-        let url = format!(
-            "https://api.github.com/search/issues?q={OPEN_PRS_QUERY}&per_page={PAGE}&page={page}"
-        );
-        let data = fetch_json(transport, &url)?;
-        if data["incomplete_results"].as_bool() == Some(true) {
-            return Err(FetchIssue {
-                transient: true,
-                message: format!("{LABEL}: {url}: search results were incomplete"),
-            });
-        }
-        let items = data["items"]
-            .as_array()
-            .ok_or_else(|| format!("{LABEL}: {url}: missing items list"))?;
-        for item in items {
-            classify_open_pr(
-                item,
-                transport,
-                &mut state.active_forks,
-                &mut state.upstream_branch_prs,
-            )?;
-        }
-        if items.len() < PAGE {
-            break;
-        }
+    for item in search(transport, OPEN_PRS_QUERY)? {
+        classify_open_pr(
+            &item,
+            transport,
+            &mut state.active_forks,
+            &mut state.upstream_branch_prs,
+        )?;
     }
     Ok(())
+}
+
+fn incomplete(query: &str) -> FetchIssue {
+    FetchIssue {
+        transient: true,
+        message: format!("{LABEL}: {query}: search results were incomplete"),
+    }
+}
+
+/// One page of a GitHub search and the total it reports over all pages.
+pub(crate) fn search_page(
+    transport: &mut dyn Transport,
+    query: &str,
+    per_page: usize,
+    page: usize,
+) -> Result<(u64, Vec<Value>), FetchIssue> {
+    let url =
+        format!("https://api.github.com/search/issues?q={query}&per_page={per_page}&page={page}");
+    let mut data = fetch_json(transport, &url)?;
+    match data["incomplete_results"].as_bool() {
+        Some(false) => {}
+        Some(true) => return Err(incomplete(query)),
+        None => return Err(format!("{LABEL}: {url}: missing incomplete_results flag").into()),
+    }
+    let (Some(total), Value::Array(items)) = (data["total_count"].as_u64(), data["items"].take())
+    else {
+        return Err(format!("{LABEL}: {url}: missing total_count or items list").into());
+    };
+    let remaining = total.saturating_sub(((page - 1) * per_page) as u64);
+    if items.len() as u64 != remaining.min(per_page as u64) {
+        return Err(incomplete(query));
+    }
+    Ok((total, items))
+}
+
+/// Every result of a GitHub search, or an error when the pages do not add up
+/// to its total. The API refuses pages past 1,000 results, which also fails.
+pub(crate) fn search(transport: &mut dyn Transport, query: &str) -> Result<Vec<Value>, FetchIssue> {
+    let mut found = BTreeMap::new();
+    let mut expected = None;
+    let mut page = 1;
+    loop {
+        let (total, items) = search_page(transport, query, PAGE, page)?;
+        if *expected.get_or_insert(total) != total {
+            return Err(incomplete(query));
+        }
+        let last = items.len() < PAGE;
+        found.extend(items.into_iter().map(|i| (i["html_url"].to_string(), i)));
+        if last {
+            return match found.len() as u64 == total {
+                true => Ok(found.into_values().collect()),
+                false => Err(incomplete(query)),
+            };
+        }
+        page += 1;
+    }
+}
+
+pub(crate) fn pull_request(
+    transport: &mut dyn Transport,
+    html_url: &str,
+) -> Result<Value, FetchIssue> {
+    let api_url = html_url
+        .replacen(GITHUB_PREFIX, API_REPOS_PREFIX, 1)
+        .replace("/pull/", "/pulls/");
+    fetch_json(transport, &api_url)
+}
+
+/// Open contributions must be the owner's. Historical notes can credit other authors.
+pub(crate) fn listed_pr(
+    transport: &mut dyn Transport,
+    html_url: &str,
+    source: &str,
+) -> Result<Value, FetchIssue> {
+    let pr = pull_request(transport, html_url)?;
+    if pr["user"]["login"] != OWNER {
+        return Err(format!("{LABEL}: {html_url}: not a pull request by {OWNER}").into());
+    }
+    if pr_source(html_url, &pr)? != source {
+        return Err(
+            format!("{LABEL}: pull request listed under the wrong source: {html_url}").into(),
+        );
+    }
+    Ok(pr)
+}
+
+/// Each open pull request with the fork it came from, or '' for a branch in
+/// the upstream repository.
+pub(crate) fn sources<'a>(
+    active: &'a BTreeMap<String, BTreeSet<String>>,
+    upstream: &'a BTreeSet<String>,
+) -> impl Iterator<Item = (&'a str, &'a str)> {
+    active
+        .iter()
+        .flat_map(|(fork, prs)| prs.iter().map(move |pr| (pr.as_str(), fork.as_str())))
+        .chain(upstream.iter().map(|pr| (pr.as_str(), "")))
 }
 
 fn classify_open_pr(
@@ -309,15 +389,23 @@ fn classify_open_pr(
         .filter(|u| u.starts_with(API_REPOS_PREFIX))
         .ok_or_else(|| format!("{LABEL}: {html_url}: missing pull_request.url"))?;
     let pr = fetch_json(transport, api_url)?;
-    classify_pr_source(html_url, &pr, active, upstream)
+    let html_url = pr["html_url"].as_str().unwrap_or(html_url);
+    if !is_pr_url(html_url) {
+        return Err(format!("{LABEL}: invalid pull request URL {html_url}").into());
+    }
+    let source = pr_source(html_url, &pr)?;
+    if source.is_empty() {
+        upstream.insert(html_url.to_owned());
+    } else {
+        active
+            .entry(source.to_owned())
+            .or_default()
+            .insert(html_url.to_owned());
+    }
+    Ok(())
 }
 
-fn classify_pr_source(
-    html_url: &str,
-    pr: &Value,
-    active: &mut BTreeMap<String, BTreeSet<String>>,
-    upstream: &mut BTreeSet<String>,
-) -> Result<(), FetchIssue> {
+fn pr_source<'a>(html_url: &str, pr: &'a Value) -> Result<&'a str, FetchIssue> {
     let base_full = pr["base"]["repo"]["full_name"]
         .as_str()
         .filter(|s| !s.is_empty())
@@ -342,60 +430,43 @@ fn classify_pr_source(
         if head_name.is_empty() || !head_name.chars().all(safe_name) {
             return Err(format!("{LABEL}: {html_url}: unexpected fork name '{head_name}'").into());
         }
-        active
-            .entry(head_name.to_owned())
-            .or_default()
-            .insert(html_url.to_owned());
+        Ok(head_name)
     } else if head_full.eq_ignore_ascii_case(base_full) {
-        upstream.insert(html_url.to_owned());
+        Ok("")
     } else {
-        return Err(format!(
+        Err(format!(
             "{LABEL}: {html_url}: unexpected source repository '{head_full}' (base '{base_full}')"
         )
-        .into());
+        .into())
     }
-    Ok(())
 }
 
-/// Compares parsed `FORKS.md` entries with live GitHub state.
+/// Faults in parsed `FORKS.md` entries that no change on GitHub since it was
+/// written explains, apart from a fork deleted since.
 pub fn compare(doc: &Document, live: &LiveState) -> Vec<String> {
     let mut findings = Vec::new();
-    let doc_forks: BTreeSet<&str> = doc
+    let gone: Vec<&str> = doc
         .active_forks
         .keys()
         .chain(&doc.inactive_forks)
+        .filter(|fork| !live.forks.contains(*fork))
         .map(String::as_str)
         .collect();
-    let live_forks: BTreeSet<&str> = live.forks.iter().map(String::as_str).collect();
-    push_set_diff(
-        &mut findings,
-        "missing public fork(s)",
-        "listed fork(s) no longer public",
-        &doc_forks,
-        &live_forks,
-    );
-    let doc_pairs = fork_pr_pairs(&doc.active_forks);
-    let live_pairs = fork_pr_pairs(&live.active_forks);
-    push_set_diff(
-        &mut findings,
-        "open fork pull request(s) missing from Active forks",
-        "Active forks lists pull request(s) no longer open from that fork",
-        &doc_pairs.iter().map(String::as_str).collect(),
-        &live_pairs.iter().map(String::as_str).collect(),
-    );
-    let doc_up: BTreeSet<&str> = doc.upstream_branch_prs.iter().map(String::as_str).collect();
-    let live_up: BTreeSet<&str> = live
-        .upstream_branch_prs
-        .iter()
-        .map(String::as_str)
-        .collect();
-    push_set_diff(
-        &mut findings,
-        "open upstream-branch pull request(s) missing",
-        "upstream-branch pull request(s) no longer open",
-        &doc_up,
-        &live_up,
-    );
+    if !gone.is_empty() {
+        findings.push(format!(
+            "FORKS.md: listed fork(s) no longer public: {}",
+            gone.join(", ")
+        ));
+    }
+    let open: BTreeMap<&str, &str> =
+        sources(&live.active_forks, &live.upstream_branch_prs).collect();
+    for (pr, source) in sources(&doc.active_forks, &doc.upstream_branch_prs) {
+        if open.get(pr).is_some_and(|actual| *actual != source) {
+            findings.push(format!(
+                "FORKS.md: pull request listed under the wrong source: {pr}"
+            ));
+        }
+    }
     forks_totals::compare(
         doc.totals,
         &doc.active_forks,
@@ -404,37 +475,6 @@ pub fn compare(doc: &Document, live: &LiveState) -> Vec<String> {
         &mut findings,
     );
     findings
-}
-
-fn push_set_diff(
-    findings: &mut Vec<String>,
-    missing_label: &str,
-    extra_label: &str,
-    doc: &BTreeSet<&str>,
-    live: &BTreeSet<&str>,
-) {
-    push_diff(
-        findings,
-        missing_label,
-        live.difference(doc).copied().collect(),
-    );
-    push_diff(
-        findings,
-        extra_label,
-        doc.difference(live).copied().collect(),
-    );
-}
-
-fn fork_pr_pairs(map: &BTreeMap<String, BTreeSet<String>>) -> BTreeSet<String> {
-    map.iter()
-        .flat_map(|(fork, prs)| prs.iter().map(move |pr| format!("{fork}: {pr}")))
-        .collect()
-}
-
-fn push_diff(findings: &mut Vec<String>, label: &str, items: Vec<&str>) {
-    if !items.is_empty() {
-        findings.push(format!("FORKS.md: {label}: {}", items.join(", ")));
-    }
 }
 
 /// Checks `root/FORKS.md` against live GitHub forks and open upstream PRs.
@@ -451,9 +491,16 @@ pub fn check(
     })?;
     let doc = parse_document(&text).map_err(|e| vec![FetchIssue::from(e)])?;
     let live = live_state(transport).map_err(|e| vec![e])?;
-    let findings = compare(&doc, &live);
-    if !findings.is_empty() {
-        return Err(findings.into_iter().map(FetchIssue::from).collect());
+    let mut issues: Vec<FetchIssue> = compare(&doc, &live).into_iter().map(Into::into).collect();
+    let open: BTreeMap<&str, &str> =
+        sources(&live.active_forks, &live.upstream_branch_prs).collect();
+    for (pr, source) in sources(&doc.active_forks, &doc.upstream_branch_prs) {
+        if !open.contains_key(pr) {
+            issues.extend(listed_pr(transport, pr, source).err());
+        }
+    }
+    if !issues.is_empty() {
+        return Err(issues);
     }
     let open_prs: usize = live.active_forks.values().map(BTreeSet::len).sum::<usize>()
         + live.upstream_branch_prs.len();

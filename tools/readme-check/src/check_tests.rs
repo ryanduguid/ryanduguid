@@ -140,7 +140,8 @@ fn seed_forks(mut net: Fake, dir: &Path) -> Fake {
     net.ok(
         &format!("https://api.github.com/search/issues?q={OPEN_PRS_QUERY}&per_page=100&page=1"),
         &format!(
-            r#"{{"incomplete_results":false,"items":[{}]}}"#,
+            r#"{{"total_count":{},"incomplete_results":false,"items":[{}]}}"#,
+            items.len(),
             items.join(",")
         ),
     )

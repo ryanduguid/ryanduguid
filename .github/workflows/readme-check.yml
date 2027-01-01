@@ -5,7 +5,9 @@ name: readme-check
 # latest release, the Workpaper Review Gate example matches record.txt, the
 # figures quoted from duguid.com.au still appear on the pages they link,
 # llms.txt keeps valid structure, current dates and repository sync, and
-# FORKS.md matches the live public forks and open upstream pull requests.
+# FORKS.md lists only real forks and pull requests, with totals that match its
+# tables. recent-releases.yml adds and removes its rows as pull requests open and
+# close, so a list that is only behind passes here.
 # tools/readme-check does the checking and exits 0 clean, 1 on drift
 # and 2 when a source could not be read (a rate limit, 5xx or timeout that
 # outlasted its retries), which warns without failing. It runs daily, so a new

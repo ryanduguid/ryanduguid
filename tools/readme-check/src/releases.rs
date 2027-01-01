@@ -256,6 +256,16 @@ pub fn sydney_date(utc: &str) -> Option<String> {
     Some(format!("{d} {month} {y}"))
 }
 
+/// Today's date in Sydney.
+pub(crate) fn sydney_today() -> String {
+    let seconds = std::time::UNIX_EPOCH
+        .elapsed()
+        .map_or(0, |elapsed| elapsed.as_secs());
+    let (y, m, d) = civil_from_days(crate::llms::today_utc_days());
+    let (h, mi, s) = (seconds / 3_600 % 24, seconds / 60 % 60, seconds % 60);
+    sydney_date(&format!("{y}-{m}-{d}T{h}:{mi}:{s}Z")).unwrap_or_default()
+}
+
 /// Sydney wall-clock time of a UTC time 'YYYY-MM-DDTHH:MM:SSZ', as seconds
 /// since 1970-01-01 00:00 local.
 fn sydney_seconds(utc: &str) -> Option<i64> {
