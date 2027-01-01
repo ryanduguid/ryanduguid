@@ -1,16 +1,16 @@
-use super::{OPEN_PRS_QUERY, check, compare, is_pr_url, live_state, parse_document};
+use super::{FetchIssue, OPEN_PRS_QUERY, check, compare, is_pr_url, live_state, parse_document};
 use crate::net::fake::{Fake, status};
 use crate::tests::scratch;
 use std::fs;
 
-const REPOS_URL: &str =
+pub(crate) const REPOS_URL: &str =
     "https://api.github.com/users/ryanduguid/repos?type=owner&per_page=100&page=1";
-const PR_A_HTML: &str = "https://github.com/upstream/demo/pull/1";
-const PR_A_API: &str = "https://api.github.com/repos/upstream/demo/pulls/1";
-const PR_B_HTML: &str = "https://github.com/upstream/main/pull/9";
-const PR_B_API: &str = "https://api.github.com/repos/upstream/main/pulls/9";
+pub(crate) const PR_A_HTML: &str = "https://github.com/upstream/demo/pull/1";
+pub(crate) const PR_A_API: &str = "https://api.github.com/repos/upstream/demo/pulls/1";
+pub(crate) const PR_B_HTML: &str = "https://github.com/upstream/main/pull/9";
+pub(crate) const PR_B_API: &str = "https://api.github.com/repos/upstream/main/pulls/9";
 
-fn search_url(page: usize) -> String {
+pub(crate) fn search_url(page: usize) -> String {
     format!("https://api.github.com/search/issues?q={OPEN_PRS_QUERY}&per_page=100&page={page}")
 }
 
@@ -36,7 +36,7 @@ Review this 1 fork under the [retention rule](#retention-rule) before deciding w
     )
 }
 
-fn matching_net() -> Fake {
+pub(crate) fn matching_net() -> Fake {
     Fake::default()
         .ok(
             REPOS_URL,
@@ -50,7 +50,7 @@ fn matching_net() -> Fake {
         .ok(
             &search_url(1),
             &format!(
-                r#"{{"incomplete_results":false,"items":[
+                r#"{{"total_count":2,"incomplete_results":false,"items":[
                     {{"html_url":"{PR_A_HTML}","pull_request":{{"url":"{PR_A_API}"}}}},
                     {{"html_url":"{PR_B_HTML}","pull_request":{{"url":"{PR_B_API}"}}}}
                 ]}}"#
@@ -145,43 +145,78 @@ fn check_rejects_missing_malformed_and_drifted_forks_files() {
     fs::write(dir.join("FORKS.md"), "# Bad\n").unwrap();
     assert!(check(&dir, &mut matching_net()).is_err());
 
-    fs::write(dir.join("FORKS.md"), sample_forks_md()).unwrap();
-    let mut drifted = Fake::default()
+    // A deleted fork and a pull request listed under the wrong fork.
+    fs::write(
+        dir.join("FORKS.md"),
+        sample_forks_md().replace("/ryanduguid/demo)", "/ryanduguid/typo)"),
+    )
+    .unwrap();
+    let messages = failures(check(&dir, &mut matching_net()));
+    for expected in [
+        "listed fork(s) no longer public: typo",
+        "listed under the wrong source: https://github.com/upstream/demo/pull/1",
+    ] {
+        assert!(messages.contains(expected), "{expected}: {messages}");
+    }
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+fn failures(result: Result<(usize, usize), Vec<FetchIssue>>) -> String {
+    let messages: Vec<String> = result.unwrap_err().into_iter().map(|i| i.message).collect();
+    messages.join("\n")
+}
+
+/// GitHub after both listed pull requests closed, and a new fork opened one.
+fn moved_on() -> Fake {
+    let closed = r#"{"user":{"login":"ryanduguid"},"state":"closed"}"#;
+    matching_net()
         .ok(
             REPOS_URL,
-            r#"[{"name":"demo","fork":true,"private":false},{"name":"extra","fork":true,"private":false}]"#,
+            r#"[{"name":"demo","fork":true,"private":false},
+                {"name":"idle","fork":true,"private":false},
+                {"name":"extra","fork":true,"private":false}]"#,
         )
         .ok(
             &search_url(1),
-            r#"{"incomplete_results":false,"items":[
-                {"html_url":"https://github.com/upstream/demo/pull/2","pull_request":{"url":"https://api.github.com/repos/upstream/demo/pulls/2"}},
-                {"html_url":"https://github.com/upstream/main/pull/10","pull_request":{"url":"https://api.github.com/repos/upstream/main/pulls/10"}}
+            r#"{"total_count":1,"incomplete_results":false,"items":[
+                {"html_url":"https://github.com/upstream/extra/pull/2","pull_request":{"url":"https://api.github.com/repos/upstream/extra/pulls/2"}}
             ]}"#,
         )
         .ok(
-            "https://api.github.com/repos/upstream/demo/pulls/2",
-            r#"{"head":{"repo":{"full_name":"ryanduguid/demo"}},"base":{"repo":{"full_name":"upstream/demo"}}}"#,
+            "https://api.github.com/repos/upstream/extra/pulls/2",
+            r#"{"head":{"repo":{"full_name":"ryanduguid/extra"}},"base":{"repo":{"full_name":"upstream/extra"}}}"#,
         )
-        .ok(
-            "https://api.github.com/repos/upstream/main/pulls/10",
-            r#"{"head":{"repo":{"full_name":"upstream/main"}},"base":{"repo":{"full_name":"upstream/main"}}}"#,
-        );
-    let issues = check(&dir, &mut drifted).unwrap_err();
-    let combined = issues
-        .iter()
-        .map(|i| i.message.as_str())
-        .collect::<Vec<_>>()
-        .join("\n");
-    for expected in [
-        "missing public fork(s): extra",
-        "listed fork(s) no longer public: idle",
-        "missing from Active forks: demo: https://github.com/upstream/demo/pull/2",
-        "no longer open from that fork: demo: https://github.com/upstream/demo/pull/1",
-        "upstream-branch pull request(s) missing: https://github.com/upstream/main/pull/10",
-        "upstream-branch pull request(s) no longer open: https://github.com/upstream/main/pull/9",
-    ] {
-        assert!(combined.contains(expected), "{expected}: {combined}");
-    }
+        .ok(PR_A_API, closed)
+        .ok(PR_B_API, closed)
+}
+
+#[test]
+fn a_list_that_is_only_behind_passes() {
+    let dir = scratch("forks-behind");
+    fs::write(dir.join("FORKS.md"), sample_forks_md()).unwrap();
+    assert_eq!(check(&dir, &mut moved_on()), Ok((3, 1)));
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn a_listed_pull_request_must_exist_and_be_the_owners() {
+    let dir = scratch("forks-invented");
+    fs::write(dir.join("FORKS.md"), sample_forks_md()).unwrap();
+    let mut net = moved_on()
+        .script(PR_A_API, vec![status(404, "")])
+        .ok(PR_B_API, r#"{"user":{"login":"someone"}}"#);
+    let messages = failures(check(&dir, &mut net));
+    assert!(
+        messages.contains(&format!("{PR_A_API}: HTTP 404")),
+        "{messages}"
+    );
+    assert!(
+        messages.contains(&format!("{PR_B_HTML}: not a pull request by ryanduguid")),
+        "{messages}"
+    );
+    let mut down = moved_on().script(PR_A_API, vec![status(503, "")]);
+    let issues = check(&dir, &mut down).unwrap_err();
+    assert!(issues.len() == 1 && issues[0].transient, "{issues:?}");
     fs::remove_dir_all(&dir).unwrap();
 }
 
@@ -206,11 +241,14 @@ fn live_state_paginates_repos_and_open_prs() {
         .ok(
             &search_url(1),
             &format!(
-                r#"{{"incomplete_results":false,"items":[{}]}}"#,
+                r#"{{"total_count":100,"incomplete_results":false,"items":[{}]}}"#,
                 pr_items.join(",")
             ),
         )
-        .ok(&search_url(2), r#"{"incomplete_results":false,"items":[]}"#);
+        .ok(
+            &search_url(2),
+            r#"{"total_count":100,"incomplete_results":false,"items":[]}"#,
+        );
     for n in 0..100 {
         net = net.ok(
             &format!("https://api.github.com/repos/o/r/pulls/{n}"),
@@ -229,6 +267,12 @@ fn live_state_rejects_incomplete_transient_and_malformed_json() {
     let mut incomplete =
         matching_net().ok(&search_url(1), r#"{"incomplete_results":true,"items":[]}"#);
     assert!(live_state(&mut incomplete).unwrap_err().transient);
+    // A page that holds fewer results than the search's total.
+    let mut short = matching_net().ok(
+        &search_url(1),
+        r#"{"total_count":1,"incomplete_results":false,"items":[]}"#,
+    );
+    assert!(live_state(&mut short).unwrap_err().transient);
 
     let mut down = matching_net().script(REPOS_URL, vec![status(503, "")]);
     assert!(live_state(&mut down).unwrap_err().transient);
@@ -241,8 +285,9 @@ fn live_state_rejects_incomplete_transient_and_malformed_json() {
         matching_net().ok(REPOS_URL, r#"[{"name":"x"}]"#),
         matching_net().ok(REPOS_URL, r#"[{"name":"bad!","fork":true,"private":false}]"#),
         matching_net().ok(&search_url(1), "{}"),
-        matching_net().ok(&search_url(1), r#"{"incomplete_results":false,"items":[{"html_url":"bad"}]}"#),
-        matching_net().ok(&search_url(1), &format!(r#"{{"incomplete_results":false,"items":[{{"html_url":"{PR_A_HTML}","pull_request":{{"url":"https://evil.test/1"}}}}]}}"#)),
+        matching_net().ok(&search_url(1), r#"{"incomplete_results":false,"items":[]}"#),
+        matching_net().ok(&search_url(1), r#"{"total_count":1,"incomplete_results":false,"items":[{"html_url":"bad"}]}"#),
+        matching_net().ok(&search_url(1), &format!(r#"{{"total_count":1,"incomplete_results":false,"items":[{{"html_url":"{PR_A_HTML}","pull_request":{{"url":"https://evil.test/1"}}}}]}}"#)),
     ] {
         assert!(!live_state(&mut bad).unwrap_err().transient);
     }

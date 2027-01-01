@@ -2,8 +2,8 @@
 //! every link resolves, Ozzit's counts equal those in `functions.csv` at Ozzit's
 //! latest release, the Workpaper Review Gate example matches `record.txt`, the
 //! figures quoted from the website still appear there, `llms.txt` keeps valid
-//! structure, current dates and repository sync, and `FORKS.md` matches live
-//! public forks and open upstream pull requests.
+//! structure, current dates and repository sync, and `FORKS.md` matches the
+//! forks, pull requests and totals it lists.
 //!
 //! Run from the repository root, where it reads README.md and llms.txt. Prints
 //! each finding, then a summary.
@@ -13,13 +13,15 @@
 //! `readme-check releases` instead rebuilds the README's 'Recent releases'
 //! block from the GitHub API (see `releases.rs`): exit 0 whether or not the
 //! block changed, 1 with README.md untouched on any failure. `readme-check
-//! issue` prints the body of the tracking issue for drift found on main (see
+//! forks` rebuilds FORKS.md from the same API on the same terms (see
+//! `forks_update.rs`). `readme-check issue` prints the body of the tracking issue for drift found on main (see
 //! `issue.rs`).
 
 mod check;
 mod facts;
 mod forks;
 mod forks_totals;
+mod forks_update;
 mod html;
 mod issue;
 mod llms;
@@ -63,7 +65,10 @@ fn run(
     out: &mut dyn Write,
     err: &mut dyn Write,
 ) -> i32 {
-    let path = root.join("README.md");
+    let path = root.join(match mode {
+        Some("forks") => forks::PATH,
+        _ => "README.md",
+    });
     let markdown = match std::fs::read_to_string(&path) {
         Ok(markdown) => markdown,
         Err(error) => {
@@ -78,6 +83,15 @@ fn run(
             "releases",
             "the release list",
             |md| releases::update(md, transport),
+            out,
+            err,
+        ),
+        Some("forks") => update_block(
+            &path,
+            &markdown,
+            "forks",
+            "the fork list",
+            |md| forks_update::update(md, &releases::sydney_today(), transport),
             out,
             err,
         ),
@@ -144,7 +158,11 @@ fn update_block(
     });
     match result {
         Ok(message) => {
-            let _ = writeln!(out, "README.md: {message}");
+            let _ = writeln!(
+                out,
+                "{}: {message}",
+                path.file_name().unwrap_or_default().display()
+            );
             0
         }
         Err(why) => {
@@ -309,6 +327,33 @@ pub(crate) mod tests {
         assert_eq!(code, 1);
         assert!(err.starts_with("readme-check releases: "));
         assert!(fs::read_to_string(&readme).unwrap().contains("old"));
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn the_forks_mode_updates_forks_md_and_fails_whole() {
+        use crate::forks_update::tests::{behind, sample};
+        let dir = scratch("run-forks");
+        let path = dir.join("FORKS.md");
+        fs::write(&path, sample()).unwrap();
+        let (code, out, err) = outcome(Some("forks"), &dir, &mut behind());
+        assert_eq!(
+            (code, out.as_str(), err.as_str()),
+            (0, "FORKS.md: the fork list was updated\n", "")
+        );
+        let updated = fs::read_to_string(&path).unwrap();
+        assert!(!updated.contains("30 December 2026. The tables"));
+        let (code, out, _) = outcome(Some("forks"), &dir, &mut behind());
+        assert_eq!(
+            (code, out.as_str()),
+            (0, "FORKS.md: the fork list is current\n")
+        );
+
+        let mut down = behind().script(LIST, vec![status(404, "")]);
+        let (code, out, err) = outcome(Some("forks"), &dir, &mut down);
+        assert_eq!((code, out.as_str()), (1, ""));
+        assert!(err.starts_with("readme-check forks: ") && err.contains("HTTP 404"));
+        assert_eq!(fs::read_to_string(&path).unwrap(), updated);
         fs::remove_dir_all(&dir).unwrap();
     }
 

@@ -220,6 +220,16 @@ fn token_matches(actual: &str, expected: &str, count: usize) -> bool {
     }
 }
 
+/// A count in words below 100, as `parse_count` reads it, otherwise in digits.
+pub(crate) fn words(n: usize) -> String {
+    match (n / 10, n % 10) {
+        (0 | 1, _) => ONES[n].to_owned(),
+        (tens @ 2..=9, 0) => TENS[tens - 2].to_owned(),
+        (tens @ 2..=9, ones) => format!("{}-{}", TENS[tens - 2], ONES[ones]),
+        _ => n.to_string(),
+    }
+}
+
 fn parse_count(word: &str) -> Option<usize> {
     if !word.is_empty()
         && word.bytes().all(|b| b.is_ascii_digit())
@@ -241,5 +251,21 @@ fn parse_count(word: &str) -> Option<usize> {
     match ones_word {
         None => Some(tens),
         Some(ones) => Some(tens + ONES[1..10].iter().position(|&w| w == ones)? + 1),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{parse_count, words};
+
+    #[test]
+    fn counts_in_words_read_back() {
+        for n in 0..=120 {
+            assert_eq!(parse_count(&words(n)), Some(n), "{}", words(n));
+        }
+        assert_eq!(
+            [words(30), words(31), words(100)],
+            ["thirty", "thirty-one", "100"]
+        );
     }
 }
