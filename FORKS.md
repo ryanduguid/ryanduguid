@@ -1,12 +1,12 @@
 # Contribution forks
 
-This account had 22 public contribution forks and 40 open upstream pull requests on 30 December 2026. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
+This account had 34 public contribution forks and 59 open upstream pull requests on 1 January 2027. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
 
 The open tables show where each contribution started. [Recent contributions no longer open](#recent-contributions-no-longer-open) records the outcome and links to the upstream pull request.
 
 ## Active forks
 
-Eighteen forks held 31 open upstream pull requests. The [other 4 forks](#forks-with-no-open-contribution) had none.
+Thirty forks held 50 open upstream pull requests. The [other 4 forks](#forks-with-no-open-contribution) had none.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
@@ -15,18 +15,30 @@ Eighteen forks held 31 open upstream pull requests. The [other 4 forks](#forks-w
 | [account-financial-reporting](https://github.com/ryanduguid/account-financial-reporting) | [OCA/account-financial-reporting](https://github.com/OCA/account-financial-reporting) | [#1623](https://github.com/OCA/account-financial-reporting/pull/1623); [#1621](https://github.com/OCA/account-financial-reporting/pull/1621); [#1620](https://github.com/OCA/account-financial-reporting/pull/1620) |
 | [account-invoicing](https://github.com/ryanduguid/account-invoicing) | [OCA/account-invoicing](https://github.com/OCA/account-invoicing) | [#2616](https://github.com/OCA/account-invoicing/pull/2616); [#2503](https://github.com/OCA/account-invoicing/pull/2503) |
 | [account-reconcile](https://github.com/ryanduguid/account-reconcile) | [OCA/account-reconcile](https://github.com/OCA/account-reconcile) | [#1132](https://github.com/OCA/account-reconcile/pull/1132); [#1131](https://github.com/OCA/account-reconcile/pull/1131) |
-| [anytime](https://github.com/ryanduguid/anytime) | [bradsease/anytime](https://github.com/bradsease/anytime) | [#41](https://github.com/bradsease/anytime/pull/41) |
-| [awesome-ai-in-finance](https://github.com/ryanduguid/awesome-ai-in-finance) | [georgezouq/awesome-ai-in-finance](https://github.com/georgezouq/awesome-ai-in-finance) | [#448](https://github.com/georgezouq/awesome-ai-in-finance/pull/448) |
+| [awesome-agent-observability](https://github.com/ryanduguid/awesome-agent-observability) | [anhermon/awesome-agent-observability](https://github.com/anhermon/awesome-agent-observability) | [#98](https://github.com/anhermon/awesome-agent-observability/pull/98) |
+| [awesome-agent-skills](https://github.com/ryanduguid/awesome-agent-skills) | [heilcheng/awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills) | [#963](https://github.com/heilcheng/awesome-agent-skills/pull/963) |
+| [awesome-ai-in-finance](https://github.com/ryanduguid/awesome-ai-in-finance) | [georgezouq/awesome-ai-in-finance](https://github.com/georgezouq/awesome-ai-in-finance) | [#588](https://github.com/georgezouq/awesome-ai-in-finance/pull/588); [#448](https://github.com/georgezouq/awesome-ai-in-finance/pull/448) |
+| [awesome-finance-agents](https://github.com/ryanduguid/awesome-finance-agents) | [aowang-ai/awesome-finance-agents](https://github.com/aowang-ai/awesome-finance-agents) | [#130](https://github.com/aowang-ai/awesome-finance-agents/pull/130) |
+| [awesome-harness-engineering-walkinglabs](https://github.com/ryanduguid/awesome-harness-engineering-walkinglabs) | [walkinglabs/awesome-harness-engineering](https://github.com/walkinglabs/awesome-harness-engineering) | [#325](https://github.com/walkinglabs/awesome-harness-engineering/pull/325) |
+| [awesome-legal-tech](https://github.com/ryanduguid/awesome-legal-tech) | [tanko-r/awesome-legal-tech](https://github.com/tanko-r/awesome-legal-tech) | [#86](https://github.com/tanko-r/awesome-legal-tech/pull/86) |
+| [awesome-mcp-servers-mcphq](https://github.com/ryanduguid/awesome-mcp-servers-mcphq) | [mcpHQ/awesome-mcp-servers](https://github.com/mcpHQ/awesome-mcp-servers) | [#2527](https://github.com/mcpHQ/awesome-mcp-servers/pull/2527) |
+| [awesome-mcp-servers-punkpeye](https://github.com/ryanduguid/awesome-mcp-servers-punkpeye) | [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | [#25846](https://github.com/punkpeye/awesome-mcp-servers/pull/25846) |
+| [awesome-mcp-servers-sagargupta16](https://github.com/ryanduguid/awesome-mcp-servers-sagargupta16) | [Sagargupta16/awesome-mcp-servers](https://github.com/Sagargupta16/awesome-mcp-servers) | [#2489](https://github.com/Sagargupta16/awesome-mcp-servers/pull/2489); [#2487](https://github.com/Sagargupta16/awesome-mcp-servers/pull/2487); [#2485](https://github.com/Sagargupta16/awesome-mcp-servers/pull/2485); [#2484](https://github.com/Sagargupta16/awesome-mcp-servers/pull/2484); [#2483](https://github.com/Sagargupta16/awesome-mcp-servers/pull/2483) |
+| [awesome-open-ai-developer-tools](https://github.com/ryanduguid/awesome-open-ai-developer-tools) | [Sami-Uysal/awesome-open-ai-developer-tools](https://github.com/Sami-Uysal/awesome-open-ai-developer-tools) | [#239](https://github.com/Sami-Uysal/awesome-open-ai-developer-tools/pull/239); [#238](https://github.com/Sami-Uysal/awesome-open-ai-developer-tools/pull/238) |
+| [awesome-rust-apps](https://github.com/ryanduguid/awesome-rust-apps) | [jaywcjlove/awesome-rust-apps](https://github.com/jaywcjlove/awesome-rust-apps) | [#144](https://github.com/jaywcjlove/awesome-rust-apps/pull/144) |
+| [awesome-rust-com](https://github.com/ryanduguid/awesome-rust-com) | [awesome-rust-com/awesome-rust](https://github.com/awesome-rust-com/awesome-rust) | [#218](https://github.com/awesome-rust-com/awesome-rust/pull/218) |
+| [awesome-rust-tools](https://github.com/ryanduguid/awesome-rust-tools) | [unpluggedcoder/awesome-rust-tools](https://github.com/unpluggedcoder/awesome-rust-tools) | [#146](https://github.com/unpluggedcoder/awesome-rust-tools/pull/146) |
 | [bank-statement-import](https://github.com/ryanduguid/bank-statement-import) | [OCA/bank-statement-import](https://github.com/OCA/bank-statement-import) | [#1073](https://github.com/OCA/bank-statement-import/pull/1073); [#1022](https://github.com/OCA/bank-statement-import/pull/1022) |
 | [beancount](https://github.com/ryanduguid/beancount) | [beancount/beancount](https://github.com/beancount/beancount) | [#1104](https://github.com/beancount/beancount/pull/1104); [#1103](https://github.com/beancount/beancount/pull/1103); [#1100](https://github.com/beancount/beancount/pull/1100); [#1099](https://github.com/beancount/beancount/pull/1099); [#1098](https://github.com/beancount/beancount/pull/1098); [#1092](https://github.com/beancount/beancount/pull/1092) |
 | [codeburn](https://github.com/ryanduguid/codeburn) | [getagentseal/codeburn](https://github.com/getagentseal/codeburn) | [#2147](https://github.com/getagentseal/codeburn/pull/2147) |
 | [fimod](https://github.com/ryanduguid/fimod) | [pytgaen/fimod](https://github.com/pytgaen/fimod) | [#63](https://github.com/pytgaen/fimod/pull/63) |
-| [hermes-agent](https://github.com/ryanduguid/hermes-agent) | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | [#175810](https://github.com/NousResearch/hermes-agent/pull/175810) |
+| [hermes-agent](https://github.com/ryanduguid/hermes-agent) | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | [#181430](https://github.com/NousResearch/hermes-agent/pull/181430); [#175810](https://github.com/NousResearch/hermes-agent/pull/175810) |
 | [langchain-example](https://github.com/ryanduguid/langchain-example) | [openaccountants/langchain-example](https://github.com/openaccountants/langchain-example) | [#2](https://github.com/openaccountants/langchain-example/pull/2) |
 | [ledger](https://github.com/ryanduguid/ledger) | [ledger/ledger](https://github.com/ledger/ledger) | [#3396](https://github.com/ledger/ledger/pull/3396) |
 | [marketplace](https://github.com/ryanduguid/marketplace) | [openaccountants/marketplace](https://github.com/openaccountants/marketplace) | [#1](https://github.com/openaccountants/marketplace/pull/1) |
 | [moneymanagerex](https://github.com/ryanduguid/moneymanagerex) | [moneymanagerex/moneymanagerex](https://github.com/moneymanagerex/moneymanagerex) | [#8699](https://github.com/moneymanagerex/moneymanagerex/pull/8699); [#8698](https://github.com/moneymanagerex/moneymanagerex/pull/8698); [#8642](https://github.com/moneymanagerex/moneymanagerex/pull/8642) |
 | [oss-fuzz](https://github.com/ryanduguid/oss-fuzz) | [google/oss-fuzz](https://github.com/google/oss-fuzz) | [#16911](https://github.com/google/oss-fuzz/pull/16911) |
+| [rustyard](https://github.com/ryanduguid/rustyard) | [rustyardorg/rustyard](https://github.com/rustyardorg/rustyard) | [#927](https://github.com/rustyardorg/rustyard/pull/927) |
 | [tiberius](https://github.com/ryanduguid/tiberius) | [tiberius-rs/tiberius](https://github.com/tiberius-rs/tiberius) | [#484](https://github.com/tiberius-rs/tiberius/pull/484) |
 
 ## Open pull requests from upstream branches
@@ -44,9 +56,11 @@ Pull requests merged or closed since 13 September 2026:
 - account-financial-reporting: [#1567](https://github.com/OCA/account-financial-reporting/pull/1567) closed 22 October 2026.
 - account-reconcile: [#1034](https://github.com/OCA/account-reconcile/pull/1034) closed 22 October 2026; [#1030](https://github.com/OCA/account-reconcile/pull/1030) closed 22 October 2026.
 - ach: [#1874](https://github.com/moov-io/ach/pull/1874) merged 8 October 2026.
+- anytime: [#41](https://github.com/bradsease/anytime/pull/41) merged 1 January 2027.
 - anythingmcp: [#943](https://github.com/helpcode-ai/anythingmcp/pull/943) merged 10 October 2026.
 - arelle: [#2646](https://github.com/arelle/arelle/pull/2646) merged 3 October 2026; [#2642](https://github.com/arelle/arelle/pull/2642) merged 3 October 2026.
 - awesome-ai-governance: [#272](https://github.com/agentrust-io/awesome-ai-governance/pull/272) merged 9 December 2026.
+- awesome-aussie: [#7](https://github.com/DennisSuitters/awesome-aussie/pull/7) merged 1 January 2027.
 - awesome-AutoHotkey: [#193](https://github.com/ahkscript/awesome-AutoHotkey/pull/193) merged 15 October 2026.
 - awesome-finance-agents: [#54](https://github.com/aowang-ai/awesome-finance-agents/pull/54) merged 8 December 2026; [#53](https://github.com/aowang-ai/awesome-finance-agents/pull/53) merged 8 December 2026.
 - awesome-finance-mcp: [#212](https://github.com/BlockRunAI/awesome-finance-mcp/pull/212) merged 14 December 2026; [#211](https://github.com/BlockRunAI/awesome-finance-mcp/pull/211) merged 14 December 2026.
@@ -164,7 +178,7 @@ Pull requests merged or closed since 13 September 2026:
 
 ## Open issues on other owners' repositories
 
-On 29 December 2026, 16 issues opened from this account remained open in other owners' public repositories.
+On 1 January 2027, 16 issues opened from this account remained open in other owners' public repositories.
 
 | Repository | Issue | Opened | Title |
 | --- | --- | --- | --- |
@@ -191,9 +205,9 @@ Review these 4 forks under the [retention rule](#retention-rule) before deciding
 
 | Fork | Upstream | Notes |
 | --- | --- | --- |
-| [calamine](https://github.com/ryanduguid/calamine) | [tafia/calamine](https://github.com/tafia/calamine) | [#903](https://github.com/tafia/calamine/pull/903) merged 30 December 2026 |
+| [anytime](https://github.com/ryanduguid/anytime) | [bradsease/anytime](https://github.com/bradsease/anytime) | [#41](https://github.com/bradsease/anytime/pull/41) merged 1 January 2027 |
+| [awesome-aussie](https://github.com/ryanduguid/awesome-aussie) | [DennisSuitters/awesome-aussie](https://github.com/DennisSuitters/awesome-aussie) | [#7](https://github.com/DennisSuitters/awesome-aussie/pull/7) merged 1 January 2027 |
 | [openaccountants](https://github.com/ryanduguid/openaccountants) | [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#3307](https://github.com/openaccountants/openaccountants/pull/3307) and [#3306](https://github.com/openaccountants/openaccountants/pull/3306) closed 28 December 2026 |
-| [rustyard](https://github.com/ryanduguid/rustyard) | [rustyardorg/rustyard](https://github.com/rustyardorg/rustyard) | [#637](https://github.com/rustyardorg/rustyard/pull/637) and [#628](https://github.com/rustyardorg/rustyard/pull/628) merged 28 December 2026 |
 | [tax-doc-classifier-au](https://github.com/ryanduguid/tax-doc-classifier-au) | [kyotofin/tax-doc-classifier](https://github.com/kyotofin/tax-doc-classifier) | Archived Australian pilot; [#6](https://github.com/kyotofin/tax-doc-classifier/pull/6) and [#5](https://github.com/kyotofin/tax-doc-classifier/pull/5) closed 2 November 2026 |
 
 Before their forks were deleted by 16 November 2026, `ledger` held 3 unsent code fixes (`cbb342e`, `fcc907d`, `1d0efc4`), `moneymanagerex` held 1 (`fcb6479`) and `Xero-OpenAPI` held 7 contract and tooling fixes (`0fe895f`, `0b480d6`, `7d45286`, `491bc08`, `4bf3b35`, `162000d`, `229269c`). The account has since forked `ledger` and `moneymanagerex` again.
