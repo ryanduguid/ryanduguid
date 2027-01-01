@@ -1,17 +1,17 @@
 # Contribution forks
 
-This account had 34 public contribution forks and 60 open upstream pull requests on 1 January 2027. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
+This account had 34 public contribution forks and 58 open upstream pull requests on 2 January 2027. The tables use GitHub’s public fork list, the source repository of each pull request and the list of open issues. File product issues upstream.
 
 The open tables show where each contribution started. [Recent contributions no longer open](#recent-contributions-no-longer-open) records the outcome and links to the upstream pull request.
 
 ## Active forks
 
-Thirty forks held 51 open upstream pull requests. The [other 4 forks](#forks-with-no-open-contribution) had none.
+Twenty-nine forks held 49 open upstream pull requests. The [other 5 forks](#forks-with-no-open-contribution) had none.
 
 | Fork | Upstream | Open contributions |
 | --- | --- | --- |
 | [FalkorDB](https://github.com/ryanduguid/FalkorDB) | [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) | [#4534](https://github.com/FalkorDB/FalkorDB/pull/4534) |
-| [SkillOpt](https://github.com/ryanduguid/SkillOpt) | [microsoft/SkillOpt](https://github.com/microsoft/SkillOpt) | [#606](https://github.com/microsoft/SkillOpt/pull/606); [#320](https://github.com/microsoft/SkillOpt/pull/320) |
+| [SkillOpt](https://github.com/ryanduguid/SkillOpt) | [microsoft/SkillOpt](https://github.com/microsoft/SkillOpt) | [#320](https://github.com/microsoft/SkillOpt/pull/320) |
 | [account-financial-reporting](https://github.com/ryanduguid/account-financial-reporting) | [OCA/account-financial-reporting](https://github.com/OCA/account-financial-reporting) | [#1623](https://github.com/OCA/account-financial-reporting/pull/1623); [#1621](https://github.com/OCA/account-financial-reporting/pull/1621); [#1620](https://github.com/OCA/account-financial-reporting/pull/1620) |
 | [account-invoicing](https://github.com/ryanduguid/account-invoicing) | [OCA/account-invoicing](https://github.com/OCA/account-invoicing) | [#2616](https://github.com/OCA/account-invoicing/pull/2616); [#2503](https://github.com/OCA/account-invoicing/pull/2503) |
 | [account-reconcile](https://github.com/ryanduguid/account-reconcile) | [OCA/account-reconcile](https://github.com/OCA/account-reconcile) | [#1132](https://github.com/OCA/account-reconcile/pull/1132); [#1131](https://github.com/OCA/account-reconcile/pull/1131) |
@@ -25,7 +25,6 @@ Thirty forks held 51 open upstream pull requests. The [other 4 forks](#forks-wit
 | [awesome-mcp-servers-punkpeye](https://github.com/ryanduguid/awesome-mcp-servers-punkpeye) | [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | [#25846](https://github.com/punkpeye/awesome-mcp-servers/pull/25846) |
 | [awesome-mcp-servers-sagargupta16](https://github.com/ryanduguid/awesome-mcp-servers-sagargupta16) | [Sagargupta16/awesome-mcp-servers](https://github.com/Sagargupta16/awesome-mcp-servers) | [#2489](https://github.com/Sagargupta16/awesome-mcp-servers/pull/2489); [#2487](https://github.com/Sagargupta16/awesome-mcp-servers/pull/2487); [#2485](https://github.com/Sagargupta16/awesome-mcp-servers/pull/2485); [#2484](https://github.com/Sagargupta16/awesome-mcp-servers/pull/2484); [#2483](https://github.com/Sagargupta16/awesome-mcp-servers/pull/2483) |
 | [awesome-open-ai-developer-tools](https://github.com/ryanduguid/awesome-open-ai-developer-tools) | [Sami-Uysal/awesome-open-ai-developer-tools](https://github.com/Sami-Uysal/awesome-open-ai-developer-tools) | [#239](https://github.com/Sami-Uysal/awesome-open-ai-developer-tools/pull/239); [#238](https://github.com/Sami-Uysal/awesome-open-ai-developer-tools/pull/238) |
-| [awesome-rust-apps](https://github.com/ryanduguid/awesome-rust-apps) | [jaywcjlove/awesome-rust-apps](https://github.com/jaywcjlove/awesome-rust-apps) | [#144](https://github.com/jaywcjlove/awesome-rust-apps/pull/144) |
 | [awesome-rust-com](https://github.com/ryanduguid/awesome-rust-com) | [awesome-rust-com/awesome-rust](https://github.com/awesome-rust-com/awesome-rust) | [#218](https://github.com/awesome-rust-com/awesome-rust/pull/218) |
 | [awesome-rust-tools](https://github.com/ryanduguid/awesome-rust-tools) | [unpluggedcoder/awesome-rust-tools](https://github.com/unpluggedcoder/awesome-rust-tools) | [#146](https://github.com/unpluggedcoder/awesome-rust-tools/pull/146) |
 | [bank-statement-import](https://github.com/ryanduguid/bank-statement-import) | [OCA/bank-statement-import](https://github.com/OCA/bank-statement-import) | [#1073](https://github.com/OCA/bank-statement-import/pull/1073); [#1022](https://github.com/OCA/bank-statement-import/pull/1022) |
@@ -66,6 +65,7 @@ Pull requests merged or closed since 13 September 2026:
 - awesome-finance-agents: [#54](https://github.com/aowang-ai/awesome-finance-agents/pull/54) merged 8 December 2026; [#53](https://github.com/aowang-ai/awesome-finance-agents/pull/53) merged 8 December 2026.
 - awesome-finance-mcp: [#212](https://github.com/BlockRunAI/awesome-finance-mcp/pull/212) merged 14 December 2026; [#211](https://github.com/BlockRunAI/awesome-finance-mcp/pull/211) merged 14 December 2026.
 - awesome-mcp-servers: [#16280](https://github.com/punkpeye/awesome-mcp-servers/pull/16280) merged 17 November 2026.
+- awesome-rust-apps: [#144](https://github.com/jaywcjlove/awesome-rust-apps/pull/144) merged 2 January 2027.
 - babel: [#1415](https://github.com/python-babel/babel/pull/1415) closed 15 November 2026.
 - bank-statement-import: [#1023](https://github.com/OCA/bank-statement-import/pull/1023) closed 27 October 2026; [#1002](https://github.com/OCA/bank-statement-import/pull/1002) closed 22 October 2026; [#1000](https://github.com/OCA/bank-statement-import/pull/1000) closed 22 October 2026.
 - beancount: [#1065](https://github.com/beancount/beancount/pull/1065) closed 29 October 2026; [#1063](https://github.com/beancount/beancount/pull/1063) closed 29 October 2026; [#1060](https://github.com/beancount/beancount/pull/1060) closed 22 October 2026; [#1059](https://github.com/beancount/beancount/pull/1059) closed 22 October 2026; [#1058](https://github.com/beancount/beancount/pull/1058) closed 22 October 2026; [#1054](https://github.com/beancount/beancount/pull/1054) closed 22 October 2026; [#1049](https://github.com/beancount/beancount/pull/1049) closed 22 October 2026.
@@ -177,7 +177,7 @@ Pull requests merged or closed since 13 September 2026:
 - rustyard: [#637](https://github.com/rustyardorg/rustyard/pull/637) merged 28 December 2026; [#628](https://github.com/rustyardorg/rustyard/pull/628) merged 28 December 2026; [#550](https://github.com/rustyardorg/rustyard/pull/550) merged 25 December 2026; [#544](https://github.com/rustyardorg/rustyard/pull/544) merged 25 December 2026; [#274](https://github.com/rustyardorg/rustyard/pull/274) merged 19 December 2026; [#273](https://github.com/rustyardorg/rustyard/pull/273) merged 20 December 2026.
 - schwifty: [#346](https://github.com/mdomke/schwifty/pull/346) merged 30 October 2026; [#325](https://github.com/mdomke/schwifty/pull/325) merged 20 October 2026; [#317](https://github.com/mdomke/schwifty/pull/317) merged 5 October 2026.
 - shopify-salestax-demo: [#3](https://github.com/openaccountants/shopify-salestax-demo/pull/3) merged 9 December 2026; [#2](https://github.com/openaccountants/shopify-salestax-demo/pull/2) closed 22 October 2026.
-- SkillOpt: [#607](https://github.com/microsoft/SkillOpt/pull/607) merged 29 December 2026; [#605](https://github.com/microsoft/SkillOpt/pull/605) merged 29 December 2026.
+- SkillOpt: [#607](https://github.com/microsoft/SkillOpt/pull/607) merged 29 December 2026; [#606](https://github.com/microsoft/SkillOpt/pull/606) merged 2 January 2027; [#605](https://github.com/microsoft/SkillOpt/pull/605) merged 29 December 2026.
 - skills: [#1958](https://github.com/anthropics/skills/pull/1958) closed 22 October 2026.
 - sqlframe: [#705](https://github.com/eakmanrq/sqlframe/pull/705) merged 31 October 2026; [#704](https://github.com/eakmanrq/sqlframe/pull/704) merged 31 October 2026; [#703](https://github.com/eakmanrq/sqlframe/pull/703) merged 31 October 2026; [#649](https://github.com/eakmanrq/sqlframe/pull/649) merged 14 October 2026.
 - sqlglot: [#8840](https://github.com/tobymao/sqlglot/pull/8840) merged 30 October 2026.
@@ -226,12 +226,13 @@ On 1 January 2027, 16 issues opened from this account remained open in other own
 
 ## Forks with no open contribution
 
-Review these 4 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
+Review these 5 forks under the [retention rule](#retention-rule) before deciding whether to keep them.
 
 | Fork | Upstream | Notes |
 | --- | --- | --- |
 | [anytime](https://github.com/ryanduguid/anytime) | [bradsease/anytime](https://github.com/bradsease/anytime) | [#41](https://github.com/bradsease/anytime/pull/41) merged 1 January 2027 |
 | [awesome-aussie](https://github.com/ryanduguid/awesome-aussie) | [DennisSuitters/awesome-aussie](https://github.com/DennisSuitters/awesome-aussie) | [#7](https://github.com/DennisSuitters/awesome-aussie/pull/7) merged 1 January 2027 |
+| [awesome-rust-apps](https://github.com/ryanduguid/awesome-rust-apps) | [jaywcjlove/awesome-rust-apps](https://github.com/jaywcjlove/awesome-rust-apps) | [#144](https://github.com/jaywcjlove/awesome-rust-apps/pull/144) merged 2 January 2027 |
 | [openaccountants](https://github.com/ryanduguid/openaccountants) | [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#3307](https://github.com/openaccountants/openaccountants/pull/3307) and [#3306](https://github.com/openaccountants/openaccountants/pull/3306) closed 28 December 2026 |
 | [tax-doc-classifier-au](https://github.com/ryanduguid/tax-doc-classifier-au) | [kyotofin/tax-doc-classifier](https://github.com/kyotofin/tax-doc-classifier) | Archived Australian pilot; [#6](https://github.com/kyotofin/tax-doc-classifier/pull/6) and [#5](https://github.com/kyotofin/tax-doc-classifier/pull/5) closed 3 November 2026 |
 
