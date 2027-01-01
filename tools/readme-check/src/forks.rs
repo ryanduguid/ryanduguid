@@ -295,13 +295,19 @@ pub(crate) fn search_page(
     let url =
         format!("https://api.github.com/search/issues?q={query}&per_page={per_page}&page={page}");
     let mut data = fetch_json(transport, &url)?;
-    if data["incomplete_results"].as_bool() == Some(true) {
-        return Err(incomplete(query));
+    match data["incomplete_results"].as_bool() {
+        Some(false) => {}
+        Some(true) => return Err(incomplete(query)),
+        None => return Err(format!("{LABEL}: {url}: missing incomplete_results flag").into()),
     }
     let (Some(total), Value::Array(items)) = (data["total_count"].as_u64(), data["items"].take())
     else {
         return Err(format!("{LABEL}: {url}: missing total_count or items list").into());
     };
+    let remaining = total.saturating_sub(((page - 1) * per_page) as u64);
+    if items.len() as u64 != remaining.min(per_page as u64) {
+        return Err(incomplete(query));
+    }
     Ok((total, items))
 }
 
@@ -309,9 +315,13 @@ pub(crate) fn search_page(
 /// to its total. The API refuses pages past 1,000 results, which also fails.
 pub(crate) fn search(transport: &mut dyn Transport, query: &str) -> Result<Vec<Value>, FetchIssue> {
     let mut found = BTreeMap::new();
+    let mut expected = None;
     let mut page = 1;
     loop {
         let (total, items) = search_page(transport, query, PAGE, page)?;
+        if *expected.get_or_insert(total) != total {
+            return Err(incomplete(query));
+        }
         let last = items.len() < PAGE;
         found.extend(items.into_iter().map(|i| (i["html_url"].to_string(), i)));
         if last {
@@ -338,10 +348,16 @@ pub(crate) fn pull_request(
 pub(crate) fn listed_pr(
     transport: &mut dyn Transport,
     html_url: &str,
+    source: &str,
 ) -> Result<Value, FetchIssue> {
     let pr = pull_request(transport, html_url)?;
     if pr["user"]["login"] != OWNER {
         return Err(format!("{LABEL}: {html_url}: not a pull request by {OWNER}").into());
+    }
+    if pr_source(html_url, &pr)? != source {
+        return Err(
+            format!("{LABEL}: pull request listed under the wrong source: {html_url}").into(),
+        );
     }
     Ok(pr)
 }
@@ -377,15 +393,19 @@ fn classify_open_pr(
     if !is_pr_url(html_url) {
         return Err(format!("{LABEL}: invalid pull request URL {html_url}").into());
     }
-    classify_pr_source(html_url, &pr, active, upstream)
+    let source = pr_source(html_url, &pr)?;
+    if source.is_empty() {
+        upstream.insert(html_url.to_owned());
+    } else {
+        active
+            .entry(source.to_owned())
+            .or_default()
+            .insert(html_url.to_owned());
+    }
+    Ok(())
 }
 
-fn classify_pr_source(
-    html_url: &str,
-    pr: &Value,
-    active: &mut BTreeMap<String, BTreeSet<String>>,
-    upstream: &mut BTreeSet<String>,
-) -> Result<(), FetchIssue> {
+fn pr_source<'a>(html_url: &str, pr: &'a Value) -> Result<&'a str, FetchIssue> {
     let base_full = pr["base"]["repo"]["full_name"]
         .as_str()
         .filter(|s| !s.is_empty())
@@ -410,19 +430,15 @@ fn classify_pr_source(
         if head_name.is_empty() || !head_name.chars().all(safe_name) {
             return Err(format!("{LABEL}: {html_url}: unexpected fork name '{head_name}'").into());
         }
-        active
-            .entry(head_name.to_owned())
-            .or_default()
-            .insert(html_url.to_owned());
+        Ok(head_name)
     } else if head_full.eq_ignore_ascii_case(base_full) {
-        upstream.insert(html_url.to_owned());
+        Ok("")
     } else {
-        return Err(format!(
+        Err(format!(
             "{LABEL}: {html_url}: unexpected source repository '{head_full}' (base '{base_full}')"
         )
-        .into());
+        .into())
     }
-    Ok(())
 }
 
 /// Faults in parsed `FORKS.md` entries that no change on GitHub since it was
@@ -478,9 +494,9 @@ pub fn check(
     let mut issues: Vec<FetchIssue> = compare(&doc, &live).into_iter().map(Into::into).collect();
     let open: BTreeMap<&str, &str> =
         sources(&live.active_forks, &live.upstream_branch_prs).collect();
-    for (pr, _) in sources(&doc.active_forks, &doc.upstream_branch_prs) {
+    for (pr, source) in sources(&doc.active_forks, &doc.upstream_branch_prs) {
         if !open.contains_key(pr) {
-            issues.extend(listed_pr(transport, pr).err());
+            issues.extend(listed_pr(transport, pr, source).err());
         }
     }
     if !issues.is_empty() {

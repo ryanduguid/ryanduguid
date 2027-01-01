@@ -175,8 +175,12 @@ fn replace_lines(
         .map(str::len)
         .sum();
     let (old, kept) = rest.split_at(end);
-    if first == '-' && kept.starts_with([' ', '\t']) {
-        return Err(format!("FORKS.md: indented line in '{heading}'"));
+    if first == '-'
+        && (old.is_empty()
+            || kept.starts_with([' ', '\t'])
+            || kept.lines().any(|line| line.trim_start().starts_with('-')))
+    {
+        return Err(format!("FORKS.md: broken list in '{heading}'"));
     }
     let new = format!("{before}{after}{}{kept}", build(old)?);
     Ok(markdown.replacen(body, &new, 1))
@@ -316,12 +320,15 @@ fn closed_prs(
         );
     }
     let open = open_urls(live);
-    for (url, _) in sources(&doc.active_forks, &doc.upstream_branch_prs) {
+    if let Some(url) = closed.keys().find(|url| open.contains(*url)) {
+        return Err(format!("{LABEL}: GitHub lists {url} as both open and closed").into());
+    }
+    for (url, source) in sources(&doc.active_forks, &doc.upstream_branch_prs) {
         let listed = url.to_lowercase();
         if open.contains(&listed) || closed.contains_key(&listed) {
             continue;
         }
-        let pr = listed_pr(transport, url)?;
+        let pr = listed_pr(transport, url, source)?;
         // A renamed repository answers with its new URL.
         if !open.contains(&key(&pr)) {
             closed.insert(key(&pr), closed_pr(&pr, &pr["merged_at"])?);
@@ -398,11 +405,20 @@ fn history(
             let current = current_url(url, closed, &open, transport)?;
             let (repo, number) = repo_and_number(&current).ok_or_else(bad)?;
             if !open.contains(&current.to_lowercase()) {
-                repos
+                let entries = &mut repos
                     .entry(repo.to_lowercase())
                     .or_insert_with(|| (label.to_owned(), BTreeMap::new()))
-                    .1
-                    .insert(number, format!("[#{}", entry.replacen(url, &current, 1)));
+                    .1;
+                let text = format!("[#{}", entry.replacen(url, &current, 1));
+                if let Some(previous) = entries.get(&number)
+                    && !is_plain(previous)
+                {
+                    if !is_plain(&text) && previous != &text {
+                        return Err(format!("FORKS.md: conflicting notes for {current}"));
+                    }
+                } else {
+                    entries.insert(number, text);
+                }
             }
         }
     }

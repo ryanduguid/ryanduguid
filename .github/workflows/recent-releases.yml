@@ -114,12 +114,16 @@ jobs:
             exit 1
           fi
           cp "$RUNNER_TEMP/new/README.md" "$RUNNER_TEMP/new/FORKS.md" .
-          # Whether commit $1 holds the built files, give or take the date of the
-          # fork counts. A change of count also changes a table, so it still shows.
+          # Keep the counts and any hand-written text after the date.
+          without_date() {
+            sed -E 's/^(This account had [^.]+ on )[0-9]{1,2} [A-Za-z]+ [0-9]{4}\./\1./'
+          }
           holds() {
-            local changes
-            changes=$(git diff -I '^This account had ' "$1" -- README.md FORKS.md) || exit 1
-            [ -z "$changes" ]
+            local previous built readme
+            readme=$(git diff "$1" -- README.md) || exit 1
+            previous=$(git show "$1:FORKS.md" | without_date) || exit 1
+            built=$(without_date < FORKS.md) || exit 1
+            [ -z "$readme" ] && [ "$previous" = "$built" ]
           }
           # Each query is its own statement, so an API error stops the job.
           number=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title \

@@ -158,6 +158,20 @@ fn a_renamed_repository_keeps_its_note_without_a_duplicate() {
     assert!(!new.contains("before/move"));
     assert!(new.contains("merged after [#2](https://github.com/other/project/pull/2) on"));
     assert_eq!(update(&new, "3 January 2027", &mut net).unwrap(), new);
+    let duplicate = stale.replace(
+        "; [#4]",
+        "; [#5](https://github.com/upstream/renamed/pull/5) merged 1 December 2026; [#4]",
+    );
+    assert_eq!(update(&duplicate, TODAY, &mut net).unwrap(), new);
+    let conflict = duplicate.replace(
+        "merged 1 December 2026; [#4]",
+        "merged 1 December 2026, another note; [#4]",
+    );
+    assert!(
+        update(&conflict, TODAY, &mut net)
+            .unwrap_err()
+            .contains("conflicting notes")
+    );
 }
 
 #[test]
@@ -209,6 +223,19 @@ fn a_new_pull_request_from_an_archived_fork_is_listed_and_dated() {
             ),
         );
     assert_eq!(settled(behind()), expected);
+}
+
+#[test]
+fn a_pull_request_that_changed_state_between_searches_stops_the_update() {
+    let mut items = renamed_items();
+    items.push(closed_item(
+        "upstream/demo",
+        1,
+        "2027-01-01T20:00:00Z",
+        true,
+    ));
+    let error = update(&sample(), TODAY, &mut closed(current(), &items)).unwrap_err();
+    assert!(error.contains("both open and closed"));
 }
 
 #[test]
@@ -291,7 +318,7 @@ fn a_listed_pull_request_no_search_returns_is_read_itself() {
     let only_b = || open(current(), &[(PR_B_HTML, PR_B_API)]);
     let pr = |html: &str, closed_at: &str| {
         format!(
-            r#"{{"user":{{"login":"ryanduguid"}},"html_url":"{html}","closed_at":{closed_at},"merged_at":null}}"#
+            r#"{{"user":{{"login":"ryanduguid"}},"html_url":"{html}","closed_at":{closed_at},"merged_at":null,"head":{{"repo":{{"full_name":"ryanduguid/demo"}}}},"base":{{"repo":{{"full_name":"upstream/demo"}}}}}}"#
         )
     };
     let gone = only_b().ok(PR_A_API, &pr(PR_A_HTML, r#""2027-01-01T00:00:00Z""#));
@@ -326,6 +353,7 @@ fn unreadable_or_incomplete_sources_are_errors() {
         ("missing history", current().script(ZOO_API, vec![status(503, "")])),
         ("overflow", current().ok(ZOO_API, r#"{"html_url":"https://github.com/gone/zoo/pull/99999999999999999999"}"#)),
         ("counts", current().script(&format!("{SEARCH}{MERGED_QUERY}+repo%3Aopenaccountants%2Fopenaccountants&per_page=1&page=1"), vec![status(403, "")])),
+        ("empty count page", current().ok(&format!("{SEARCH}{MERGED_QUERY}+repo%3Aopenaccountants%2Fopenaccountants&per_page=1&page=1"), r#"{"total_count":1,"incomplete_results":false,"items":[]}"#)),
         ("parent", current().ok(DEMO_URL, "{}")),
         ("idle parent", with_extra_fork(current()).ok("https://api.github.com/repos/ryanduguid/extra", "{}")),
         ("unlisted fork", behind().ok(REPOS_URL, r#"[{"name":"demo","fork":true,"private":false}]"#)),
@@ -357,6 +385,9 @@ fn text_the_rebuild_could_lose_is_an_error() {
         ("## Recent contributions no longer open", "## Recent"),
         ("2026:\n\n- Alias", "2026.\n\n- Alias"),
         ("- Alias: ", "- Alias "),
+        ("- Alias: ", "\n- Alias: "),
+        ("- zoo: ", "\n- zoo: "),
+        ("- zoo: ", "comment\n  - zoo: "),
         ("- zoo: ", "  - zoo: "),
         ("- openaccountants:", "\t- openaccountants:"),
         ("upstream/renamed/pull/5", "upstream/renamed/issues/5"),

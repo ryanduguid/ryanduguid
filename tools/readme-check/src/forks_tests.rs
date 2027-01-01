@@ -168,7 +168,6 @@ fn failures(result: Result<(usize, usize), Vec<FetchIssue>>) -> String {
 
 /// GitHub after both listed pull requests closed, and a new fork opened one.
 fn moved_on() -> Fake {
-    let closed = r#"{"user":{"login":"ryanduguid"},"state":"closed"}"#;
     matching_net()
         .ok(
             REPOS_URL,
@@ -186,8 +185,8 @@ fn moved_on() -> Fake {
             "https://api.github.com/repos/upstream/extra/pulls/2",
             r#"{"head":{"repo":{"full_name":"ryanduguid/extra"}},"base":{"repo":{"full_name":"upstream/extra"}}}"#,
         )
-        .ok(PR_A_API, closed)
-        .ok(PR_B_API, closed)
+        .ok(PR_A_API, r#"{"user":{"login":"ryanduguid"},"state":"closed","head":{"repo":{"full_name":"ryanduguid/demo"}},"base":{"repo":{"full_name":"upstream/demo"}}}"#)
+        .ok(PR_B_API, r#"{"user":{"login":"ryanduguid"},"state":"closed","head":{"repo":{"full_name":"upstream/main"}},"base":{"repo":{"full_name":"upstream/main"}}}"#)
 }
 
 #[test]
@@ -195,6 +194,17 @@ fn a_list_that_is_only_behind_passes() {
     let dir = scratch("forks-behind");
     fs::write(dir.join("FORKS.md"), sample_forks_md()).unwrap();
     assert_eq!(check(&dir, &mut moved_on()), Ok((3, 1)));
+    let swapped = sample_forks_md()
+        .replace(PR_A_HTML, "PLACEHOLDER")
+        .replace(PR_B_HTML, PR_A_HTML)
+        .replace("PLACEHOLDER", PR_B_HTML);
+    fs::write(dir.join("FORKS.md"), swapped).unwrap();
+    assert_eq!(
+        failures(check(&dir, &mut moved_on()))
+            .matches("wrong source")
+            .count(),
+        2
+    );
     fs::remove_dir_all(&dir).unwrap();
 }
 
@@ -260,6 +270,15 @@ fn live_state_paginates_repos_and_open_prs() {
         (state.forks.len(), state.upstream_branch_prs.len()),
         (1, 100)
     );
+    let changed = format!(
+        r#"{{"total_count":101,"incomplete_results":false,"items":[{}]}}"#,
+        pr_items.join(",")
+    );
+    assert!(
+        live_state(&mut net.ok(&search_url(1), &changed))
+            .unwrap_err()
+            .transient
+    );
 }
 
 #[test]
@@ -273,6 +292,11 @@ fn live_state_rejects_incomplete_transient_and_malformed_json() {
         r#"{"total_count":1,"incomplete_results":false,"items":[]}"#,
     );
     assert!(live_state(&mut short).unwrap_err().transient);
+    let mut repeated = matching_net().ok(
+        &search_url(1),
+        r#"{"total_count":2,"incomplete_results":false,"items":[{"html_url":"same"},{"html_url":"same"}]}"#,
+    );
+    assert!(live_state(&mut repeated).unwrap_err().transient);
 
     let mut down = matching_net().script(REPOS_URL, vec![status(503, "")]);
     assert!(live_state(&mut down).unwrap_err().transient);
@@ -285,6 +309,7 @@ fn live_state_rejects_incomplete_transient_and_malformed_json() {
         matching_net().ok(REPOS_URL, r#"[{"name":"x"}]"#),
         matching_net().ok(REPOS_URL, r#"[{"name":"bad!","fork":true,"private":false}]"#),
         matching_net().ok(&search_url(1), "{}"),
+        matching_net().ok(&search_url(1), r#"{"total_count":0,"items":[]}"#),
         matching_net().ok(&search_url(1), r#"{"incomplete_results":false,"items":[]}"#),
         matching_net().ok(&search_url(1), r#"{"total_count":1,"incomplete_results":false,"items":[{"html_url":"bad"}]}"#),
         matching_net().ok(&search_url(1), &format!(r#"{{"total_count":1,"incomplete_results":false,"items":[{{"html_url":"{PR_A_HTML}","pull_request":{{"url":"https://evil.test/1"}}}}]}}"#)),
