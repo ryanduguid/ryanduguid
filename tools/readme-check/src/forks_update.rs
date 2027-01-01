@@ -11,7 +11,7 @@
 use crate::forks::{
     ACTIVE_HEADING, API_REPOS_PREFIX, Document, FetchIssue, GITHUB_PREFIX, INACTIVE_HEADING, LABEL,
     LiveState, OWN_REPO_PREFIX, UPSTREAM_HEADING, fetch_json, is_pr_url, listed_pr, live_state,
-    parse_document, search, search_page, section, sources,
+    parse_document, pull_request, search, search_page, section, sources,
 };
 use crate::forks_totals::{Totals, words};
 use crate::net::Transport;
@@ -42,6 +42,9 @@ struct Closed {
 
 /// Closed pull requests by lower-case URL.
 type ClosedPrs = BTreeMap<String, Closed>;
+
+/// Repository name to its display label and numbered entries.
+type History = BTreeMap<String, (String, BTreeMap<u64, String>)>;
 
 /// `markdown` rebuilt from the API, dated `today` if anything else changed.
 pub fn update(
@@ -78,7 +81,7 @@ pub fn update(
     })?;
     let counted = counted_line(transport).map_err(|e| e.message)?;
     new = replace_lines(&new, CLOSED_HEADING, ":\n\n", '-', |lines| {
-        closed_lines(lines, &closed, &live, counted)
+        closed_lines(lines, &closed, &live, counted, transport)
     })?;
     if new == markdown {
         return Ok(new);
@@ -172,6 +175,9 @@ fn replace_lines(
         .map(str::len)
         .sum();
     let (old, kept) = rest.split_at(end);
+    if first == '-' && kept.starts_with([' ', '\t']) {
+        return Err(format!("FORKS.md: indented line in '{heading}'"));
+    }
     let new = format!("{before}{after}{}{kept}", build(old)?);
     Ok(markdown.replacen(body, &new, 1))
 }
@@ -343,16 +349,33 @@ fn counted_line(transport: &mut dyn Transport) -> Result<String, FetchIssue> {
     ))
 }
 
-/// One line for each upstream repository, its entries newest first.
-fn closed_lines(
+/// Search can omit a contribution or return it under a new repository name.
+fn current_url(
+    url: &str,
+    closed: &ClosedPrs,
+    open: &BTreeSet<String>,
+    transport: &mut dyn Transport,
+) -> Result<String, String> {
+    let key = url.to_lowercase();
+    if closed.contains_key(&key) || open.contains(&key) {
+        return Ok(url.to_owned());
+    }
+    let pr = pull_request(transport, url).map_err(|e| e.message)?;
+    pr["html_url"]
+        .as_str()
+        .filter(|s| is_pr_url(s))
+        .map(str::to_owned)
+        .ok_or_else(|| format!("FORKS.md: no valid pull request URL for {url}"))
+}
+
+fn history(
     old: &str,
     closed: &ClosedPrs,
     live: &LiveState,
-    counted: String,
-) -> Result<String, String> {
+    transport: &mut dyn Transport,
+) -> Result<History, String> {
     let open = open_urls(live);
-    // Each repository's label and entries by number.
-    let mut repos: BTreeMap<String, (String, BTreeMap<u64, String>)> = BTreeMap::new();
+    let mut repos = History::new();
     for line in old.lines() {
         if line.starts_with("- openaccountants: [") && line.contains(" merged pull requests](") {
             continue;
@@ -362,23 +385,39 @@ fn closed_lines(
             .strip_prefix("- ")
             .and_then(|l| l.split_once(": [#"))
             .ok_or_else(bad)?;
-        for entry in entries.split("[#") {
+        for entry in entries.split("; [#") {
             let entry = entry.trim_end_matches([' ', ';', '.']);
             let (url, _) = entry
                 .split_once("](")
                 .and_then(|(_, rest)| rest.split_once(')'))
                 .filter(|(_, state)| state.starts_with(" merged ") || state.starts_with(" closed "))
                 .ok_or_else(bad)?;
-            let (repo, number) = repo_and_number(url).ok_or_else(bad)?;
-            if !open.contains(&url.to_lowercase()) {
+            if !is_pr_url(url) {
+                return Err(bad());
+            }
+            let current = current_url(url, closed, &open, transport)?;
+            let (repo, number) = repo_and_number(&current).ok_or_else(bad)?;
+            if !open.contains(&current.to_lowercase()) {
                 repos
                     .entry(repo.to_lowercase())
                     .or_insert_with(|| (label.to_owned(), BTreeMap::new()))
                     .1
-                    .insert(number, format!("[#{entry}"));
+                    .insert(number, format!("[#{}", entry.replacen(url, &current, 1)));
             }
         }
     }
+    Ok(repos)
+}
+
+/// One line for each upstream repository, its entries newest first.
+fn closed_lines(
+    old: &str,
+    closed: &ClosedPrs,
+    live: &LiveState,
+    counted: String,
+    transport: &mut dyn Transport,
+) -> Result<String, String> {
+    let mut repos = history(old, closed, live, transport)?;
     for pr in closed.values().filter(|pr| pr.repo != COUNTED) {
         let name = pr.repo.rsplit('/').next().unwrap_or_default();
         let (_, entries) = repos

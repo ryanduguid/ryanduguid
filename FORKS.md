@@ -198,7 +198,7 @@ Pull requests merged or closed since 13 September 2026:
 - Xero-OpenAPI: [#846](https://github.com/XeroAPI/Xero-OpenAPI/pull/846) closed 22 October 2026.
 - xero-python: [#245](https://github.com/XeroAPI/xero-python/pull/245) closed 6 November 2026; [#243](https://github.com/XeroAPI/xero-python/pull/243) closed 22 October 2026.
 - XlsxWriter: [#1226](https://github.com/jmcnamara/XlsxWriter/pull/1226) closed 15 November 2026.
-- yfinance: [#3044](https://github.com/ranaroussi/yfinance/pull/3044) merged upstream 1 December 2026; [#3028](https://github.com/ranaroussi/yfinance/pull/3028) merged 1 November 2026.
+- yfinance: [#3044](https://github.com/ranaroussi/yfinance/pull/3044) merged 2 December 2026; [#3028](https://github.com/ranaroussi/yfinance/pull/3028) merged 1 November 2026.
 - zip2: [#1221](https://github.com/zip-rs/zip2/pull/1221) merged 31 October 2026.
 
 ## Open issues on other owners' repositories
@@ -233,7 +233,7 @@ Review these 4 forks under the [retention rule](#retention-rule) before deciding
 | [anytime](https://github.com/ryanduguid/anytime) | [bradsease/anytime](https://github.com/bradsease/anytime) | [#41](https://github.com/bradsease/anytime/pull/41) merged 1 January 2027 |
 | [awesome-aussie](https://github.com/ryanduguid/awesome-aussie) | [DennisSuitters/awesome-aussie](https://github.com/DennisSuitters/awesome-aussie) | [#7](https://github.com/DennisSuitters/awesome-aussie/pull/7) merged 1 January 2027 |
 | [openaccountants](https://github.com/ryanduguid/openaccountants) | [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | [#3307](https://github.com/openaccountants/openaccountants/pull/3307) and [#3306](https://github.com/openaccountants/openaccountants/pull/3306) closed 28 December 2026 |
-| [tax-doc-classifier-au](https://github.com/ryanduguid/tax-doc-classifier-au) | [kyotofin/tax-doc-classifier](https://github.com/kyotofin/tax-doc-classifier) | Archived Australian pilot; [#6](https://github.com/kyotofin/tax-doc-classifier/pull/6) and [#5](https://github.com/kyotofin/tax-doc-classifier/pull/5) closed 2 November 2026 |
+| [tax-doc-classifier-au](https://github.com/ryanduguid/tax-doc-classifier-au) | [kyotofin/tax-doc-classifier](https://github.com/kyotofin/tax-doc-classifier) | Archived Australian pilot; [#6](https://github.com/kyotofin/tax-doc-classifier/pull/6) and [#5](https://github.com/kyotofin/tax-doc-classifier/pull/5) closed 3 November 2026 |
 
 Before their forks were deleted by 16 November 2026, `ledger` held 3 unsent code fixes (`cbb342e`, `fcc907d`, `1d0efc4`), `moneymanagerex` held 1 (`fcb6479`) and `Xero-OpenAPI` held 7 contract and tooling fixes (`0fe895f`, `0b480d6`, `7d45286`, `491bc08`, `4bf3b35`, `162000d`, `229269c`). The account has since forked `ledger` and `moneymanagerex` again.
 

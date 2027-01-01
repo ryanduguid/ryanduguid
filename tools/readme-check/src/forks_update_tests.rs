@@ -6,6 +6,7 @@ use crate::net::fake::{Fake, status};
 
 const TODAY: &str = "2 January 2027";
 const DEMO_URL: &str = "https://api.github.com/repos/ryanduguid/demo";
+const ZOO_API: &str = "https://api.github.com/repos/gone/zoo/pulls/3";
 const SEARCH: &str = "https://api.github.com/search/issues?q=";
 const COUNTED_LINE: &str = "- openaccountants: [3 merged pull requests](https://github.com/openaccountants/openaccountants/pulls?q=is%3Apr+is%3Amerged+author%3Aryanduguid+merged%3A%3E%3D2026-09-13) and [2 closed pull requests](https://github.com/openaccountants/openaccountants/pulls?q=is%3Apr+is%3Aunmerged+is%3Aclosed+author%3Aryanduguid+closed%3A%3E%3D2026-09-13) since 13 September 2026.\n";
 
@@ -79,7 +80,10 @@ fn current() -> Fake {
             &format!(r#"{{"parent":{{"full_name":"upstream/{fork}"}}}}"#),
         );
     }
-    closed(net, &renamed_items())
+    closed(net, &renamed_items()).ok(
+        ZOO_API,
+        r#"{"html_url":"https://github.com/gone/zoo/pull/3","user":{"login":"maintainer"}}"#,
+    )
 }
 
 fn open(net: Fake, prs: &[(&str, &str)]) -> Fake {
@@ -135,6 +139,56 @@ fn settled(mut net: Fake) -> String {
 #[test]
 fn a_change_of_date_alone_changes_nothing() {
     assert_eq!(settled(current()), sample());
+}
+
+#[test]
+fn a_renamed_repository_keeps_its_note_without_a_duplicate() {
+    let stale = sample()
+        .replace("upstream/renamed/pull/5", "before/move/pull/5")
+        .replace(
+            "merged upstream",
+            "merged after [#2](https://github.com/other/project/pull/2) on",
+        );
+    let mut net = current().ok(
+        "https://api.github.com/repos/before/move/pulls/5",
+        r#"{"html_url":"https://github.com/upstream/renamed/pull/5"}"#,
+    );
+    let new = update(&stale, TODAY, &mut net).unwrap();
+    assert_eq!(new.matches("/renamed/pull/5)").count(), 1);
+    assert!(!new.contains("before/move"));
+    assert!(new.contains("merged after [#2](https://github.com/other/project/pull/2) on"));
+    assert_eq!(update(&new, "3 January 2027", &mut net).unwrap(), new);
+}
+
+#[test]
+fn open_links_use_the_pull_requests_own_url_in_numeric_order() {
+    let api = "https://api.github.com/repos/old/demo/pulls/12";
+    let net = open(current(), &[
+        (PR_A_HTML, PR_A_API), (PR_B_HTML, PR_B_API),
+        ("https://github.com/old/demo/pull/12", api),
+    ]).ok(api, r#"{"html_url":"https://github.com/upstream/demo/pull/12","head":{"repo":{"full_name":"ryanduguid/demo"}},"base":{"repo":{"full_name":"upstream/demo"}}}"#);
+    let new = settled(net);
+    assert!(new.contains(&format!(
+        "[#12](https://github.com/upstream/demo/pull/12); [#1]({PR_A_HTML})"
+    )));
+    assert!(!new.contains("old/demo"));
+}
+
+#[test]
+fn an_idle_fork_lists_only_the_latest_days_contributions_in_order() {
+    let mut items = renamed_items();
+    for (n, date) in [
+        (1, "2027-01-01T14:00:00Z"),
+        (3, "2027-01-01T14:00:00Z"),
+        (8, "2026-12-31T01:00:00Z"),
+    ] {
+        items.push(closed_item("upstream/demo", n, date, true));
+    }
+    let net = open(current(), &[(PR_B_HTML, PR_B_API)]);
+    let new = settled(closed(net, &items));
+    assert!(new.contains(&format!(
+        "| [#3](https://github.com/upstream/demo/pull/3) merged 2 January 2027; [#1]({PR_A_HTML}) merged 2 January 2027 |"
+    )));
 }
 
 #[test]
@@ -267,6 +321,10 @@ fn unreadable_or_incomplete_sources_are_errors() {
         ("short", current().ok(&closed_url(), r#"{"total_count":4,"incomplete_results":false,"items":[]}"#)),
         ("second page", closed(current(), &full).script(&second, vec![status(422, "")])),
         ("bad url", current().ok(&closed_url(), r#"{"total_count":1,"incomplete_results":false,"items":[{"html_url":"x"}]}"#)),
+        ("invalid open URL", current().ok(PR_A_API, r#"{"html_url":"bad"}"#)),
+        ("invalid history URL", current().ok(ZOO_API, "{}")),
+        ("missing history", current().script(ZOO_API, vec![status(503, "")])),
+        ("overflow", current().ok(ZOO_API, r#"{"html_url":"https://github.com/gone/zoo/pull/99999999999999999999"}"#)),
         ("counts", current().script(&format!("{SEARCH}{MERGED_QUERY}+repo%3Aopenaccountants%2Fopenaccountants&per_page=1&page=1"), vec![status(403, "")])),
         ("parent", current().ok(DEMO_URL, "{}")),
         ("idle parent", with_extra_fork(current()).ok("https://api.github.com/repos/ryanduguid/extra", "{}")),
@@ -299,6 +357,9 @@ fn text_the_rebuild_could_lose_is_an_error() {
         ("## Recent contributions no longer open", "## Recent"),
         ("2026:\n\n- Alias", "2026.\n\n- Alias"),
         ("- Alias: ", "- Alias "),
+        ("- zoo: ", "  - zoo: "),
+        ("- openaccountants:", "\t- openaccountants:"),
+        ("upstream/renamed/pull/5", "upstream/renamed/issues/5"),
         (") merged upstream 1", ") see 1"),
         ("renamed/pull/5", "renamed/pull/99999999999999999999"),
     ] {

@@ -87,6 +87,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.build.outputs.sha }}
+          fetch-depth: 0
           persist-credentials: true
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
@@ -129,8 +130,12 @@ jobs:
           # the job rather than passing for an absent branch.
           remote=""
           if git ls-remote --exit-code --heads origin "refs/heads/$BRANCH" > /dev/null; then
-            git fetch -q --depth 2 origin "refs/heads/$BRANCH"
+            git fetch -q origin "refs/heads/$BRANCH"
             remote=$(git rev-parse FETCH_HEAD)
+            if ! git diff --quiet "$BUILT...$remote" -- . ':(exclude)README.md' ':(exclude)FORKS.md'; then
+              echo "::error::$BRANCH has changes outside README.md and FORKS.md or its history could not be checked."
+              exit 1
+            fi
           else
             status=$?
             if [ "$status" -ne 2 ]; then

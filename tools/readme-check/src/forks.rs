@@ -324,15 +324,22 @@ pub(crate) fn search(transport: &mut dyn Transport, query: &str) -> Result<Vec<V
     }
 }
 
-/// A pull request `FORKS.md` lists, which must exist and be `OWNER`'s.
-pub(crate) fn listed_pr(
+pub(crate) fn pull_request(
     transport: &mut dyn Transport,
     html_url: &str,
 ) -> Result<Value, FetchIssue> {
     let api_url = html_url
         .replacen(GITHUB_PREFIX, API_REPOS_PREFIX, 1)
         .replace("/pull/", "/pulls/");
-    let pr = fetch_json(transport, &api_url)?;
+    fetch_json(transport, &api_url)
+}
+
+/// Open contributions must be the owner's. Historical notes can credit other authors.
+pub(crate) fn listed_pr(
+    transport: &mut dyn Transport,
+    html_url: &str,
+) -> Result<Value, FetchIssue> {
+    let pr = pull_request(transport, html_url)?;
     if pr["user"]["login"] != OWNER {
         return Err(format!("{LABEL}: {html_url}: not a pull request by {OWNER}").into());
     }
@@ -366,6 +373,10 @@ fn classify_open_pr(
         .filter(|u| u.starts_with(API_REPOS_PREFIX))
         .ok_or_else(|| format!("{LABEL}: {html_url}: missing pull_request.url"))?;
     let pr = fetch_json(transport, api_url)?;
+    let html_url = pr["html_url"].as_str().unwrap_or(html_url);
+    if !is_pr_url(html_url) {
+        return Err(format!("{LABEL}: invalid pull request URL {html_url}").into());
+    }
     classify_pr_source(html_url, &pr, active, upstream)
 }
 
