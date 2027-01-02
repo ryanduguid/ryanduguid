@@ -57,7 +57,6 @@ fn flagship_release_badges_link_to_latest_releases() {
             "https://github.com/ryanduguid/MonthEndgame/releases/latest",
             "https://github.com/ryanduguid/DrDebits/releases/latest",
             "https://github.com/ryanduguid/PaulGoodman/releases/latest",
-            "https://github.com/ryanduguid/aasb-corpus/releases/latest",
         ]
     );
 }
