@@ -46,7 +46,7 @@ READY means no configured check tripped on the files present, so the pack can go
 
 <!-- verified-tests:start -->
 
-Verified automated tests: 14,701 passing across all 7 flagship repositories (verified 22 December 2026 against their latest `main` CI runs; [source counts](https://github.com/ryanduguid/ryanduguid/blob/main/tools/readme-check/verified-tests.json)).
+Verified automated tests: 14,545 passing across all 6 flagship repositories (verified 22 December 2026 against their latest `main` CI runs; [source counts](https://github.com/ryanduguid/ryanduguid/blob/main/tools/readme-check/verified-tests.json)).
 
 <!-- verified-tests:end -->
 

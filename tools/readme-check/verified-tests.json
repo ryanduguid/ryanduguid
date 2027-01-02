@@ -36,12 +36,6 @@
       "tests": 1562,
       "commit": "760a3ad4",
       "workflow_run": "https://github.com/ryanduguid/PaulGoodman/actions/runs/50883203839"
-    },
-    {
-      "name": "aasb-corpus",
-      "tests": 156,
-      "commit": "53cb9f2c",
-      "workflow_run": "https://github.com/ryanduguid/aasb-corpus/actions/runs/50902412497"
     }
   ]
 }
